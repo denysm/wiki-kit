@@ -9,6 +9,7 @@ Usage:
   search.py index ROOT...                       # (re)build or refresh the index, incrementally
   search.py query "text" [--also "translation" ...] [--root ROOT ...] [--kind raw|wiki|output ...]
                          [--topic NAME ...] [--path TEXT] [-n 10] [--json] [--long] [--mode MODE]
+                         [--no-refresh] [--embed-timeout S]
   search.py recall "task" [--also ...] [--root ROOT] [--topic NAME ...] [-n 4]
                                                 # past work orders, lessons, other material
   search.py langs [ROOT ...]                    # languages of the sources, by share of chunks
@@ -22,7 +23,11 @@ Only .md files in raw/, wiki/ and output/ are indexed, in chunks cut at headings
 sections are cut further), each with its line range, heading, kind and topic.
 
 `query` without --root uses the root found by walking up from the current folder.
-It refreshes a stale index first (by file mtime and size). Several roots are searched
+It refreshes a stale index first (by file mtime and size); --no-refresh uses the index as it
+is (no stale check, no new vectors), for a caller that refreshes it with `index` beforehand and
+must answer at once, such as a hint during a live call: an index of another version stops it,
+vectors made with another embedding setup are left out (words only). --embed-timeout S caps the
+wait for the question's own vector (default 30 s); past it the answer is words only. Several roots are searched
 together only when you name each one with --root; roots of different customers must
 not be mixed. Default output is one short block per hit: path:line, heading, score,
 one snippet line. --long prints the whole chunk, --json prints records. --path keeps
@@ -589,13 +594,42 @@ def note(msg: str, _seen=set()):
         print(f"search: {msg}", file=sys.stderr)
 
 
-def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(), path=None, cfg=None):
-    """Words (every phrasing in text and `also`) and, when configured, vectors of `text`, fused."""
+def index_meta(root: Path) -> dict:
+    """The index's meta rows ({} when there is no readable index)."""
+    if not db_path(root).is_file():
+        return {}
+    try:
+        db = sqlite3.connect(db_path(root))
+        try:
+            return dict(db.execute("SELECT k, v FROM meta"))
+        finally:
+            db.close()
+    except sqlite3.Error:
+        return {}
+
+
+def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(), path=None, cfg=None,
+           fresh: bool = True, embed_timeout: float = 30):
+    """Words (every phrasing in text and `also`) and, when configured, vectors of `text`, fused.
+    fresh=False: the index as it is (no stale check, no new vectors); an index of another version
+    stops the search, vectors of another embedding setup are left out (words only)."""
     if mode == "auto":
         mode = "fused" if cfg else "hybrid"
     if mode in ("vector", "fused") and not cfg:
         sys.exit(f"--mode {mode} needs an embeddings section in {CONFIG}")
-    refresh(root)
+    if fresh:
+        refresh(root)
+    else:
+        meta = index_meta(root)
+        if not meta:
+            sys.exit(f"no index yet for {root}; run: search.py index {root}")
+        if meta.get("version") != str(VERSION):
+            sys.exit(f"the index of {root} is from another version of search.py; run: search.py index {root}")
+        if mode in ("vector", "fused") and meta.get("emb_sig") != signature(cfg):
+            if mode == "vector":
+                sys.exit(f"the vectors of {root} come from another embedding setup; run: search.py index {root}")
+            note(f"the vectors come from another embedding setup; words only (run: search.py index {root})")
+            mode = "hybrid"
     lists = []
     phrasings = [text] + [a for a in also if a.strip() and a != text]
     depth = limit * 3 if (len(phrasings) > 1 or mode != "hybrid") else limit  # deeper lists only for fusion
@@ -605,10 +639,10 @@ def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(),
         lists.append(fuse(found, depth) if len(found) > 1 else found[0])
     if mode in ("vector", "fused"):
         try:
-            pending = refresh_vectors(root, cfg, limit=QUERY_EMBED_LIMIT, timeout=60)
+            pending = refresh_vectors(root, cfg, limit=QUERY_EMBED_LIMIT, timeout=60) if fresh else 0
             if pending:
                 note(f"{pending} chunks have no vectors yet; run: search.py index {root}")
-            lists.append(vector_hits(root, cfg, text, kinds, topics, depth, path))
+            lists.append(vector_hits(root, cfg, text, kinds, topics, depth, path, timeout=embed_timeout))
         except EmbedError as e:
             if mode == "vector":
                 sys.exit(f"embedding server: {e}")
@@ -688,8 +722,8 @@ def cmd_query(args) -> int:
             sys.exit("no wiki root here; give --root ROOT")
         roots = [found]
     cfg = None if args.mode in ("plain", "prefix", "hybrid") else embed_config()
-    lists = [search(root, args.text, args.mode, args.kind, args.topic, args.n, args.also or (), args.path, cfg)
-             for root in roots]
+    lists = [search(root, args.text, args.mode, args.kind, args.topic, args.n, args.also or (), args.path, cfg,
+                    fresh=not args.no_refresh, embed_timeout=args.embed_timeout) for root in roots]
     hits = lists[0] if len(lists) == 1 else fuse(lists, args.n)
     if args.json:
         for h in hits:
@@ -844,6 +878,10 @@ def main() -> int:
     pq.add_argument("--json", action="store_true")
     pq.add_argument("--long", action="store_true", help="print the whole chunk")
     pq.add_argument("--mode", default=DEFAULT_MODE, choices=MODES)
+    pq.add_argument("--no-refresh", action="store_true",
+                    help="use the index as it is: no stale check, no new vectors (run `index` beforehand)")
+    pq.add_argument("--embed-timeout", type=float, default=30,
+                    help="seconds to wait for the question's vector; past it, words only (default 30)")
     pr = sub.add_parser("recall", help="past work orders, lessons and other material about a task")
     pr.add_argument("text")
     pr.add_argument("--also", action="append", help="another phrasing, e.g. a translation; repeat for several")
