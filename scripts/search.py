@@ -10,6 +10,8 @@ Usage:
   search.py query "text" [--also "translation" ...] [--root ROOT ...] [--kind raw|wiki|output ...]
                          [--topic NAME ...] [--path TEXT] [-n 10] [--json] [--long] [--mode MODE]
                          [--no-refresh] [--embed-timeout S]
+  search.py serve --root ROOT [--keep-warm S] [--workers N]
+                                                # many queries over a pipe, one process (JSON lines)
   search.py recall "task" [--also ...] [--root ROOT] [--topic NAME ...] [-n 4]
                                                 # past work orders, lessons, other material
   search.py langs [ROOT ...]                    # languages of the sources, by share of chunks
@@ -27,7 +29,19 @@ It refreshes a stale index first (by file mtime and size); --no-refresh uses the
 is (no stale check, no new vectors), for a caller that refreshes it with `index` beforehand and
 must answer at once, such as a hint during a live call: an index of another version stops it,
 vectors made with another embedding setup are left out (words only). --embed-timeout S caps the
-wait for the question's own vector (default 30 s); past it the answer is words only. Several roots are searched
+wait for the question's own vector (default 30 s); past it the answer is words only. `serve` keeps one process for many queries of one root, for a caller that asks often and fast
+(a live-call helper): no Python start, module import or config read per query, and a query asked of
+several kinds embeds once. It reads the index as `query --no-refresh` does. stdin takes one JSON
+object per line: {"id": 1, "text": "...", "kind": ["wiki"], "n": 8, "embed_timeout": 0.2, "long": true}
+(also "also", "topic", "path", "mode", and "timeout": S, the seconds its asker waits: a request still
+queued past them is skipped, and a busy index is waited for at most that long); stdout gives one per
+line: first {"ready": true, "index": ..., "busy": an index another process holds now,
+"embeddings": model or null, "vectors_match": ..., "chunks": N, "vectors": M}, then per request
+{"id": 1, "hits": [records as --json], "vectors": true|false, "why": ..., "seconds": S} or {"id": 1,
+"error": "..."}. Requests are answered by --workers threads, so replies may come out of order; match
+them by id. --keep-warm S embeds a fixed text at once and every S seconds (Ollama unloads a model
+after 5 idle minutes, and a short --embed-timeout never finishes loading a cold one). It ends at the
+end of stdin or on {"cmd": "stop"}. Several roots are searched
 together only when you name each one with --root; roots of different customers must
 not be mixed. Default output is one short block per hit: path:line, heading, score,
 one snippet line. --long prints the whole chunk, --json prints records. --path keeps
@@ -92,6 +106,7 @@ import sqlite3
 import struct
 import subprocess
 import sys
+import threading
 import time
 import urllib.error
 import urllib.parse
@@ -530,7 +545,7 @@ def search_root(root: Path, text: str, mode: str, kinds, topics, limit: int, pat
     if not expr:
         return []
     where, args = filters(kinds, topics, path)
-    db = sqlite3.connect(db_path(root))
+    db = read_db(root)
     # bm25 column weights: heading 4, title 2, text 1
     sql = (f"SELECT c.path, c.kind, c.topic, c.heading, c.line_a, c.line_b, bm25(fts, 4.0, 2.0, 1.0) AS s, "
            f"snippet(fts, 2, '[', ']', ' … ', 24), fts.text "
@@ -547,11 +562,37 @@ def search_root(root: Path, text: str, mode: str, kinds, topics, limit: int, pat
             for r in rows]
 
 
+DB_WAIT = threading.local()   # `serve`: how long a read waits for a busy index (SQLite's own default: 5 s)
+
+
+def read_db(root: Path) -> sqlite3.Connection:
+    return sqlite3.connect(db_path(root), timeout=getattr(DB_WAIT, "s", 5.0))
+
+
+QVEC_CACHE: dict | None = None   # `serve` only: the newest query vectors, so a text asked of several kinds embeds once
+QVEC_LOCK = threading.Lock()
+
+
+def query_vector(cfg: dict, text: str, timeout: float):
+    key = (signature(cfg), text)
+    with QVEC_LOCK:
+        if QVEC_CACHE is not None and key in QVEC_CACHE:
+            QVEC_CACHE[key] = QVEC_CACHE.pop(key)   # newest last
+            return QVEC_CACHE[key]
+    q = embed(cfg, [query_text(cfg, text)], timeout)[0]
+    with QVEC_LOCK:
+        if QVEC_CACHE is not None:
+            QVEC_CACHE[key] = q
+            while len(QVEC_CACHE) > 64:
+                QVEC_CACHE.pop(next(iter(QVEC_CACHE)))
+    return q
+
+
 def vector_hits(root: Path, cfg: dict, text: str, kinds, topics, limit: int, path: str | None = None,
                 timeout: float = 30):
-    q = embed(cfg, [query_text(cfg, text)], timeout)[0]
+    q = query_vector(cfg, text, timeout)
     where, args = filters(kinds, topics, path)
-    db = sqlite3.connect(db_path(root))
+    db = read_db(root)
     try:
         cur = db.execute("SELECT c.id, v.v FROM vec v JOIN chunks c ON c.id = v.id"
                          + (" WHERE " + " AND ".join(where) if where else ""), args)
@@ -599,7 +640,7 @@ def index_meta(root: Path) -> dict:
     if not db_path(root).is_file():
         return {}
     try:
-        db = sqlite3.connect(db_path(root))
+        db = read_db(root)
         try:
             return dict(db.execute("SELECT k, v FROM meta"))
         finally:
@@ -609,12 +650,17 @@ def index_meta(root: Path) -> dict:
 
 
 def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(), path=None, cfg=None,
-           fresh: bool = True, embed_timeout: float = 30):
+           fresh: bool = True, embed_timeout: float = 30, info: dict | None = None):
     """Words (every phrasing in text and `also`) and, when configured, vectors of `text`, fused.
     fresh=False: the index as it is (no stale check, no new vectors); an index of another version
-    stops the search, vectors of another embedding setup are left out (words only)."""
+    stops the search, vectors of another embedding setup are left out (words only).
+    info, when given, gets "vectors" (whether the question's vector was used) and "why" (when not)."""
+    info = {} if info is None else info
+    info["vectors"] = False
     if mode == "auto":
         mode = "fused" if cfg else "hybrid"
+        if not cfg:
+            info["why"] = "no embeddings section in the config"
     if mode in ("vector", "fused") and not cfg:
         sys.exit(f"--mode {mode} needs an embeddings section in {CONFIG}")
     if fresh:
@@ -629,6 +675,7 @@ def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(),
             if mode == "vector":
                 sys.exit(f"the vectors of {root} come from another embedding setup; run: search.py index {root}")
             note(f"the vectors come from another embedding setup; words only (run: search.py index {root})")
+            info["why"] = "the vectors come from another embedding setup"
             mode = "hybrid"
     lists = []
     phrasings = [text] + [a for a in also if a.strip() and a != text]
@@ -643,10 +690,12 @@ def search(root: Path, text: str, mode: str, kinds, topics, limit: int, also=(),
             if pending:
                 note(f"{pending} chunks have no vectors yet; run: search.py index {root}")
             lists.append(vector_hits(root, cfg, text, kinds, topics, depth, path, timeout=embed_timeout))
+            info["vectors"] = True
         except EmbedError as e:
             if mode == "vector":
                 sys.exit(f"embedding server: {e}")
             note(f"embedding server unavailable ({e}); words only")
+            info["why"] = f"embedding server: {e}"
     if len(lists) == 1:
         return lists[0][:limit]
     return fuse(lists, limit)
@@ -737,6 +786,98 @@ def cmd_query(args) -> int:
         where = f"{h['root']}/" if len(roots) > 1 else ""
         print(f"{where}{h['path']}:{h['line']}  [{h['kind']}] {h['heading'][:70]}  ({h['score']})")
         print("    " + (h["text"] if args.long else h["snippet"][:200]).replace("\n", "\n    "))
+    return 0
+
+
+def cmd_serve(args) -> int:
+    """One process for many queries of one root: a request per line on stdin, a reply per line on stdout (JSON).
+    The index is read as it is (`query --no-refresh`): refresh it with `index` beforehand or meanwhile."""
+    global QVEC_CACHE
+    root = check_root(args.root)
+    cfg = embed_config()
+    QVEC_CACHE = {}
+    out = threading.Lock()
+
+    def send(obj):
+        with out:
+            sys.stdout.write(json.dumps(obj, ensure_ascii=False) + "\n")
+            sys.stdout.flush()
+
+    DB_WAIT.s = 1.0
+    meta = index_meta(root)
+    busy = not meta and db_path(root).is_file()   # an index that could not be read now (another process writes it)
+    hello = {"ready": True, "version": VERSION, "index": bool(meta) or busy, "busy": busy,
+             "index_version_ok": meta.get("version") == str(VERSION),
+             "embeddings": cfg["model"] if cfg else None,
+             "vectors_match": bool(cfg) and meta.get("emb_sig") == signature(cfg), "chunks": 0, "vectors": 0}
+    if meta:
+        db = read_db(root)
+        try:
+            hello["chunks"] = db.execute("SELECT count(*) FROM chunks").fetchone()[0]
+            hello["vectors"] = db.execute("SELECT count(*) FROM vec").fetchone()[0]
+        except sqlite3.Error:
+            pass
+        finally:
+            db.close()
+    send(hello)
+    stop = threading.Event()
+    if cfg and args.keep_warm > 0:
+        def warm():   # at once (a cold model loads in the background), then every S seconds while idle stretches last
+            while True:
+                try:
+                    embed(cfg, [query_text(cfg, "keep the model loaded")], timeout=120)
+                except EmbedError:
+                    pass
+                if stop.wait(args.keep_warm):
+                    return
+        threading.Thread(target=warm, daemon=True).start()
+
+    def answer(req, received):
+        t = time.time()
+        rid = req.get("id")
+        limit = req.get("timeout")
+        try:
+            if limit is not None and t - received > float(limit):   # its asker has given up: no search for nobody
+                send({"id": rid, "error": "skipped: past its time", "seconds": 0})
+                return
+            DB_WAIT.s = min(5.0, float(limit)) if limit is not None else 5.0
+            mode = req.get("mode") or DEFAULT_MODE
+            kinds = req.get("kind") or None
+            if mode not in MODES or (kinds and not set(kinds) <= set(KINDS)):
+                raise ValueError("bad mode or kind")
+            info = {}
+            hits = search(root, str(req["text"]), mode, kinds, req.get("topic") or None, int(req.get("n", 10)),
+                          req.get("also") or (), req.get("path"), None if mode in ("plain", "prefix", "hybrid") else cfg,
+                          fresh=False, embed_timeout=float(req.get("embed_timeout", 30)), info=info)
+            if not req.get("long"):
+                for h in hits:
+                    h.pop("text", None)
+            send({"id": rid, "hits": hits, "vectors": info["vectors"], "why": info.get("why"),
+                  "seconds": round(time.time() - t, 4)})
+        except SystemExit as e:   # the search's own stops (no index, another version, a busy database)
+            send({"id": rid, "error": str(e.code), "seconds": round(time.time() - t, 4)})
+        except Exception as e:  # noqa: BLE001 -- one bad request must not end the process
+            send({"id": rid, "error": f"{type(e).__name__}: {e}", "seconds": round(time.time() - t, 4)})
+
+    with ThreadPoolExecutor(max(1, args.workers)) as ex:
+        while True:
+            line = sys.stdin.readline()
+            if not line:
+                break
+            line = line.strip()
+            if not line:
+                continue
+            try:
+                req = json.loads(line)
+                if not isinstance(req, dict) or "text" not in req and req.get("cmd") != "stop":
+                    raise ValueError
+            except ValueError:
+                send({"error": "a request is one JSON object with text"})
+                continue
+            if req.get("cmd") == "stop":
+                break
+            ex.submit(answer, req, time.time())
+    stop.set()
     return 0
 
 
@@ -882,6 +1023,11 @@ def main() -> int:
                     help="use the index as it is: no stale check, no new vectors (run `index` beforehand)")
     pq.add_argument("--embed-timeout", type=float, default=30,
                     help="seconds to wait for the question's vector; past it, words only (default 30)")
+    pv = sub.add_parser("serve", help="answer queries of one root over a pipe (JSON lines), for a caller that asks often")
+    pv.add_argument("--root", required=True)
+    pv.add_argument("--keep-warm", type=float, default=240, metavar="S",
+                    help="embed a fixed text at once and every S seconds, so the embedding model stays loaded (0: off)")
+    pv.add_argument("--workers", type=int, default=4, help="requests answered at the same time (default 4)")
     pr = sub.add_parser("recall", help="past work orders, lessons and other material about a task")
     pr.add_argument("text")
     pr.add_argument("--also", action="append", help="another phrasing, e.g. a translation; repeat for several")
@@ -903,7 +1049,7 @@ def main() -> int:
     ps.add_argument("--model", help="model name on that server, if it differs from the preset")
     ps.add_argument("--off", action="store_true", help="remove the section: words only")
     args = ap.parse_args()
-    return {"index": cmd_index, "query": cmd_query, "recall": cmd_recall, "langs": cmd_langs, "eval": cmd_eval,
+    return {"index": cmd_index, "query": cmd_query, "serve": cmd_serve, "recall": cmd_recall, "langs": cmd_langs, "eval": cmd_eval,
             "embed-check": cmd_embed_check, "embed-setup": cmd_embed_setup}[args.cmd](args)
 
 
