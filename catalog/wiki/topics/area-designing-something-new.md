@@ -10,6 +10,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
   - raw/repos/fission-ai-openspec-desk-check-2026-11-21.md
   - raw/repos/github-spec-kit-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
@@ -84,6 +85,7 @@ Neighbouring areas: [Writing code with agents](area-writing-code-with-agents.md)
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md)
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
 - [raw/repos/fission-ai-openspec-desk-check-2026-11-21.md](../../raw/repos/fission-ai-openspec-desk-check-2026-11-21.md)
 - [raw/repos/github-spec-kit-desk-check-2026-11-21.md](../../raw/repos/github-spec-kit-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)

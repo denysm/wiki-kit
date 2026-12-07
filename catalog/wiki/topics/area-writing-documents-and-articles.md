@@ -9,6 +9,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
   - raw/repos/blader-humanizer-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
@@ -60,6 +61,7 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md)
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
 - [raw/repos/blader-humanizer-desk-check-2026-11-21.md](../../raw/repos/blader-humanizer-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
