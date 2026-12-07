@@ -13,15 +13,16 @@ sources:
   - raw/repos/fission-ai-openspec-desk-check-2026-11-21.md
   - raw/repos/github-spec-kit-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
+  - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md
   - raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md
   - raw/repos/obra-superpowers-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-11-25
+updated: 2026-12-07
 tags: [catalog, area, area-designing-something-new]
 confidence: high
 volatility: hot
-verified: 2026-11-21
+verified: 2026-12-07
 summary: "Generated area page: cards and parts that serve designing something new tasks, with their status."
 ---
 
@@ -86,6 +87,7 @@ Neighbouring areas: [Writing code with agents](area-writing-code-with-agents.md)
 - [raw/repos/fission-ai-openspec-desk-check-2026-11-21.md](../../raw/repos/fission-ai-openspec-desk-check-2026-11-21.md)
 - [raw/repos/github-spec-kit-desk-check-2026-11-21.md](../../raw/repos/github-spec-kit-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
+- [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
 - [raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md](../../raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md)
 - [raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md](../../raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md)
 - [raw/repos/obra-superpowers-desk-check-2026-11-21.md](../../raw/repos/obra-superpowers-desk-check-2026-11-21.md)

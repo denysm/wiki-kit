@@ -19,14 +19,15 @@ sources:
   - raw/repos/fission-ai-openspec-desk-check-2026-11-21.md
   - raw/repos/github-spec-kit-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
+  - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md
   - raw/repos/obra-superpowers-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-11-25
+updated: 2026-12-07
 tags: [catalog, area, area-writing-code-with-agents]
 confidence: medium
 volatility: hot
-verified: 2026-11-25
+verified: 2026-12-07
 summary: "Generated area page: cards and parts that serve writing code with agents tasks, with their status."
 ---
 
@@ -140,5 +141,6 @@ Neighbouring areas: [Designing something new](area-designing-something-new.md), 
 - [raw/repos/fission-ai-openspec-desk-check-2026-11-21.md](../../raw/repos/fission-ai-openspec-desk-check-2026-11-21.md)
 - [raw/repos/github-spec-kit-desk-check-2026-11-21.md](../../raw/repos/github-spec-kit-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
+- [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
 - [raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md](../../raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md)
 - [raw/repos/obra-superpowers-desk-check-2026-11-21.md](../../raw/repos/obra-superpowers-desk-check-2026-11-21.md)

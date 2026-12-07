@@ -21,3 +21,5 @@
 ## [2026-11-25] trial | egm-lite use record — four rounds on a leak-check rule against a rewritten history coming back → raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md; egm card Tried row and sources
 
 ## [2026-11-25] lint | local command: 0 critical, 0 warnings, 0 suggestions, 3 auto-fixed
+
+## [2026-12-07] desk check | google/elephant-goldfish-model 0.2.0 (delta from 70406c4 and ef27af6) → raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md; card to 0.2.0: personas and standards unchanged, egm-lite preamble only, new egm-in-chat (candidate), no new network call; comprehension and egm-lite stay in use

@@ -4,10 +4,11 @@ category: reference
 kind: plugin
 areas: [designing-something-new, writing-code-with-agents, writing-documents-and-articles]
 repo: google/elephant-goldfish-model
-version: "0.1.1"
+version: "0.2.0"
 licence: Apache-2.0
-desk_checked: 2026-11-21
+desk_checked: 2026-12-07
 sources:
+  - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-leak-check-and-setup-script.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md
@@ -15,17 +16,17 @@ sources:
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/notes/trials/2026-11-21-egm-comprehension-catalog-design-review.md
 created: 2026-11-21
-updated: 2026-11-25
+updated: 2026-12-07
 tags: [catalog, card, area-designing-something-new, area-writing-code-with-agents, area-writing-documents-and-articles, kind-plugin, claude-code, skills, agents, design-review, specifications]
 confidence: high
 volatility: hot
-verified: 2026-11-21
-summary: "Agent plugin for designing with full context and reviewing with fresh, context-free reviewer subagents: 8 skills (brainstorm, draft, staged review, review loop, resolve, codebase READMEs, drift report, a light loop for small changes), 10 reviewer personas, 5 document standards. No hooks, no telemetry; read from a clone. The comprehension persona and egm-lite are in use, the standard form is in the kit's card standard, the rest wait for a task."
+verified: 2026-12-07
+summary: "Agent plugin for designing with full context and reviewing with fresh, context-free reviewer subagents: 8 skills (brainstorm, draft, staged review, review loop, resolve, codebase READMEs, drift report, a light loop for small changes), 10 reviewer personas, 5 document standards, plus a ChatGPT-only same-context skill. No hooks, no telemetry; read from a clone at v0.2.0. The comprehension persona and egm-lite are in use, the standard form is in the kit's card standard, the rest wait for a task."
 ---
 
 # google/elephant-goldfish-model
 
-> An agent plugin (kind `plugin`, licence Apache-2.0, version `0.1.1` read at commit `70406c4` of `main`): the "Elephant" drafts with the project's context, "Goldfish" reviewer subagents read the document without the earlier conversation, and the user decides. 8 skills, 10 personas, 5 document standards; no hooks and no telemetry. Here its parts are read from a clone and the plugin is not installed.
+> An agent plugin (kind `plugin`, licence Apache-2.0, version `0.2.0` read at the tag `v0.2.0`, commit `95a088f`; first read in full at `70406c4`): the "Elephant" drafts with the project's context, "Goldfish" reviewer subagents read the document without the earlier conversation, and the user decides. 8 skills, 10 personas, 5 document standards, and `egm-in-chat` in the OpenAI package; no hooks and no telemetry. Here its parts are read from a clone and the plugin is not installed.
 
 ## Tasks it serves
 
@@ -47,16 +48,16 @@ summary: "Agent plugin for designing with full context and reviewing with fresh,
 
 ## Run it here
 
-- **Clone**: `git clone --depth 1 https://github.com/google/elephant-goldfish-model $EXTERNAL/elephant-goldfish-model`, read-only. This card read `main` at commit `70406c4`, 48 commits after the `v0.1.1` release; `egm-lite` exists only on `main`. For the release add `--branch v0.1.1`.
-- **Version**: `0.1.1` (manifest). Before relying on this card: `gh api repos/google/elephant-goldfish-model --jq .pushed_at` and `gh api repos/google/elephant-goldfish-model/releases/latest --jq .tag_name`.
+- **Clone**: `git clone --branch v0.2.0 https://github.com/google/elephant-goldfish-model $EXTERNAL/elephant-goldfish-model`, read-only. This card read the tag `v0.2.0` (commit `95a088f`); `egm-lite` is in this release. An older clone: `git fetch --tags && git checkout v0.2.0`.
+- **Version**: `0.2.0` (manifest and release, 2026-12-04). Before relying on this card: `gh api repos/google/elephant-goldfish-model --jq .pushed_at` and `gh api repos/google/elephant-goldfish-model/releases/latest --jq .tag_name`.
 - **Read**: `skills/<skill>/SKILL.md`, reading `${CLAUDE_PLUGIN_ROOT}` as `$EXTERNAL/elephant-goldfish-model`. For a reviewer, spawn a general-purpose subagent told to read `agents/<persona>.md` first, as the skills allow; tell it to stay read-only and pass only the target, persona and standard paths. One skill runs another by reading its `SKILL.md` in the same thread.
-- **In use**: `comprehension` at `0.1.1` (commit `70406c4`), read from the clone, as a fresh reviewer of a design document and its sample card against the kit's card standard. The catalog design plans the same review for each new card. `egm-lite` (re-read at `ef27af6` on 2026-11-24: one change, #511, standalone diff reviews resolve in chat with no checklist; rubric and reviewer contract unchanged), read from the clone and followed by hand, with fresh general-purpose subagents as Goldfish reviewers: Section 4 on an existing diff, then Section 5 triage and `exec`.
+- **In use**: `comprehension` at `0.2.0` (persona unchanged since `70406c4`), read from the clone, as a fresh reviewer of a design document and its sample card against the kit's card standard. The catalog design plans the same review for each new card. `egm-lite` at `0.2.0` (re-read at `ef27af6` on 2026-11-24: #511, standalone diff reviews resolve in chat with no checklist; at `v0.2.0` only the Codex/ChatGPT preamble and a logo field changed, rubric and reviewer contract unchanged), read from the clone and followed by hand, with fresh general-purpose subagents as Goldfish reviewers: Section 4 on an existing diff, then Section 5 triage and `exec`.
 - **Switch off**: nothing. `docs/privacy.md` names no telemetry endpoint and no network call was found in skills, personas or resources; the analytics in `site/` belong to the website, not the plugin. `egm-bootstrap` may run a project's formatter, which can reach a package registry.
 - **Do not install**: the plugin (`claude plugin install egm@egm`) in any scope; a real install waits for the user's yes. It has no hooks. To see its read-only adapters work, run one session `claude --plugin-dir <copy>` on a uniquely named copy from a scratch folder.
 
 ## What's inside
 
-Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/agents/`), 5 standards and their shared form, the shared execution instructions. No hooks, no `commands/`. Ports for other hosts are not listed.
+Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/agents/`), 5 standards and their shared form, the shared execution instructions; since `v0.2.0` also `egm-in-chat` in the OpenAI package. No hooks, no `commands/`. Other ports are not listed.
 
 | Part | What it does | Status | Without plugin | Check when |
 |------|--------------|--------|----------------|------------|
@@ -67,8 +68,8 @@ Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/ag
 | `egm-resolve` | Sorts findings into contest (with evidence), escalate, fix, decline; writes `goldfish_review_report.md`; applies approved edits. | candidate | Works; run it in the session that wrote the document. | Try it with the first `egm-review-loop` run. |
 | `egm-bootstrap` | Writes a `README.md` contract (interfaces, invariants, side effects) per folder of a code tree; asks before more than 15 subdirectories; no code edits, no commits. | candidate | Works; needs a shell and write access, subagents for large trees. | Try it on a script repo with undocumented folders, `target_filename` set; re-read first, upstream changed it after the clone. |
 | `egm-drift-report` | Compares each design doc or README in a folder with the code; lists only divergences. | candidate | Works; no subagents. | Try it on design docs whose code has moved on. |
-| `egm-lite` | Small-change loop: critique, checklist, fresh spec review, `exec`, fresh diff review, resolution. Not in `v0.1.1`. | in use | Works; subagents for the reviews, git for the diff. | Without the plugin the reviewers still load the user's own instruction file; write the checklist to the working directory as the Claude guide asks. |
-| `comprehension` | Naive reader: paraphrases what the document proposes, then flags undefined project terms, assumed steps, vague explanations; an unparaphrasable section is a Blocker. | in use | Works as a general-purpose subagent reading the persona; tell it to stay read-only. | Re-check the persona file on a release after `0.1.1`. |
+| `egm-lite` | Small-change loop: critique, checklist, fresh spec review, `exec`, fresh diff review, resolution. First released in `v0.2.0`. | in use | Works; subagents for the reviews, git for the diff. | Without the plugin the reviewers still load the user's own instruction file; write the checklist to the working directory as the Claude guide asks. |
+| `comprehension` | Naive reader: paraphrases what the document proposes, then flags undefined project terms, assumed steps, vague explanations; an unparaphrasable section is a Blocker. | in use | Works as a general-purpose subagent reading the persona; tell it to stay read-only. | Re-check the persona file on a release after `0.2.0`. |
 | `design_critic` | Hostile critic: gaps against the standard, unbacked assumptions, unmitigated risks. | candidate | Works as a general-purpose subagent reading the persona. | Try it with `feature-spec-standard` on a design with cost or scale claims. |
 | `structural` | Heading hierarchy, required sections from the standard, Markdown and link form. | candidate | Same. | Try it with the card standard on a new card, beside `comprehension`. |
 | `style` | Copy editor: hyperbole, jargon, filler, subjective praise, uncalibrated claims. | candidate | Same. | Try it on an article or README before publishing. |
@@ -84,6 +85,7 @@ Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/ag
 | `re-implementation-standard` | Bar for documenting code so a fresh reader could rewrite it without guessing. | candidate | Plain text. | Try it on a README written by `egm-bootstrap`. |
 | `zoom-out-standard` | Bar for a high-level design: context, root problem, simplicity, no weeds, reuse. | candidate | Plain text. | Try it with `zoom_out` on a plan that adds a component. |
 | Standard form (shared by the five standards) | One line on what the bar is for, a Core Principle naming the fresh reader who must succeed, named rules. | method taken | Plain text. The kit's `docs/catalog-card-standard.md` is written in this form. | Re-read when a release adds or reshapes the standards. |
+| `egm-in-chat` | ChatGPT web and desktop only (OpenAI package): brainstorm, plan or document review in the same chat, no shell, no independent reviewers; ends with "Same-context review, not independent." and answers Decision, Blockers, Fix while proceeding, Smallest next step. | candidate | Not a Claude Code skill; its text can be read as a prompt. | Only for a kit user on ChatGPT without a shell; in Claude Code a fresh-subagent review does more. |
 | `execution_instructions.md` | Rules for design skills: no production code, a consensus gate per step, one question at a time, stop on a contradiction. | candidate | Plain text; `egm-draft` loads it. | Read with `egm-draft`. |
 
 ## Tried
@@ -98,7 +100,7 @@ Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/ag
 
 ## Verdict
 
-No verdict for the repository as a whole: its parts are read from the clone one by one, and the plugin is not installed (it has no hooks or telemetry, so that is a rule of the kit, not a risk found here). One persona is in real use as a fresh reviewer, the form of its standards shaped the kit's card standard, and the other parts are candidates for design and code-review tasks. Revisit when a release after `0.1.1` appears (re-check `comprehension` first, and `egm-lite`, which no release holds yet), or when a design document for a code repo needs a staged review.
+No verdict for the repository as a whole: its parts are read from the clone one by one, and the plugin is not installed (it has no hooks or telemetry, so that is a rule of the kit, not a risk found here). One persona is in real use as a fresh reviewer, the form of its standards shaped the kit's card standard, and the other parts are candidates for design and code-review tasks. Revisit when a release after `0.2.0` appears (re-check `comprehension` and `egm-lite` first), or when a design document for a code repo needs a staged review.
 
 ## See Also
 
@@ -110,6 +112,7 @@ No verdict for the repository as a whole: its parts are read from the clone one 
 
 ## Sources
 
+- [Desk check: google/elephant-goldfish-model 0.2.0](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md): delta from the parts read before to `v0.2.0`; personas and standards unchanged, `egm-lite` preamble only, new `egm-in-chat`, no new network call.
 - [Desk check: google/elephant-goldfish-model 0.1.1](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md): every part read from the clone, freshness through the GitHub API, the kit's use of it.
 - [Use record: comprehension persona, reviewing a catalog design document](../../raw/notes/trials/2026-11-21-egm-comprehension-catalog-design-review.md): the real use behind `comprehension` being in use and the Tried row.
 - [Use record summary: egm-lite, 17 diff reviews on a private native macOS app](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md): totals of the per-change records kept in the owner's private repository; the source of `egm-lite` being in use and of its re-read at `ef27af6`.

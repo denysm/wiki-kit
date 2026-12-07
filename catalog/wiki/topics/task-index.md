@@ -53,6 +53,7 @@ sources:
   - raw/repos/google-deepmind-alphafold-desk-check-2026-11-21.md
   - raw/repos/google-deepmind-code-verification-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
+  - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md
   - raw/repos/insidegui-audiocap-desk-check-2026-11-21.md
   - raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md
@@ -83,11 +84,11 @@ sources:
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-11-25
+updated: 2026-12-07
 tags: [catalog, area, task-index]
 confidence: low
 volatility: hot
-verified: 2026-11-25
+verified: 2026-12-07
 summary: "Generated entry to the catalog: one table per area, each task in the words an agent arrives with, the part to open, its status, and why a rejected part is not the answer."
 ---
 
@@ -663,6 +664,7 @@ Area page: [Science](area-science.md).
 - [raw/repos/google-deepmind-alphafold-desk-check-2026-11-21.md](../../raw/repos/google-deepmind-alphafold-desk-check-2026-11-21.md)
 - [raw/repos/google-deepmind-code-verification-desk-check-2026-11-21.md](../../raw/repos/google-deepmind-code-verification-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
+- [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
 - [raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md](../../raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md)
 - [raw/repos/insidegui-audiocap-desk-check-2026-11-21.md](../../raw/repos/insidegui-audiocap-desk-check-2026-11-21.md)
 - [raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md](../../raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md)
