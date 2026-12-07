@@ -25,3 +25,5 @@
 ## [2026-12-07] desk check | google/elephant-goldfish-model 0.2.0 (delta from 70406c4 and ef27af6) → raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md; card to 0.2.0: personas and standards unchanged, egm-lite preamble only, new egm-in-chat (candidate), no new network call; comprehension and egm-lite stay in use
 
 ## [2026-12-07] trial | egm-lite summary record for 2026-11-26 to 2026-12-07 — 28 more private-app use records: 48 rounds, 387 findings (with the first summary 45 records, 83 rounds, 572 findings) → raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md; egm card Tried row and sources
+
+## [2026-12-07] trial | egm-lite summary 2026-11-26 to 2026-12-07 updated: one late record (14 rounds, 104 findings, rebuilt from git and transcripts) → 29 records, 62 rounds, 491 findings; with the first summary 46 records, 97 rounds, 676 findings
