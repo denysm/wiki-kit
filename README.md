@@ -20,6 +20,7 @@ Status: draft. Merged from two working copies (work and home). The installers ar
 | `docs/meeting-recordings-to-markdown.md` | Meeting recordings to Markdown with no tokens: local Whisper for wording, Teams turns for speakers, scene-change frames |
 | `docs/testing-specialists.md` | How to test a specialist against the no-specialist baseline before 1.0 |
 | `docs/catalog-design.md`, `docs/catalog-card-standard.md` | The tool catalog: design (areas, cards, statuses, desk checks, trials, freshness) and the 29-question quality bar of a card |
+| `docs/fair-layer.md` | FAIR layer for a wiki root: stable ids, `ids.csv`, tombstones, access rule, `derived_by`, line citations, export with leak check, product card and DCAT 3 catalogue; design and 12-step build plan (not built yet) |
 | `docs/llm-wiki-portable-playbook.md` | The method in full: layout, frontmatter, ADRs, confidentiality, cost, quality gates, cold start |
 | `templates/hub-CLAUDE.md` | Starting rules for a new hub (fill in the `{...}` placeholders) |
 | `templates/global-CLAUDE.md` | Personal rules for all projects: progress updates while working (plan first, one line per step), skill and plugin suggestions, routing work to the right tool. The installers put it into `~/.claude/CLAUDE.md` with `scripts/global_rules.py`: created when missing, otherwise only the sections whose headings it lacks are appended (backup first); dry run unless `--apply` |
