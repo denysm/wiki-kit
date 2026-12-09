@@ -18,6 +18,9 @@ from pathlib import Path
 
 import openpyxl
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 HOME = str(Path.home())
 TODAY = date.today().isoformat()
 
@@ -85,6 +88,7 @@ def convert(item):
           f"source_date: {item.get('source_date', 'unknown')}"]
     for k, v in (item.get("extra") or {}).items():
         fm.append(f"{k}: {v}")
+    fm += fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)})
     fm += ["---", "", f"# {item['title']}", "",
            f"> Extracted {TODAY} from `{src.name}`. Workbook properties: creator {p.creator}, last modified by "
            f"{p.lastModifiedBy}, created {p.created}, modified {p.modified}. Cached values, not formulas."

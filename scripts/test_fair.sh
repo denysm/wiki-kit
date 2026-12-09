@@ -144,4 +144,107 @@ if grep -q "$PV" "$s/pw.md"; then echo "FAIL: password left after --fix"; fail=1
 has "pw: placeholder kept" "$s/pw.md" 'DB_PASS'
 has "pw: angle placeholder kept" "$s/pw.md" '<your-password>'
 
+# --- step 3: identifiers, derived_by and ids.csv ----------------------------
+st() { "$PY" -I "$here/fair_stamp.py" "$@"; }
+tree() { (cd "$1" && find . -type f | LC_ALL=C sort | xargs cksum | cksum); }
+ids="$w/.audit/fair/ids.csv"
+R='--derived-by=raw/notes/*=human'; L='--derived-by=raw/*.local.md=script:atlassian_export@unknown'
+before=$(tree "$w")
+no "--check on an unstamped root" "$here/fair_stamp.py" --check "$w"
+ok "--dry-run" "$here/fair_stamp.py" --dry-run "$w"
+says "--dry-run lists a file" "would stamp raw/notes/2026-01-01-own-note.md: id=notes:"
+says "--dry-run counts undecided raw files" "undecided 3"
+[ "$(tree "$w")" = "$before" ] || { echo "FAIL: --dry-run or --check changed the root"; fail=1; }
+no "a bad --derived-by value is refused" "$here/fair_stamp.py" --derived-by 'raw/*=guess' "$w"
+ok "stamp" "$here/fair_stamp.py" "$R" "$L" "$w"
+says "stamp: summary" "6 files; stamped id 4, derived_by 4; undecided 0, malformed 1"
+says "stamp: malformed file named" "malformed frontmatter, skipped: raw/notes/2026-01-05-broken.md"
+has "confluence page gets its system form" "$w/raw/articles/2026-01-02-confluence-page.local.md" '^id: "conf:SP:123"$'
+has "jira issue gets its system form" "$w/raw/data/2026-01-03-jira-abc-12-thing.local.md" '^id: "jira:ABC-12"$'
+has "a note gets a hash of its category" "$w/raw/notes/2026-01-01-own-note.md" '^id: "notes:[0-9a-f]\{12\}"$'
+has "a note gets the --derived-by rule" "$w/raw/notes/2026-01-01-own-note.md" '^derived_by: "human"$'
+has "an export gets its rule" "$w/raw/data/2026-01-03-jira-abc-12-thing.local.md" '^derived_by: "script:atlassian_export@unknown"$'
+has "an article gets wiki: and model" "$w/wiki/concepts/a-concept.md" '^id: "wiki:[0-9a-f]\{12\}"$'
+has "an article gets model" "$w/wiki/concepts/a-concept.md" '^derived_by: "model"$'
+has "an existing id is kept" "$w/output/summary.md" '^id: "out:fixedvalue01"$'
+has "fields go at the end of the frontmatter" "$w/raw/notes/2026-01-01-own-note.md" 'source_date: 2026-01-01'
+sed -n '/^source_date/{n;p;}' "$w/raw/notes/2026-01-01-own-note.md" | grep -q '^id: ' || { echo "FAIL: id not right after the old fields"; fail=1; }
+[ "$(wc -l < "$ids")" -eq 6 ] || { echo "FAIL: ids.csv should hold a header and 5 rows"; cat "$ids"; fail=1; }
+has "ids.csv: effective sensitivity of an unknown value" "$ids" '^wiki:[0-9a-f]*,wiki/concepts/a-concept.md,,2026-01-04,confidential$'
+has "ids.csv: unknown source_date and no updated gives no date" "$ids" '^jira:ABC-12,raw/data/2026-01-03-jira-abc-12-thing.local.md,jira:ABC-12,,internal$'
+once=$(tree "$w")
+ok "second stamp" "$here/fair_stamp.py" "$R" "$L" "$w"
+says "second stamp: nothing to do" "stamped id 0, derived_by 0;.*ids.csv unchanged"
+[ "$(tree "$w")" = "$once" ] || { echo "FAIL: a second stamp changed files"; fail=1; }
+ok "--check after stamping" "$here/fair_stamp.py" --check "$R" "$L" "$w"
+no "raw_check on the stamped root flags the malformed file" "$here/raw_check.py" --wiki "$w"
+says "stamped root: malformed file has errors" "2026-01-05-broken.md:1: error fair-missing-id"
+silent "stamped root: stamped files are complete" "own-note.md:1: error"
+rm "$w/raw/notes/2026-01-05-broken.md"
+
+# a copy of an issue in another folder gets @<folder>
+mkdir -p "$w/raw/data/old"
+sed -e '/^id:/d' -e '/^derived_by:/d' "$w/raw/data/2026-01-03-jira-abc-12-thing.local.md" > "$w/raw/data/old/2026-01-03-jira-abc-12-copy.local.md"
+ok "a copy in another folder" "$here/fair_stamp.py" "$L" "$w"
+has "the copy gets @<folder>" "$w/raw/data/old/2026-01-03-jira-abc-12-copy.local.md" '^id: "jira:ABC-12@raw/data/old"$'
+
+# one page exported twice under two names
+for n in one two; do printf -- '---\ntitle: "P"\nsource: "confluence:SP/pageId=555"\nid: "conf:SP:555"\nderived_by: "human"\n---\n' > "$w/raw/articles/2026-01-06-page-$n.local.md"; done
+cp "$w/raw/notes/2026-01-01-own-note.md" "$t/own-note.before"
+printf -- '---\ntitle: "Unstamped"\nsource: "x"\n---\n' > "$w/raw/notes/2026-01-07-new.md"
+no "a page exported twice exits 1" "$here/fair_stamp.py" "$R" "$w"
+says "duplicates: example given" "conf:SP:555: raw/articles/2026-01-06-page-one.local.md, raw/articles/2026-01-06-page-two.local.md"
+has "duplicates: nothing written" "$w/raw/notes/2026-01-07-new.md" '^source: "x"$'
+if grep -q '^id:' "$w/raw/notes/2026-01-07-new.md"; then echo "FAIL: a file was stamped despite duplicates"; fail=1; fi
+rm "$w/raw/articles/2026-01-06-page-"*.local.md
+# two unstamped exports of one page in the same folder are duplicates too
+for n in one two; do printf -- '---\ntitle: "P"\nsource: "confluence:SP/pageId=777"\n---\n' > "$w/raw/articles/2026-01-08-page-$n.local.md"; done
+no "same page twice in one folder exits 1" "$here/fair_stamp.py" "$R" "$L" "$w"
+says "same folder: duplicate named" "conf:SP:777: "
+rm "$w/raw/articles/2026-01-08-page-"*.local.md
+
+# a moved file keeps its id; an absent local export keeps its row; a removed file is counted
+ok "stamp the new note" "$here/fair_stamp.py" "$R" "$w"
+nid=$(sed -n 's/^id: "\(.*\)"$/\1/p' "$w/raw/notes/2026-01-01-own-note.md")
+mkdir -p "$w/raw/notes/sub"; mv "$w/raw/notes/2026-01-01-own-note.md" "$w/raw/notes/sub/renamed.md"
+rm "$w/raw/articles/2026-01-02-confluence-page.local.md" "$w/wiki/concepts/a-concept.md"
+ok "stamp after a move" "$here/fair_stamp.py" "$R" "$w"
+says "the move is printed" "moved: raw/notes/2026-01-01-own-note.md -> raw/notes/sub/renamed.md"
+says "local-missing and gone counted" "local-missing 1, gone 1;"
+has "the moved file keeps its id" "$ids" "^$nid,raw/notes/sub/renamed.md,"
+has "an absent local export keeps its row" "$ids" '^conf:SP:123,raw/articles/2026-01-02-confluence-page.local.md,'
+if grep -q 'a-concept.md' "$ids"; then echo "FAIL: a removed article kept its row"; fail=1; fi
+ok "--check after the move" "$here/fair_stamp.py" --check "$R" "$w"
+
+# several roots: a shared id is information, not a duplicate
+w2="$t/wiki2"; mkdir -p "$w2/output"; cp "$w/output/summary.md" "$w2/output/"
+ok "two roots" "$here/fair_stamp.py" "$w" "$w2"
+says "shared id reported as information" "info: 1 id(s) shared across roots (not duplicates): out:fixedvalue01"
+
+# system forms, as the exporters and the stamper derive them
+run - <<EOF || { echo "FAIL: system_id forms"; cat "$t/out"; fail=1; }
+import sys; sys.path.insert(0, "$here"); import fair_schema as f
+cases = {("confluence:SP/pageId=12", ""): "conf:SP:12",
+         ("confluence:SP/pageId=12/attachment/Big Plan.pptx", ""): "conf:SP:12/att:big-plan-pptx",
+         ("confluence:site/SP/page=34", ""): "conf:SP:34",
+         ("jira:AB-7 (epic) + child issues", ""): "jira:AB-7",
+         ("jira:AB-7/attachment/x.pdf", ""): "jira:AB-7/att:x-pdf",
+         ("jira:site/AB (CSV export 2026-01-01)", "Jira AB-9: thing"): "jira:AB-9",
+         ("jira:site/AB (CSV export 2026-01-01)", "Jira AB unparented issues: ui"): "jira:AB/unparented-ui",
+         ("jira:site/AB (CSV export 2026-01-01)", "Jira AB index: epics and unparented groups"): "jira:AB/index",
+         ("https://example.com/a", "A"): None}
+bad = [(k, f.system_id(*k), v) for k, v in cases.items() if f.system_id(*k) != v]
+sys.exit(f"wrong: {bad}" if bad else 0)
+EOF
+
+# a converter writes derived_by; scaffold_wiki.py starts a root with the layer
+printf 'WEBVTT\n\n00:00:01.000 --> 00:00:03.000\nHello there.\n' > "$t/m.vtt"
+printf '[{"src": "%s", "out": "%s", "title": "M", "source": "m.vtt", "source_date": "unknown"}]' "$t/m.vtt" "$t/m.local.md" > "$t/plan.json"
+ok "vtt2md" "$here/vtt2md.py" "$t/plan.json"
+has "a converter writes derived_by" "$t/m.local.md" '^derived_by: "script:vtt2md@[0-9a-f unknow]*"$'
+tpl="$t/tpl"; mkdir -p "$tpl/raw"; printf '# i\n' > "$tpl/raw/_index.md"
+printf -- '---\ntitle: "Tpl Topic Guide"\ncreated: 2026-10-15\nupdated: 2026-10-15\n---\n\n# Tpl Topic Guide\n' > "$tpl/schema.md"
+ok "scaffold_wiki" "$here/scaffold_wiki.py" "$tpl" "$t/new" "New" "A new wiki" "Scope"
+has "a new root has ids.csv" "$t/new/.audit/fair/ids.csv" '^id,path,source,date,sensitivity$'
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

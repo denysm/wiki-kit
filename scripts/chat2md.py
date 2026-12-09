@@ -31,6 +31,7 @@ from zoneinfo import ZoneInfo
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import raw_check  # noqa: E402
+import fair_schema  # noqa: E402
 
 AUTHOR = os.environ.get("WIKI_KIT_AUTHOR", "unknown")  # your name, for authors:
 TZ = None  # set from --tz; None = this machine's local time
@@ -217,6 +218,7 @@ def render(c: dict, exported: str) -> str:
         f"authors: [{AUTHOR}, {label}]",
         f"source_date: {d0}",
         f"source_updated: {d1}",
+        *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}),
         "---",
         "",
         f"# {c['title']}",

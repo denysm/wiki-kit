@@ -17,6 +17,7 @@ from datetime import datetime
 # checker agree.
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling import under python3 -I
 from raw_check import INTERNAL_KINDS, MARK, SECRET_PATTERNS, URL_RE  # noqa: E402
+import fair_schema  # noqa: E402
 
 # A verbatim .local.md export keeps infrastructure ids (buckets, ARNs, instance ids):
 # only real credentials are redacted.
@@ -263,7 +264,9 @@ def main():
         fm = ["---", f"title: {ys(title)}", f"source: {ys(a.label)}", f"url: {ys(url)}", "type: articles",
               f"ingested: {a.date}", f"tags: [{', '.join(tags)}]", f"summary: {ys(redact(summ))}",
               f"authors: [{rep}]", f"source_date: {latest}", f"issue_keys: {len(keys)}",
-              "sensitivity: confidential", "---", "", f"# {title}", ""]
+              "sensitivity: confidential",
+              *fair_schema.fm_lines({"id": fair_schema.system_id(a.label, title), "derived_by": fair_schema.derived_by_script(__file__)}),
+              "---", "", f"# {title}", ""]
         body = [l for m in mem for l in issue_md(m)]
         open(os.path.join(out, fn), "w", encoding="utf-8").write("\n".join(fm + body))
         written.append(fn)
@@ -275,7 +278,9 @@ def main():
          f"url: {ys(a.board)}", "type: articles", f"ingested: {a.date}", "tags: [" + ", ".join(dict.fromkeys(base_tags + [tg for _, tg in rules])) + "]",
          f"summary: {ys(f'Index of {len(allk)} {a.project} issues in {len(idx_epics)} epics and {len(idx_unp)} unparented groups, created {cr[0]} to {cr[-1]}.')}",
          "authors: [unknown]", f"source_date: {max(i['updated'] for i in issues.values() if i['updated'])}",
-         f"issue_keys: {len(allk)}", "sensitivity: confidential", "---", "", f"# Jira {a.project} index", "",
+         f"issue_keys: {len(allk)}", "sensitivity: confidential",
+         *fair_schema.fm_lines({"id": f"jira:{a.project}/index", "derived_by": fair_schema.derived_by_script(__file__)}),
+         "---", "", f"# Jira {a.project} index", "",
          "## Epics", "", "| Key | Summary | Status | Component | Children | Created | Sprints |", "|---|---|---|---|---|---|---|"]
     for g, e, n, sps, comps in idx_epics:
         sp = f"{sps[0]} … {sps[-1]}" if len(sps) > 1 else (sps[0] if sps else "—")

@@ -1,6 +1,6 @@
 # FAIR layer for llm-wiki roots: design and build plan
 
-Status: accepted by the owner on 2026-12-08; not built yet. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
+Status: accepted by the owner on 2026-12-08; steps 1–3 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
 
 The FAIR layer makes a wiki root (a hub topic or a project `.wiki/`) a data product: every file has a stable identifier, a level that says who may read it, a record of how it was made, typed links to what it cites, and a record of what was removed. An export step turns a root into a shareable folder with a terms file, a product card, a citation file and a DCAT 3 catalogue entry. The mechanisms follow a working implementation on another clone of the kit; this document adapts them to llm-wiki and to the kit's scripts.
 
@@ -77,6 +77,16 @@ Built: `raw_check.py` (`redact()` keeps lines; `scan()` finds a key block and an
 - Done when: a test file with a PEM block has the same line count after `--fix`, and each new kind is caught and redacted.
 
 ### Step 3. Identifiers and `ids.csv` [builder]
+
+Built: `scripts/fair_stamp.py`; `derived_by` in `doc2md.py`, `chat2md.py`, `html2md.py`, `mhtml2md.py`, `mail2md.py`, `vtt2md.py`, `xlsx2md.py`, `cowork2md.py`; `id` too in `atlassian_export.py`, `jiracsv2md.py` and `mhtml2md.py` (a Confluence snapshot has a page id); `scaffold_wiki.py`. `meeting2md.py` writes no frontmatter, so it has nothing to stamp. Builder calls made here:
+
+- The stamper does not guess `derived_by` for raw files: `--derived-by GLOB=VALUE` (fnmatch on the path relative to the root, first match wins) decides; `wiki/` and `output/` default to `model`; a raw file no rule matches stays without the field, is counted as undecided and becomes an error in `raw_check.py --wiki` once the root is stamped.
+- `@<folder>` is added only when the system form is already held by a file in another folder; two files of one folder with one system form are duplicates.
+- Duplicates stop the run before anything is written.
+- `jiracsv2md.py` groups that are not one issue get `jira:<PROJECT>/unparented-<group>` and `jira:<PROJECT>/index`; an attachment converted beside its page gets `<page id>/att:<name>`.
+- A re-export by `atlassian_export.py` keeps the `id` already in the file it overwrites.
+- Step 4 parts needed for a correct `ids.csv` are in already: a row of an absent `*.local.md` is kept (`local-missing`), a move is printed, a removed file is counted as `gone`; `tombstones.csv` waits for step 4.
+- A dry run over the owner's hub found real duplicates: one tracker issue exported several times, on different dates, into the same folder. They are resolved at rollout, not by the stamper.
 
 - New `scripts/fair_stamp.py ROOT [--check] [--dry-run]`: assigns `id` and `derived_by` where missing (raw files first, then articles, then outputs), writes `.audit/fair/ids.csv` (`id, path, source, date, sensitivity`; `date` = `source_date`, else `updated`), exits 1 on duplicates with up to 3 examples. `--check` changes nothing and exits 1 when a stamp run would change something. Prints one summary line.
 - `atlassian_export.py` and `jiracsv2md.py` write `id` and `derived_by: script:<name>@<commit>`; the other converters (`doc2md.py`, `chat2md.py`, `meeting2md.py`, `html2md.py`, `mhtml2md.py`, `mail2md.py`, `vtt2md.py`, `xlsx2md.py`, `cowork2md.py`) write `derived_by`.

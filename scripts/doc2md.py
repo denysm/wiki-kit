@@ -12,6 +12,9 @@ import re
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 TODAY = __import__("datetime").date.today().isoformat()
 HOME = str(Path.home())
 
@@ -110,6 +113,7 @@ for item in json.loads(Path(sys.argv[1]).read_text(encoding="utf-8")):
     ]
     for k, v in (item.get("extra") or {}).items():
         fm.append(f"{k}: {v}")
+    fm += fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)})
     fm += ["---", "", f"# {item['title']}", "",
            f"> Text extracted {TODAY} from `{src.name}` ({src.suffix.lstrip('.')}). Original: `{source}`.",
            "", body, ""]

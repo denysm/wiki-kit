@@ -26,6 +26,9 @@ from urllib.parse import urlparse, unquote
 from bs4 import BeautifulSoup, NavigableString
 from markdownify import markdownify
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 NOT_CAPTURED = "[content not captured in the browser snapshot]"
 
 SECRET_PATTERNS = [
@@ -389,7 +392,10 @@ def main():
             fm.append(f"version_label: {yaml_str(vlab)}")
         if d["crumb"] and d["crumb"].count(" / ") >= 2:
             fm.append(f"parent: {yaml_str(d['crumb'])}")
-        fm += [f"sensitivity: {a.sensitivity}", "---", "", f"# {d['title']}", "",
+        src = "confluence:%s/%s/%s=%s" % (a.instance, d["space"], d["kind"], d["pid"])
+        fm += [f"sensitivity: {a.sensitivity}",
+               *fair_schema.fm_lines({"id": fair_schema.system_id(src), "derived_by": fair_schema.derived_by_script(__file__)}),
+               "---", "", f"# {d['title']}", "",
                f"> Verbatim Markdown conversion of a browser snapshot (`{p.name}`, saved {snap}). "
                f"The original stays in Confluence; see `url`.", "", ""]
         text = "\n".join(fm) + body + "\n"

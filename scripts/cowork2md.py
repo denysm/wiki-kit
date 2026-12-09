@@ -14,6 +14,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 base = Path(sys.argv[1])
 plan = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
 TODAY = __import__("datetime").date.today().isoformat()
@@ -95,6 +98,7 @@ for item in plan:
         f"authors: [{os.environ.get('WIKI_KIT_AUTHOR', 'unknown')}, Claude]",
         f"source_date: {created:%Y-%m-%d}",
         f"source_updated: {last:%Y-%m-%d}",
+        *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}),
         "---",
         "",
         f"# {title}",

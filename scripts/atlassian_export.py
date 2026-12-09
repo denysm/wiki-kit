@@ -46,6 +46,7 @@ from markdownify import markdownify
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling import under python3 -I
 import atlassian_config  # noqa: E402
+import fair_schema  # noqa: E402
 
 CFG = {}  # set in main() from flags, environment and profile
 CONFLUENCE = JIRA = TITLE_SUFFIX = ""
@@ -187,14 +188,18 @@ def convert_attachments(got, page_path, title, source, tags, out, max_text_kb):
             fm = ["---", f"title: {yaml_str(title + ' — attachment ' + a['name'])}", f"source: {yaml_str(source + '/attachment/' + a['name'])}",
                   "type: data", f"ingested: {TODAY}", f"tags: [{', '.join(tags + ['attachment', 'diagram'])}]",
                   f"summary: {yaml_str(summary(body))}", f"authors: [{a['author']}]", f"source_date: {a['date']}",
-                  f"att_size: {a['size']}", "---", "", f"# {a['name']}", "", body, ""]
+                  f"att_size: {a['size']}",
+                  *fair_schema.fm_lines({"id": fair_schema.system_id(source + '/attachment/' + a['name']),
+                                         "derived_by": fair_schema.derived_by_script(__file__)}),
+                  "---", "", f"# {a['name']}", "", body, ""]
             open(tgt, "w", encoding="utf-8").write("\n".join(fm))
             print("new     " + tgt)
         else:
             PLAN.append({"src": local, "out": tgt, "title": title + " — attachment " + a["name"],
                          "type": "articles", "tags": tags + ["attachment"], "source_date": a["date"],
                          "authors": [a["author"]], "source": source + "/attachment/" + a["name"],
-                         "extra": {"att_size": str(a["size"])}})
+                         "extra": {"att_size": str(a["size"]),
+                                   "id": yaml_str(fair_schema.system_id(source + "/attachment/" + a["name"]))}})
 
 
 def run_plan():
@@ -323,6 +328,8 @@ def confluence_page(pid, out, tags, stats, files_dir=None, max_mb=25, convert=Fa
         lines.append(f"restrictions: {yaml_str('; '.join(restr))}")
     if parent:
         lines.append(f"parent: {yaml_str(f'confluence:{space}/pageId={parent}')}")
+    lines += fair_schema.fm_lines({"id": (prev and recorded(prev, "id")) or fair_schema.system_id(source),
+                                   "derived_by": fair_schema.derived_by_script(__file__)})
     lines += ["---", "", f"# {p['title']}", "", body, ""]
     rows, got = attachments_md(atts, files_dir, "page", "confluence", max_mb)
     lines += rows
@@ -489,6 +496,8 @@ def jira_export(jql, out, tags, stats, files_dir=None, max_mb=25, convert=False,
                  f"jira_updated: {latest}",
                  f"jql: {yaml_str(jql)}",
                  f"issues: [{', '.join(i['key'] for i in members)}]",
+                 *fair_schema.fm_lines({"id": (prev and recorded(prev, "id")) or fair_schema.system_id(source),
+                                        "derived_by": fair_schema.derived_by_script(__file__)}),
                  "---", "", f"# Jira {root}: {hf['summary']}", "", *body]
         path = prev or os.path.join(out, f"{TODAY}-jira-{root.lower()}-{slug(hf['summary'], 50)}.local.md")
         lines += kept_images(prev)

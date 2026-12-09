@@ -20,6 +20,9 @@ from email import policy
 from email.utils import getaddresses, parsedate_to_datetime
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 HOME = str(Path.home())
 TODAY = date.today().isoformat()
 SECRET = re.compile(
@@ -94,7 +97,8 @@ def convert(item):
     source = item.get("source") or src.as_posix().replace(HOME, "~")
     fm = ["---", f"title: {q(subject)}", f"source: {q(source)}", "type: notes", f"ingested: {TODAY}",
           f"tags: [{', '.join(item.get('tags', []))}, mail]", f"authors: [{names(m['from'])}]",
-          f"source_date: {d}", "sensitivity: confidential", "---", "",
+          f"source_date: {d}", "sensitivity: confidential",
+          *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}), "---", "",
           f"# {subject}", "",
           f"- Date: {m['date']}", f"- From: {names(m['from'])}", f"- To: {names(m['to'])}"]
     if m["cc"]:

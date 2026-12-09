@@ -15,6 +15,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 HOME = str(Path.home())
 TODAY = date.today().isoformat()
 SECRET = re.compile(
@@ -78,7 +81,8 @@ def convert(item):
     fm = ["---", f"title: {q(item['title'])}", f"source: {q(source)}", "type: notes", f"ingested: {TODAY}",
           f"tags: [{', '.join(item.get('tags', []))}, meeting-transcript]",
           f"authors: [{', '.join(item.get('authors', ['unknown']))}]",
-          f"source_date: {item.get('source_date', 'unknown')}", "sensitivity: confidential", "---", "",
+          f"source_date: {item.get('source_date', 'unknown')}", "sensitivity: confidential",
+          *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}), "---", "",
           f"# {item['title']}", "",
           f"> Auto-generated transcript, {dur // 60} min, {len(paras)} paragraphs. No speaker names in the file "
           "unless shown; recognition errors are likely (names, technical terms).", "", "\n\n".join(lines), ""]

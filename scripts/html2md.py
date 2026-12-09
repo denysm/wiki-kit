@@ -18,6 +18,9 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 from markdownify import markdownify
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
+
 p = argparse.ArgumentParser()
 p.add_argument("src")
 p.add_argument("out")
@@ -67,6 +70,7 @@ fm += ["type: articles",
        f"source_date: {a.source_date}"]
 if a.sensitivity:
     fm.append(f"sensitivity: {a.sensitivity}")
+fm += fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)})
 fm += ["---", "", f"# {title}", "",
        f"> Verbatim Markdown conversion of `{Path(a.src).name}`, converted "
        f"{datetime.date.today().isoformat()}. The original stays in its system; see `source`.", ""]
