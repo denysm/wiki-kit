@@ -14,6 +14,11 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
   held in the git history of ids.csv by an id that now has another path it is
   `source-moved: <new path>` (error; the file at the new path is used for the
   other checks). A broken body link to such a path says the same in its message.
+- access (step 5): an article (or, with --output, an output) must be at least as
+  strict as the strictest raw file in its sources: (`internal < confidential`;
+  missing means internal, an unknown value confidential; an absent *.local.md
+  counts at the level of its ids.csv row). `sensitivity-weaker-than-source` is a
+  warning, an error with --strict.
 - links: every relative markdown link resolves to a file; every [[wikilink]]
   slug names an article or a raw file of the same root.
 - grounding: every number (2+ digits or decimal) and ISO date, and every quoted
@@ -137,6 +142,7 @@ class Fair:
         self.root = Path(root)
         rows = fs.read_rows(self.root / fs.IDS_CSV)
         self.now = {r["id"]: r.get("path", "") for r in rows}
+        self.level_at = {r.get("path", ""): r.get("sensitivity", "") for r in rows}
         self.tombs = {t.get("last_path", ""): t for t in fs.read_rows(self.root / fs.TOMBS_CSV)
                       if t["id"] not in self.now}
         self._past = None
@@ -171,6 +177,7 @@ def check_article(root, path, findings, slugs, strict, fair=None):
         srcs = [srcs]
 
     raw_texts, unverifiable = [], 0
+    src_levels = []  # (effective level, path)
     fair = fair or Fair(root)
     for s in srcs:
         p = os.path.join(root, s)
@@ -180,9 +187,12 @@ def check_article(root, path, findings, slugs, strict, fair=None):
             p = os.path.join(root, fate[1])
         if os.path.isfile(p):
             raw_texts.append(open(p, encoding="utf-8", errors="replace").read())
+            src_levels.append((fs.level(fs.read(raw_texts[-1]).get("sensitivity")), os.path.relpath(p, root)))
         elif fate:
             add(1, "error", "source-removed", fate[1])
         elif s.endswith(".local.md"):
+            if s in fair.level_at:
+                src_levels.append((fs.level(fair.level_at[s]), s))
             unverifiable += 1
             add(1, "warn", "source-missing-local", s)
         else:
@@ -190,6 +200,12 @@ def check_article(root, path, findings, slugs, strict, fair=None):
     # an empty coverage backlog (every raw file compiled) is the goal, not a missing source
     if not srcs and os.path.basename(path) != "uncompiled-source-coverage.md":
         add(1, "error", "no-sources", "frontmatter has no sources")
+
+    if src_levels:
+        art = fs.level(fs.read(text).get("sensitivity"))
+        top, where = max(src_levels, key=lambda x: fs.LEVELS.index(x[0]))
+        if fs.LEVELS.index(top) > fs.LEVELS.index(art):
+            add(1, "error" if strict else "warn", "sensitivity-weaker-than-source", f"{art} < {top} ({where})")
 
     # ## Sources section vs frontmatter
     sec_links = set()

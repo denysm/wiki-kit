@@ -282,6 +282,36 @@ no "check_evidence without git" "$here/check_evidence.py" --no-coverage "$e"
 says "without git a move is a missing source" "error source-missing: raw/notes/a.md"
 says "without git a removal is still found" "error source-removed: raw/notes/b.md"
 
+# --- step 5: access rule --------------------------------------------------------
+a="$t/acc"; mkdir -p "$a/raw/notes" "$a/raw/articles" "$a/wiki/concepts" "$a/output"
+printf -- '---\ntitle: "Open"\nsource: "owner"\n---\n\nPlain words.\n' > "$a/raw/notes/open.md"
+printf -- '---\ntitle: "Page"\nsource: "confluence:SP/pageId=9"\nsensitivity: confidential\n---\n\nPlain words.\n' > "$a/raw/articles/page.local.md"
+printf -- '---\ntitle: "Odd"\nsource: "owner"\nsensitivity: restricted\n---\n\nPlain words.\n' > "$a/raw/notes/odd.md"
+art() { printf -- '---\ntitle: "%s"\nsources: [%s]\n%b---\n\nPlain words.\n' "$1" "$2" "$3" > "$a/$4"; }
+art Plain raw/notes/open.md "" wiki/concepts/plain.md
+art Leaky raw/articles/page.local.md "" wiki/concepts/leaky.md
+art Odd raw/notes/odd.md 'sensitivity: internal\n' wiki/concepts/odd.md
+art Brief raw/articles/page.local.md "" output/brief.md
+ok "access: a warning by default" "$here/check_evidence.py" --no-coverage "$a"
+says "access: internal article citing a confidential file" "wiki/concepts/leaky.md:1: warn sensitivity-weaker-than-source: internal < confidential (raw/articles/page.local.md)"
+says "access: an unknown value counts as confidential" "wiki/concepts/odd.md:1: warn sensitivity-weaker-than-source: internal < confidential (raw/notes/odd.md)"
+silent "access: an internal source is fine" "plain.md:1: warn sensitivity"
+silent "access: output/ only with --output" "output/brief.md"
+no "access: an error under --strict" "$here/check_evidence.py" --no-coverage --strict --output "$a"
+says "access: --strict" "wiki/concepts/leaky.md:1: error sensitivity-weaker-than-source"
+says "access: an output too" "output/brief.md:1: error sensitivity-weaker-than-source: internal < confidential"
+art Leaky raw/articles/page.local.md 'sensitivity: confidential\n' wiki/concepts/leaky.md
+art Odd raw/notes/odd.md 'sensitivity: confidential\n' wiki/concepts/odd.md
+art Brief raw/articles/page.local.md 'sensitivity: confidential\n' output/brief.md
+ok "access: confidential articles pass --strict" "$here/check_evidence.py" --no-coverage --strict --output "$a"
+silent "access: nothing flagged" "sensitivity-weaker-than-source"
+# an absent local export counts at the level of its ids.csv row
+ok "stamp the access root" "$here/fair_stamp.py" '--derived-by=raw/*=human' "$a"
+rm "$a/raw/articles/page.local.md"
+art Leaky raw/articles/page.local.md "" wiki/concepts/leaky.md
+no "access: an absent local export by its ids.csv row" "$here/check_evidence.py" --no-coverage --strict "$a"
+says "access: level from ids.csv" "wiki/concepts/leaky.md:1: error sensitivity-weaker-than-source: internal < confidential (raw/articles/page.local.md)"
+
 # several roots: a shared id is information, not a duplicate
 w2="$t/wiki2"; mkdir -p "$w2/output"; cp "$w/output/summary.md" "$w2/output/"
 ok "two roots" "$here/fair_stamp.py" "$w" "$w2"

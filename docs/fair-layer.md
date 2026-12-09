@@ -1,6 +1,6 @@
 # FAIR layer for llm-wiki roots: design and build plan
 
-Status: accepted by the owner on 2026-12-08; steps 1–3 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
+Status: accepted by the owner on 2026-12-08; steps 1–5 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
 
 The FAIR layer makes a wiki root (a hub topic or a project `.wiki/`) a data product: every file has a stable identifier, a level that says who may read it, a record of how it was made, typed links to what it cites, and a record of what was removed. An export step turns a root into a shareable folder with a terms file, a product card, a citation file and a DCAT 3 catalogue entry. The mechanisms follow a working implementation on another clone of the kit; this document adapts them to llm-wiki and to the kit's scripts.
 
@@ -106,6 +106,8 @@ Built: `fair_stamp.py` (`--reason`, `--retire-local`), `check_evidence.py`, `fai
 - Done when: deleting, moving and restoring files in the test root gives the expected rows; a root cloned without `*.local.md` files gets no tombstones.
 
 ### Step 5. Access rule [builder]
+
+Built: `check_evidence.py`; tests in `scripts/test_fair.sh`. Builder calls made here: the finding sits on line 1 and names the article's level, the strictest level and the source that sets it; an absent `*.local.md` counts at the level of its `ids.csv` row, and one with no row (an unstamped clone) is skipped; outputs are checked only with `--output`, as for the other evidence rules. On the owner's hub the rule finds 38 articles weaker than their sources (warnings until `--strict`), to be fixed in the pilot.
 
 - `check_evidence.py`: `sensitivity-weaker-than-source` for an article or output whose level is below the strictest of its `sources:`; a warning by default, an error under `--strict`. Unknown values count as `confidential`.
 - Done when: the test root flags an `internal` article citing a `confidential` raw file, and passes when the article is `confidential`.
