@@ -343,4 +343,46 @@ printf -- '---\ntitle: "Tpl Topic Guide"\ncreated: 2026-10-15\nupdated: 2026-10-
 ok "scaffold_wiki" "$here/scaffold_wiki.py" "$tpl" "$t/new" "New" "A new wiki" "Scope"
 has "a new root has ids.csv" "$t/new/.audit/fair/ids.csv" '^id,path,source,date,sensitivity$'
 
+# check_evidence: fenced blocks are code, not claims (links still checked)
+g="$t/fence"; mkdir -p "$g/raw/notes" "$g/wiki/concepts"
+printf -- '---\ntitle: "N"\nsource: "owner"\n---\n\nPlain words.\n' > "$g/raw/notes/n.md"
+cat > "$g/wiki/concepts/f.md" <<'MD'
+---
+title: "F"
+sources: [raw/notes/n.md]
+---
+
+# F
+
+```yaml
+# Sources
+source: "<URL, or a path to the original, or a label>"
+size: 4711
+date: 2031-02-03
+```
+
+~~~
+note: "a quoted template line that no raw file holds"
+~~~
+
+Outside: "a quoted claim that no raw file holds at all" and 5822 and 2032-04-05.
+
+## Sources
+
+- [n](../../raw/notes/n.md)
+MD
+no "fence: claims outside a block are still errors" "$here/check_evidence.py" --no-coverage --strict "$g"
+says "fence: a quote outside" "quote-not-in-sources: a quoted claim that no raw file holds at all"
+says "fence: a number outside (a # line inside is not a heading)" "number-not-in-sources: 5822"
+says "fence: a date outside" "date-not-in-sources: 2032-04-05"
+silent "fence: no quote inside a backtick block" "<URL, or a path"
+silent "fence: no number inside" "4711"
+silent "fence: no date inside" "2031-02-03"
+silent "fence: no quote inside a tilde block" "a quoted template line"
+perl -pi -e 's/^Outside: .*$/Outside: plain words./' "$g/wiki/concepts/f.md"
+ok "fence: only fenced claims left, no findings" "$here/check_evidence.py" --no-coverage --strict "$g"
+printf '\n```\n[x](missing.md)\n```\n' >> "$g/wiki/concepts/f.md"
+no "fence: a broken link inside a block is still found" "$here/check_evidence.py" --no-coverage --strict "$g"
+says "fence: broken link" "broken-link: missing.md"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

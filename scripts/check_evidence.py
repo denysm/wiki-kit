@@ -23,7 +23,7 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
   slug names an article or a raw file of the same root.
 - grounding: every number (2+ digits or decimal) and ISO date, and every quoted
   phrase of 20+ characters, in the body (not in frontmatter, `## Sources`,
-  `## See Also`, links or code spans) appears word for word in the raw files
+  `## See Also`, links, code spans and fenced blocks) appears word for word in the raw files
   the article cites. A number the article derived itself (a sum, a ratio) is
   reported too: that is a judgement for the reader, so it is a warning.
 - generalised-name (only with --generalised-names): generic wording that stands
@@ -124,11 +124,32 @@ def num_in(raw_numbers_text, token):
     return t.isdigit() and len(t) >= 5 and re.search(r"(?<=,)" + re.escape(t) + r"(?![\d]|[.,]\d)", raw_numbers_text) is not None
 
 
-def sections(body):
-    """Yield (line_no, section_name_lower, line) for body lines."""
-    name = ""
+FENCE = re.compile(r"^\s*(`{3,}|~{3,})(.*)$")
+
+
+def fenced_lines(body):
+    """Line numbers (1-based) of fenced code blocks, the fence lines included.
+    An unclosed fence runs to the end of the body, as in CommonMark."""
+    out, fence = set(), None
     for i, line in enumerate(body.splitlines(), 1):
-        h = re.match(r"^#{1,6}\s+(.*?)\s*$", line)
+        m = FENCE.match(line)
+        if fence is None:
+            if m and not (m.group(1)[0] == "`" and "`" in m.group(2)):
+                fence = m.group(1)
+                out.add(i)
+        else:
+            out.add(i)
+            if m and m.group(1)[0] == fence[0] and len(m.group(1)) >= len(fence) and not m.group(2).strip():
+                fence = None
+    return out
+
+
+def sections(body):
+    """Yield (line_no, section_name_lower, line) for body lines. A `#` line inside
+    a fenced block is code, not a heading."""
+    name, fenced = "", fenced_lines(body)
+    for i, line in enumerate(body.splitlines(), 1):
+        h = None if i in fenced else re.match(r"^#{1,6}\s+(.*?)\s*$", line)
         if h:
             name = h.group(1).lower()
         yield i, name, line
@@ -224,6 +245,7 @@ def check_article(root, path, findings, slugs, strict, fair=None):
     raw_nums = norm_numbers(raw_all)
     can_ground = bool(raw_texts) and unverifiable == 0
 
+    fenced = fenced_lines(body)
     for ln, name, line in sections(body):
         fl = ln + off
         for m in MDLINK.finditer(line):
@@ -244,6 +266,8 @@ def check_article(root, path, findings, slugs, strict, fair=None):
                 add(fl, "error", "broken-wikilink", m.group(1))
 
         if name in SKIP_SECTIONS:
+            continue
+        if ln in fenced:  # code: links and wikilinks above, no grounding
             continue
         if _BLUR and "<!-- blur-ok -->" not in line and not line.lstrip().startswith("#"):
             m = _BLUR.BLUR.search(_BLUR.strip_quotes(CODE.sub(" ", line)))
