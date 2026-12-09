@@ -498,4 +498,95 @@ says "locate: in another source" "found at: raw/notes/o.md:6$"
 run "$here/check_evidence.py" --no-coverage --strict "$x"
 silent "locate: off by default" "found at:"
 
+# --- step 7: export folder and leak check --------------------------------------
+x7="$t/exp-root"; mkdir -p "$x7/raw/notes" "$x7/raw/articles" "$x7/raw/data" "$x7/wiki/concepts" "$x7/output"
+printf '# Index\n' > "$x7/_index.md"; cp "$x7/_index.md" "$x7/wiki/_index.md"
+HP="/Users/someone"
+cat > "$x7/raw/notes/a.md" <<EOF
+---
+title: "A"
+sensitivity: internal
+---
+
+Kept in $HP/work/file.txt on testbox-77.local and TESTBOX-77.
+Home $HP, shared /Users/Shared/x, other /home/bob and C:\\Users\\Bob\\d.
+EOF
+printf -- '---\ntitle: "B"\n---\n\nNo level.\n' > "$x7/raw/notes/b.md"
+printf -- '---\ntitle: "C"\nsensitivity: confidential\n---\n\nStrict.\n' > "$x7/wiki/concepts/c.md"
+printf -- '---\ntitle: "D"\nsensitivity: internal\n---\n\nCorporate copy.\n' > "$x7/raw/articles/d.local.md"
+printf 'a,b\n1,2\n' > "$x7/raw/data/t.csv"
+printf '\211PNG\r\n\032\n\000\000' > "$x7/output/img.png"
+nm="$t/names.txt"; printf 'acme ?corp\n' > "$nm"
+# ex EXPECTED NAME ARGS...: run the export of $x7 and compare the exit code
+ex() { want=$1; name=$2; shift 2
+  if run "$here/fair_export.py" "$x7" --names "$nm" --host testbox-77 "$@"; then got=0; else got=$?; fi
+  [ "$got" = "$want" ] || { echo "FAIL (exit $got, wanted $want): $name"; cat "$t/out"; fail=1; }; }
+sum7=$(cksum < "$x7/raw/notes/a.md")
+
+e="$t/e1"
+ex 0 "export: a clean root" --to "$e"
+has "export: home path neutralised" "$e/raw/notes/a.md" "in ~/work/file.txt on"
+has "export: bare and other home paths" "$e/raw/notes/a.md" "^Home ~, shared /Users/Shared/x, other ~ and ~\\\\d\.$"
+has "export: machine names neutralised" "$e/raw/notes/a.md" "on <host> and <host>\.$"
+[ "$(cksum < "$x7/raw/notes/a.md")" = "$sum7" ] || { echo "FAIL: export changed the source"; fail=1; }
+for f in raw/notes/b.md wiki/concepts/c.md raw/articles/d.local.md wiki/_index.md raw/data/t.csv output/img.png; do
+  [ ! -e "$e/$f" ] || { echo "FAIL: export: $f should be left out"; fail=1; }
+done
+[ -f "$e/.export-marker" ] || { echo "FAIL: export: no .export-marker"; fail=1; }
+has "export: report written" "$e/leak_report.md" "^- files blocked: 0$"
+has "export: unverified counted" "$e/leak_report.md" "| skipped: unverified (no sensitivity) | 1 |"
+has "export: local counted" "$e/leak_report.md" "| skipped: local export | 1 |"
+has "export: level counted" "$e/leak_report.md" "| skipped: level above the audience | 1 |"
+has "export: neutralising counted" "$e/leak_report.md" "| machine-name | 2 |"
+
+ex 0 "export: --include-unverified" --to "$e" --include-unverified
+[ -f "$e/raw/notes/b.md" ] && [ -f "$e/raw/data/t.csv" ] || { echo "FAIL: --include-unverified left files out"; fail=1; }
+[ ! -e "$e/output/img.png" ] || { echo "FAIL: a binary file was exported"; fail=1; }
+ex 0 "export: --audience confidential" --to "$e" --audience confidential
+[ -f "$e/wiki/concepts/c.md" ] && [ -f "$e/raw/notes/b.md" ] || { echo "FAIL: confidential audience left files out"; fail=1; }
+[ ! -e "$e/raw/data/t.csv" ] || { echo "FAIL: the previous export was not wiped"; fail=1; }
+
+# a planted secret blocks its file; the value never reaches the report
+AK7="AKIA"; { printf -- '---\ntitle: "S"\nsensitivity: internal\n---\n\n'; echo "key ${AK7}IOSFODNN7EXAMPLE here"; } > "$x7/raw/notes/s.md"
+ex 1 "planted key: export exits 1" --to "$e"
+says "planted key: blocked file named" "blocked: raw/notes/s.md"
+[ ! -e "$e/raw/notes/s.md" ] && [ -f "$e/raw/notes/a.md" ] || { echo "FAIL: planted key: wrong files written"; fail=1; }
+has "planted key: counted" "$e/leak_report.md" "| secret aws-key | 1 |"
+has "planted key: example as length" "$e/leak_report.md" "^- raw/notes/s.md:6 aws-key <20 chars>$"
+if grep -q "IOSFODNN7" "$e/leak_report.md"; then echo "FAIL: secret value in the report"; fail=1; fi
+rm "$x7/raw/notes/s.md"
+
+# a planted private name, in the text and in a path
+printf -- '---\ntitle: "N"\nsensitivity: internal\n---\n\nWork for Acme Corp.\n' > "$x7/wiki/concepts/n.md"
+printf -- '---\ntitle: "P"\nsensitivity: internal\n---\n\nPlain.\n' > "$x7/raw/notes/acmecorp-plan.md"
+ex 1 "name: export exits 1" --to "$e"
+says "name: text blocked" "blocked: wiki/concepts/n.md"
+says "name: path blocked, masked" "blocked: raw/notes/<8 chars>-plan.md"
+has "name: example as length" "$e/leak_report.md" "^- wiki/concepts/n.md:6 private-name <9 chars>$"
+if grep -qi "acme" "$e/leak_report.md"; then echo "FAIL: private name in the report"; fail=1; fi
+[ ! -e "$e/wiki/concepts/n.md" ] || { echo "FAIL: blocked file written"; fail=1; }
+rm "$x7/wiki/concepts/n.md" "$x7/raw/notes/acmecorp-plan.md"
+
+# an overlay replaces a file whatever its level, and is checked too
+ov="$t/overlay"; mkdir -p "$ov/wiki/concepts"
+printf -- '---\ntitle: "C"\n---\n\nPublic version, see %s/x.\n' "$HP" > "$ov/wiki/concepts/c.md"
+ex 0 "overlay: export" --to "$e" --overlay "$ov"
+has "overlay: copied and neutralised" "$e/wiki/concepts/c.md" "^Public version, see ~/x\.$"
+printf 'Acme Corp\n' > "$ov/extra.md"
+ex 1 "overlay: a name in an overlay file blocks" --to "$e" --overlay "$ov"
+rm "$ov/extra.md"
+
+# --check-only writes nothing; refusals
+ex 0 "check-only: a clean root" --check-only
+says "check-only: report printed" "^# Leak report$"
+says "check-only: nothing written" "^- files written: 0$"
+mkdir -p "$t/busy"; echo keep > "$t/busy/own.txt"
+ex 2 "refuse: a folder without the marker" --to "$t/busy"
+says "refuse: reason" "refusing to wipe it"
+has "refuse: folder untouched" "$t/busy/own.txt" "^keep$"
+ex 2 "refuse: a folder inside the root" --to "$x7/out"
+says "refuse: inside" "overlaps the source root"
+ex 2 "refuse: a folder holding the root" --to "$t"
+ex 2 "refuse: no --to and no --check-only"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

@@ -1,6 +1,6 @@
 # FAIR layer for llm-wiki roots: design and build plan
 
-Status: accepted by the owner on 2026-12-08; steps 1–5 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
+Status: accepted by the owner on 2026-12-08; steps 1–7 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
 
 The FAIR layer makes a wiki root (a hub topic or a project `.wiki/`) a data product: every file has a stable identifier, a level that says who may read it, a record of how it was made, typed links to what it cites, and a record of what was removed. An export step turns a root into a shareable folder with a terms file, a product card, a citation file and a DCAT 3 catalogue entry. The mechanisms follow a working implementation on another clone of the kit; this document adapts them to llm-wiki and to the kit's scripts.
 
@@ -127,6 +127,7 @@ Built: `check_evidence.py`; tests in `scripts/test_fair.sh`. Builder calls made 
 
 - New `scripts/fair_export.py ROOT --to DIR [--audience internal|confidential] [--include-unverified] [--overlay DIR] [--check-only]`: refuses to wipe `DIR` unless it holds `.export-marker`; copies `raw/`, `wiki/` and `output/` files whose level fits the audience; copies the overlay over them; neutralises the copies only (home paths to `~`, machine names to `<host>`); runs the `raw_check.py` secret rules and the `leak_check.py` private-names list over the result; writes `leak_report.md` (per category counts, up to 60 example lines, secrets as `<N chars>`); exits 1 on any blocked file.
 - Done when: a planted secret and a planted private name each block the test export; a clean root exports with exit 0.
+- Done 2026-12-09 (`scripts/fair_export.py`; tests in `scripts/test_fair.sh`). Choices the text above leaves open: the default audience is `internal`; for it a file with no explicit `sensitivity:` is unverified (as decided above), for `confidential` every level fits; `*.local.md`, `_index.md` and files that are not UTF-8 text are never copied, other text files (csv, json) carry no level and go only with `--include-unverified`; overlay files go whatever their level but are neutralised and checked; home folders become `~` with or without a trailing separator (`/Users/Shared` and `C:\Users\Public` stay), machine names are this host's name and each `--host`; the private names are the `leak_check.py` list unless `--names FILE` (repeatable) replaces it, because that list names the owner's organisation and blocks nearly every hub file (trial on two hub topics: 32 and 80 blocked); a name in a file path blocks too and is shown as `<N chars>`; internal URLs, hosts and infrastructure ids are counted in the report, not blocked; a blocked file is not written, the rest and `leak_report.md` are, exit 1; examples carry only `path:line kind` and a length, never text; refusals (DIR overlaps ROOT, a non-empty DIR without `.export-marker`) exit 2; `--check-only` needs no `--to`, writes nothing and prints the report. No state CSVs are copied yet: their rows name left-out files (step 9).
 
 ### Step 8. `cites` and `links.csv` [builder]
 
