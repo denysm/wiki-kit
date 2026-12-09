@@ -210,11 +210,77 @@ mkdir -p "$w/raw/notes/sub"; mv "$w/raw/notes/2026-01-01-own-note.md" "$w/raw/no
 rm "$w/raw/articles/2026-01-02-confluence-page.local.md" "$w/wiki/concepts/a-concept.md"
 ok "stamp after a move" "$here/fair_stamp.py" "$R" "$w"
 says "the move is printed" "moved: raw/notes/2026-01-01-own-note.md -> raw/notes/sub/renamed.md"
-says "local-missing and gone counted" "local-missing 1, gone 1;"
+says "local-missing and gone counted" "local-missing 1, gone 1,"
 has "the moved file keeps its id" "$ids" "^$nid,raw/notes/sub/renamed.md,"
 has "an absent local export keeps its row" "$ids" '^conf:SP:123,raw/articles/2026-01-02-confluence-page.local.md,'
 if grep -q 'a-concept.md' "$ids"; then echo "FAIL: a removed article kept its row"; fail=1; fi
 ok "--check after the move" "$here/fair_stamp.py" --check "$R" "$w"
+
+# --- step 4: tombstones -------------------------------------------------------
+tombs="$w/.audit/fair/tombstones.csv"
+has "a removed article is tombstoned" "$tombs" '^wiki:[0-9a-f]\{12\},wiki/concepts/a-concept.md,,20[0-9][0-9]-[0-9][0-9]-[0-9][0-9],no longer in the wiki$'
+if grep -q -e "^conf:SP:123," -e "^$nid," "$tombs"; then echo "FAIL: a moved file or an absent local export was tombstoned"; fail=1; fi
+# an identifier that comes back leaves the tombstones
+aid=$(sed -n 's/^\(wiki:[0-9a-f]*\),wiki\/concepts\/a-concept.md,.*/\1/p' "$tombs")
+printf -- '---\ntitle: "Back"\nid: "%s"\nderived_by: "model"\n---\n' "$aid" > "$w/wiki/concepts/back.md"
+ok "stamp after a restore" "$here/fair_stamp.py" "$w"
+says "a restored id is revived" "revived 1;"
+if grep -q "^$aid," "$tombs"; then echo "FAIL: a restored id stayed in tombstones.csv"; fail=1; fi
+has "a restored id is back in ids.csv" "$ids" "^$aid,wiki/concepts/back.md,"
+# --reason
+rm "$w/raw/notes/2026-01-07-new.md"
+ok "stamp with --reason" "$here/fair_stamp.py" --reason "merged into the summary" "$w"
+has "--reason sets the reason" "$tombs" ',raw/notes/2026-01-07-new.md,x,20[0-9-]*,merged into the summary$'
+# --retire-local
+no "--retire-local with no such row exits 1" "$here/fair_stamp.py" --retire-local raw/articles/none.local.md "$w"
+says "--retire-local: unmatched path named" "raw/articles/none.local.md: no row of an absent"
+ok "--retire-local" "$here/fair_stamp.py" --retire-local "$w/raw/articles/2026-01-02-confluence-page.local.md" "$w"
+says "--retire-local: counted" "retired 1,"
+has "a retired local export is tombstoned" "$tombs" '^conf:SP:123,raw/articles/2026-01-02-confluence-page.local.md,confluence:SP/pageId=123,20[0-9-]*,local export retired$'
+if grep -q '^conf:SP:123,' "$ids"; then echo "FAIL: a retired local export kept its ids.csv row"; fail=1; fi
+ok "--check after tombstoning" "$here/fair_stamp.py" --check "$w"
+# a clone without local exports gets no tombstones
+c="$t/clone"; cp -R "$w" "$c"; find "$c" -name '*.local.md' -exec rm {} +
+ok "stamp a clone without local exports" "$here/fair_stamp.py" "$c"
+says "clone: local rows kept, nothing gone" "local-missing 2, gone 0, retired 0, revived 0; ids.csv unchanged, tombstones.csv unchanged"
+cmp -s "$tombs" "$c/.audit/fair/tombstones.csv" || { echo "FAIL: the clone's tombstones.csv changed"; fail=1; }
+
+# check_evidence: a removed or a moved source, by tombstones.csv and the git history of ids.csv
+e="$t/ev"; mkdir -p "$e/raw/notes" "$e/wiki/concepts"
+for n in a b; do printf -- '---\ntitle: "%s"\nsource: "owner"\n---\n\nThe value is 4242.\n' "$n" > "$e/raw/notes/$n.md"; done
+cat > "$e/wiki/concepts/x.md" <<'EOF'
+---
+title: "X"
+sources: [raw/notes/a.md, raw/notes/b.md]
+---
+
+# X
+
+It says 4242.
+
+## Sources
+
+- [a](../../raw/notes/a.md)
+- [b](../../raw/notes/b.md)
+EOF
+ok "check_evidence before stamping" "$here/check_evidence.py" --no-coverage "$e"
+ok "stamp the evidence root" "$here/fair_stamp.py" '--derived-by=raw/*=human' "$e"
+g() { git -C "$e" -c user.name=test -c user.email=test@example.invalid "$@" > /dev/null 2>&1; }
+g init -q && g add -A && g commit -q -m stamped || { echo "FAIL: git setup"; fail=1; }
+mkdir "$e/raw/notes/sub"; mv "$e/raw/notes/a.md" "$e/raw/notes/sub/a.md"; rm "$e/raw/notes/b.md"
+ok "stamp after a move and a removal" "$here/fair_stamp.py" "$e"
+no "check_evidence: moved and removed sources are errors" "$here/check_evidence.py" --no-coverage "$e"
+says "uncommitted move found" "x.md:1: error source-moved: raw/notes/sub/a.md (cited as raw/notes/a.md)"
+says "removal found" "x.md:1: error source-removed: raw/notes/b.md (id notes:[0-9a-f]*, removed 20[0-9-]*: no longer in the wiki)"
+says "a body link says where the file went" "broken-link: ../../raw/notes/a.md (moved to raw/notes/sub/a.md)"
+silent "the moved file still grounds the article" "number-not-in-sources"
+g add -A && g commit -q -m moved
+no "check_evidence after the commit" "$here/check_evidence.py" --no-coverage "$e"
+says "committed move found in git history" "error source-moved: raw/notes/sub/a.md"
+rm -rf "$e/.git"
+no "check_evidence without git" "$here/check_evidence.py" --no-coverage "$e"
+says "without git a move is a missing source" "error source-missing: raw/notes/a.md"
+says "without git a removal is still found" "error source-removed: raw/notes/b.md"
 
 # several roots: a shared id is information, not a duplicate
 w2="$t/wiki2"; mkdir -p "$w2/output"; cp "$w/output/summary.md" "$w2/output/"

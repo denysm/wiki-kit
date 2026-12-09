@@ -95,6 +95,12 @@ Built: `scripts/fair_stamp.py`; `derived_by` in `doc2md.py`, `chat2md.py`, `html
 
 ### Step 4. Tombstones [builder]
 
+Built: `fair_stamp.py` (`--reason`, `--retire-local`), `check_evidence.py`, `fair_schema.py` (`read_rows`, `past_paths`); tests in `scripts/test_fair.sh`. Builder calls made here:
+
+- `tombstones.csv` is created at the first tombstone and keeps append order; a run whose identifier is already tombstoned adds no second row. `removed` is the run date.
+- The default reason is `no longer in the wiki`; a retired local export gets `local export retired`; `--reason` overrides both for the run. `--retire-local` takes the path relative to the root, or absolute; a path that names no absent local row exits 1 and retires nothing.
+- `check_evidence.py` learns the old path of a moved file from the git history of `ids.csv` (`git diff HEAD`, then `git log -p`), so no fourth state file is needed. Outside a git checkout, or before `ids.csv` is first committed, a move stays `source-missing`. `source-moved` is an error, like the `source-missing` it replaces, and the file at the new path is used for grounding. A broken body link to a removed or moved path keeps the rule `broken-link` and says where the file went.
+
 - `fair_stamp.py` diffs against the committed `ids.csv` (read from the file before it is rewritten) and maintains `.audit/fair/tombstones.csv` as decided above; `--reason TEXT` sets the reason for this run's rows (default `no longer in the wiki`); `--retire-local PATH` retires a local export.
 - `check_evidence.py`: a cited path found in `tombstones.csv` is reported as `source-removed` (error), and a path that moved (same identifier, new path in `ids.csv`) as `source-moved: <new path>`.
 - Done when: deleting, moving and restoring files in the test root gives the expected rows; a root cloned without `*.local.md` files gets no tombstones.

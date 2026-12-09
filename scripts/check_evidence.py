@@ -8,6 +8,12 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
 - sources: every path in frontmatter exists (a missing *.local.md is only a
   warning: it is expected on a clone) and is listed in the `## Sources`
   section, and the other way round.
+- removed and moved sources (FAIR layer, docs/fair-layer.md step 4): a cited
+  path that is gone is looked up in <root>/.audit/fair/: found as last_path in
+  tombstones.csv it is `source-removed` (error, with the id, date and reason);
+  held in the git history of ids.csv by an id that now has another path it is
+  `source-moved: <new path>` (error; the file at the new path is used for the
+  other checks). A broken body link to such a path says the same in its message.
 - links: every relative markdown link resolves to a file; every [[wikilink]]
   slug names an article or a raw file of the same root.
 - grounding: every number (2+ digits or decimal) and ISO date, and every quoted
@@ -31,6 +37,10 @@ Findings print as path:line: severity rule: excerpt. Errors (missing source,
 broken link) exit 1; --strict makes ungrounded values errors too.
 """
 import argparse, json, os, re, sys
+from pathlib import Path
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))  # sibling import under python3 -I
+import fair_schema as fs  # noqa: E402
 
 SKIP_SECTIONS = {"sources", "see also"}
 # a dotted version of three or more parts ("0.2.1") is one token, searched word for word;
@@ -119,7 +129,36 @@ def sections(body):
         yield i, name, line
 
 
-def check_article(root, path, findings, slugs, strict):
+class Fair:
+    """The FAIR state of one root: tombstones.csv, ids.csv and, on demand, the paths
+    ids.csv held in git history."""
+
+    def __init__(self, root):
+        self.root = Path(root)
+        rows = fs.read_rows(self.root / fs.IDS_CSV)
+        self.now = {r["id"]: r.get("path", "") for r in rows}
+        self.tombs = {t.get("last_path", ""): t for t in fs.read_rows(self.root / fs.TOMBS_CSV)
+                      if t["id"] not in self.now}
+        self._past = None
+
+    def fate(self, rel):
+        """('removed', message) or ('moved', new path) for a gone path relative to the root, else None."""
+        rel = Path(os.path.normpath(rel)).as_posix()
+        t = self.tombs.get(rel)
+        if t:
+            return "removed", f"{rel} (id {t['id']}, removed {t.get('removed') or 'unknown'}: {t.get('reason') or 'no reason'})"
+        if not self.now:
+            return None
+        if self._past is None:
+            self._past = fs.past_paths(self.root)
+        i = self._past.get(rel)
+        new = self.now.get(i) if i else None
+        if new and new != rel and (self.root / new).exists():
+            return "moved", new
+        return None
+
+
+def check_article(root, path, findings, slugs, strict, fair=None):
     rel = os.path.relpath(path, root)
 
     def add(line, sev, rule, msg):
@@ -132,10 +171,17 @@ def check_article(root, path, findings, slugs, strict):
         srcs = [srcs]
 
     raw_texts, unverifiable = [], 0
+    fair = fair or Fair(root)
     for s in srcs:
         p = os.path.join(root, s)
+        fate = None if os.path.isfile(p) else fair.fate(s)
+        if fate and fate[0] == "moved":
+            add(1, "error", "source-moved", f"{fate[1]} (cited as {s})")
+            p = os.path.join(root, fate[1])
         if os.path.isfile(p):
             raw_texts.append(open(p, encoding="utf-8", errors="replace").read())
+        elif fate:
+            add(1, "error", "source-removed", fate[1])
         elif s.endswith(".local.md"):
             unverifiable += 1
             add(1, "warn", "source-missing-local", s)
@@ -170,7 +216,10 @@ def check_article(root, path, findings, slugs, strict):
                 continue
             p = os.path.normpath(os.path.join(os.path.dirname(path), tgt.split("#")[0]))
             if not os.path.exists(p):
-                if p.endswith(".local.md"):
+                fate = fair.fate(os.path.relpath(p, root)) if os.path.commonpath([p, root]) == root else None
+                if fate:
+                    add(fl, "error", "broken-link", f"{tgt} ({'moved to ' + fate[1] if fate[0] == 'moved' else 'removed: ' + fate[1]})")
+                elif p.endswith(".local.md"):
                     add(fl, "warn", "link-missing-local", tgt)
                 else:
                     add(fl, "error", "broken-link", tgt)
@@ -247,9 +296,10 @@ def main():
                     raws.append(os.path.join(dp, fn))
                     slugs.add(os.path.splitext(fn)[0])
         cited = set()
+        fair = Fair(root)
         for p in sorted(arts):
             n_articles += 1
-            check_article(root, p, findings, slugs, a.strict)
+            check_article(root, p, findings, slugs, a.strict, fair)
             fm, _, _ = split_frontmatter(open(p, encoding="utf-8", errors="replace").read())
             for s in fm.get("sources") or []:
                 cited.add(os.path.normpath(os.path.join(root, s)))
@@ -259,7 +309,7 @@ def main():
                 for fn in sorted(fns):
                     if fn.endswith(".md") and not fn.startswith("_"):
                         n_articles += 1
-                        check_article(root, os.path.join(dp, fn), findings, slugs, a.strict)
+                        check_article(root, os.path.join(dp, fn), findings, slugs, a.strict, fair)
         if not a.no_coverage:
             cov = os.path.join(wiki, "references", "uncompiled-source-coverage.md")
             cov_text = open(cov, encoding="utf-8", errors="replace").read() if os.path.isfile(cov) else ""

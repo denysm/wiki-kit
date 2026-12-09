@@ -3,10 +3,11 @@
 
 Usage:
   fair_stamp.py ROOT [ROOT ...] [--check] [--dry-run] [--derived-by GLOB=VALUE ...]
+                [--reason TEXT] [--retire-local PATH ...]
 
 ROOT is a wiki root (a hub topic or a project .wiki/). Files in scope: every .md under
 raw/, wiki/ and output/ except _index.md and hidden folders (fair_schema.py). Design:
-docs/fair-layer.md, step 3.
+docs/fair-layer.md, steps 3 and 4.
 
 id, where missing (an existing id is never overwritten; raw files first, then wiki/, then output/):
 - an export: conf:<SPACE>:<page-id> from `source: confluence:<SPACE>/pageId=<id>` (or a
@@ -25,7 +26,16 @@ model, human, transcribed, transcribed+verified or script:<name>@<commit>.
 ids.csv (id, path, source, date, sensitivity; sorted by path): date is source_date, else
 updated; sensitivity is the effective level (missing = internal, unknown = confidential).
 A row of the previous ids.csv whose *.local.md file is absent is kept (local-missing: a
-clone without local exports is normal). A file whose id moved to a new path is printed.
+clone without local exports is normal); --retire-local PATH (relative to the root) turns
+that row into a tombstone instead. A file whose id moved to a new path is printed.
+
+tombstones.csv (id, last_path, source, removed, reason; append order): the previous ids.csv,
+as it is on disk before this run rewrites it, is compared with the new one, and a row is
+appended for each identifier that is gone (removed = today; reason = --reason, else `no
+longer in the wiki`, or `local export retired` for --retire-local). An identifier that comes
+back leaves the file. A moved file keeps its id, so it is never a tombstone. The file is
+created at the first tombstone. Commit both files: check_evidence.py reads tombstones.csv
+and the git history of ids.csv to report cited paths that were removed or moved.
 
 Exit 1 on duplicate identifiers (up to 3 examples; nothing is written), and with --check
 when a stamp run would change a file or ids.csv. --dry-run prints what would change and
@@ -39,6 +49,7 @@ import fnmatch
 import io
 import sys
 from collections import defaultdict
+import datetime as dt
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
@@ -56,16 +67,9 @@ def files_of(root: Path) -> list[Path]:
     return sorted(out, key=lambda p: (ORDER[p.relative_to(root).parts[0]], p.relative_to(root).as_posix()))
 
 
-def read_ids(path: Path) -> list[dict]:
-    if not path.is_file():
-        return []
-    with path.open(encoding="utf-8", newline="") as f:
-        return [r for r in csv.DictReader(f) if r.get("id")]
-
-
-def csv_text(rows: list[dict]) -> str:
+def csv_text(rows: list[dict], header=fs.IDS_HEADER) -> str:
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=fs.IDS_HEADER, lineterminator="\n", extrasaction="ignore")
+    w = csv.DictWriter(buf, fieldnames=header, lineterminator="\n", extrasaction="ignore")
     w.writeheader()
     w.writerows(rows)
     return buf.getvalue()
@@ -89,8 +93,10 @@ def derived_for(rel: str, rules: list[tuple[str, str]]) -> str | None:
     return None if rel.startswith("raw/") else "model"
 
 
-def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool) -> dict:
-    """Stamp one root; returns counts and the final id -> path map."""
+def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool,
+          reason: str | None = None, retire: frozenset = frozenset()) -> dict:
+    """Stamp one root; returns counts and the final id -> path map. retire: paths (relative
+    to the root) of absent *.local.md rows to tombstone instead of keeping."""
     files = files_of(root)
     texts, fms, rels = {}, {}, {}
     malformed = []
@@ -138,7 +144,8 @@ def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool) 
     res = {"files": len(files), "ids": sum("id" in a for a in changes.values()),
            "derived": sum("derived_by" in a for a in changes.values()), "undecided": undecided,
            "malformed": malformed, "dups": dups, "moved": [], "local_missing": 0, "gone": 0,
-           "csv": "unchanged", "changed": bool(changes), "map": {}}
+           "retired": [], "revived": 0, "csv": "unchanged", "tombs": "unchanged",
+           "changed": bool(changes), "map": {}, "new_tombs": []}
     if dups:
         return res
 
@@ -154,34 +161,74 @@ def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool) 
                      "sensitivity": fs.level(fm.get("sensitivity"))})
         res["map"][fm["id"]] = rels[p]
     ids_path = root / fs.IDS_CSV
-    old = read_ids(ids_path)
+    old = fs.read_rows(ids_path)
+    today = dt.date.today().isoformat()
+    gone_rows = []
     for r in old:
+        path = r.get("path", "")
         now = res["map"].get(r["id"])
-        if now and now != r.get("path"):
-            res["moved"].append((r.get("path", ""), now))
+        if now and now != path:
+            res["moved"].append((path, now))
         elif not now:
-            if r.get("path", "").endswith(".local.md") and not (root / r.get("path", "")).exists():
+            local_absent = path.endswith(".local.md") and not (root / path).exists()
+            if local_absent and path not in retire:
                 rows.append({k: r.get(k, "") for k in fs.IDS_HEADER})
                 res["local_missing"] += 1
+                continue
+            if local_absent:
+                res["retired"].append(path)
             else:
                 res["gone"] += 1
+            why = reason or ("local export retired" if local_absent else "no longer in the wiki")
+            gone_rows.append({"id": r["id"], "last_path": path, "source": r.get("source", ""),
+                              "removed": today, "reason": why})
     rows.sort(key=lambda r: (r["path"], r["id"]))
     new_csv = csv_text(rows)
     old_csv = ids_path.read_text(encoding="utf-8") if ids_path.is_file() else None
     if new_csv != old_csv:
         res["csv"] = "written" if write else "would change"
+
+    # tombstones: kept rows whose id is still gone, then this run's new ones
+    tombs_path = root / fs.TOMBS_CSV
+    old_tombs = fs.read_rows(tombs_path)
+    kept = [t for t in old_tombs if t["id"] not in res["map"]]
+    res["revived"] = len(old_tombs) - len(kept)
+    known = {t["id"] for t in kept}
+    res["new_tombs"] = [g for g in gone_rows if g["id"] not in known]
+    all_tombs = kept + res["new_tombs"]
+    new_tcsv = csv_text(all_tombs, fs.TOMBS_HEADER)
+    old_tcsv = tombs_path.read_text(encoding="utf-8") if tombs_path.is_file() else None
+    if new_tcsv != old_tcsv and (all_tombs or old_tcsv is not None):
+        res["tombs"] = "written" if write else "would change"
     if verbose:
         for p, add in list(changes.items())[:20]:
             print(f"  {'stamp' if write else 'would stamp'} {rels[p]}: " + ", ".join(f"{k}={v}" for k, v in add.items()))
         if len(changes) > 20:
             print(f"  … {len(changes) - 20} more")
+        for t in res["new_tombs"]:
+            print(f"  would tombstone {t['id']} ({t['last_path']}): {t['reason']}")
     if write:
         for p, add in changes.items():
             p.write_text(fs.append(texts[p], add), encoding="utf-8")
         if res["csv"] == "written":
             ids_path.parent.mkdir(parents=True, exist_ok=True)
             ids_path.write_text(new_csv, encoding="utf-8")
+        if res["tombs"] == "written":
+            tombs_path.parent.mkdir(parents=True, exist_ok=True)
+            tombs_path.write_text(new_tcsv, encoding="utf-8")
     return res
+
+
+def rel_to(root: Path, spec: str) -> str:
+    """A --retire-local PATH as a path relative to root: given relative to the root, or
+    absolute or prefixed with the root."""
+    p = Path(spec)
+    for base in (root.resolve(), root):
+        try:
+            return (p.resolve() if p.is_absolute() else p).relative_to(base).as_posix()
+        except ValueError:
+            pass
+    return p.as_posix()
 
 
 def main() -> int:
@@ -191,17 +238,23 @@ def main() -> int:
     ap.add_argument("--dry-run", action="store_true", help="print what would change; write nothing")
     ap.add_argument("--derived-by", action="append", default=[], metavar="GLOB=VALUE",
                     help="derived_by for files lacking it whose path matches GLOB (first match wins)")
+    ap.add_argument("--reason", help="reason for this run's tombstones (default: no longer in the wiki)")
+    ap.add_argument("--retire-local", action="append", default=[], metavar="PATH",
+                    help="tombstone the row of this absent *.local.md instead of keeping it")
     args = ap.parse_args()
     rules = parse_rules(args.derived_by)
     write = not (args.check or args.dry_run)
     rc = 0
     seen = defaultdict(list)
+    retired = set()
     for root in args.roots:
         if not any((root / t).is_dir() for t in fs.SCOPE):
             print(f"{root}: not a wiki root (no raw/, wiki/ or output/)", file=sys.stderr)
             rc = 1
             continue
-        r = stamp(root, rules, write, verbose=args.dry_run)
+        retire = {rel_to(root, s): s for s in args.retire_local}
+        r = stamp(root, rules, write, verbose=args.dry_run, reason=args.reason, retire=frozenset(retire))
+        retired |= {retire[p] for p in r["retired"]}
         if r["dups"]:
             print(f"{root}: {len(r['dups'])} duplicate id(s), nothing written:")
             for i, ps in list(r["dups"].items())[:3]:
@@ -211,6 +264,10 @@ def main() -> int:
             continue
         for a, b in r["moved"]:
             print(f"  moved: {a} -> {b}")
+        for t in r["new_tombs"][:3]:
+            print(f"  tombstone: {t['id']} ({t['last_path']})")
+        if len(r["new_tombs"]) > 3:
+            print(f"  … {len(r['new_tombs']) - 3} more tombstones")
         for m in r["malformed"][:3]:
             print(f"  malformed frontmatter, skipped: {m}")
         for u in r["undecided"][:3]:
@@ -220,11 +277,17 @@ def main() -> int:
         verb = "stamped" if write else "to stamp"
         print(f"{root}: {r['files']} files; {verb} id {r['ids']}, derived_by {r['derived']}; "
               f"undecided {len(r['undecided'])}, malformed {len(r['malformed'])}, moved {len(r['moved'])}, "
-              f"local-missing {r['local_missing']}, gone {r['gone']}; ids.csv {r['csv']}")
-        if args.check and (r["changed"] or r["csv"] != "unchanged"):
+              f"local-missing {r['local_missing']}, gone {r['gone']}, retired {len(r['retired'])}, "
+              f"revived {r['revived']}; ids.csv {r['csv']}, tombstones.csv {r['tombs']}")
+        if args.check and (r["changed"] or r["csv"] != "unchanged" or r["tombs"] != "unchanged"):
             rc = 1
         for i in r["map"]:
             seen[i].append(str(root))
+    for s in args.retire_local:
+        if s not in retired:
+            print(f"--retire-local {s}: no row of an absent *.local.md at that path; nothing retired",
+                  file=sys.stderr)
+            rc = 1
     shared = {i: rs for i, rs in seen.items() if len(rs) > 1}
     if shared:
         ex = "; ".join(f"{i} in {', '.join(rs)}" for i, rs in list(shared.items())[:3])

@@ -6,6 +6,8 @@ Not a command. Design: docs/fair-layer.md.
   and anything under a hidden folder.
 - Required after stamping: id, title, derived_by. sensitivity may be implicit (missing
   means internal); an unknown value counts as confidential. license and language join later.
+- State files in <root>/.audit/fair/: ids.csv (written by fair_stamp.py) and tombstones.csv
+  (identifiers that are gone; check_evidence.py reads both, and the git history of ids.csv).
 - A root counts as stamped once <root>/.audit/fair/ids.csv exists: missing fields are then
   errors instead of warnings.
 - New fields are appended at the end of the frontmatter with JSON-quoted values. Malformed
@@ -13,6 +15,7 @@ Not a command. Design: docs/fair-layer.md.
 """
 from __future__ import annotations
 
+import csv
 import hashlib
 import json
 import re
@@ -23,6 +26,8 @@ REQUIRED = ("id", "title", "derived_by")
 SCOPE = ("raw", "wiki", "output")
 IDS_CSV = Path(".audit/fair/ids.csv")
 IDS_HEADER = ("id", "path", "source", "date", "sensitivity")
+TOMBS_CSV = Path(".audit/fair/tombstones.csv")
+TOMBS_HEADER = ("id", "last_path", "source", "removed", "reason")
 LEVELS = ("internal", "confidential")  # ordered: later is stricter
 DERIVED_FIXED = ("model", "human", "transcribed", "transcribed+verified")
 DERIVED_SCRIPT = re.compile(r"^script:[A-Za-z0-9_.-]+@[0-9a-f]{4,40}$|^script:[A-Za-z0-9_.-]+@unknown$")
@@ -208,6 +213,43 @@ def root_of(path: Path) -> Path | None:
 
 def stamped(root: Path) -> bool:
     return (root / IDS_CSV).is_file()
+
+
+def read_rows(path: Path) -> list[dict]:
+    """Rows of a state CSV (ids.csv, tombstones.csv) that have an id; [] when the file is absent."""
+    path = Path(path)
+    if not path.is_file():
+        return []
+    with path.open(encoding="utf-8", newline="") as f:
+        return [r for r in csv.DictReader(f) if r.get("id")]
+
+
+def past_paths(root: Path) -> dict:
+    """{path: id} for every path an identifier held in the git history of
+    <root>/.audit/fair/ids.csv, uncommitted changes included; the newest holder of a path
+    wins. {} outside a git checkout or when ids.csv was never committed."""
+    out: dict = {}
+    # the working tree against HEAD first, then each commit, newest first
+    for cmd in (["diff", "HEAD"], ["log", "--format=", "-p"]):
+        try:
+            r = subprocess.run(["git", "-C", str(root), *cmd, "--no-color", "--no-ext-diff", "--",
+                                IDS_CSV.as_posix()], capture_output=True, text=True, timeout=30)
+        except (OSError, subprocess.SubprocessError):
+            return out
+        if r.returncode != 0:
+            continue
+        added: list = []
+        removed: list = []
+        for line in r.stdout.splitlines() + ["diff end"]:
+            if line.startswith("diff "):  # one commit's diff ends: its added rows are newer
+                for row in added + removed:
+                    out.setdefault(row[1], row[0])
+                added, removed = [], []
+            elif line[:1] in "+-" and not line.startswith(("+++", "---")):
+                row = next(csv.reader([line[1:]]), [])
+                if len(row) >= 2 and row[0] != "id":
+                    (added if line[0] == "+" else removed).append(row)
+    return out
 
 
 def missing(fm: dict) -> list[str]:
