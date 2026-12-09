@@ -51,6 +51,8 @@ Every decision carries one of two tags:
 
 `<kit-commit>` is `git -C <kit> rev-parse --short HEAD`, or `unknown` outside a git checkout.
 
+Record the real origin when a raw file is written, never a convenient default. Every kit converter writes `derived_by` itself (`meeting2md.py` writes no frontmatter; whoever adds it writes `script:meeting2md@<kit-commit>`). A file made in a session without a kit converter names the tool that made the text: `script:<tool>@unknown`, where `<tool>` is the library or program (`script:pypdf@unknown` for a PDF text layer, `script:python-email@unknown` for an .eml read with the `email` module, `script:curl@unknown` for a fetched page). `transcribed` is for text a model retyped or reassembled from images (screenshots, OCR of a scan). `human` is only for text the owner wrote or pasted. If a one-off script is used twice, make it a kit converter.
+
 ### Build order [owner]
 
 The source order puts line citations before identifiers. Here identifiers and `derived_by` are stamped first, because stamping adds frontmatter lines and would shift every line number already cited. Tombstones move up, because they need only `ids.csv`.

@@ -29,6 +29,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ingest import slugify, yq  # noqa: E402
+import fair_schema  # noqa: E402
 
 # Root of the originals that inventory.tsv paths are relative to.
 SOURCE_PREFIX = os.environ.get("WIKI_KIT_SOURCES", "~/Projects/private-sources").rstrip("/")
@@ -99,7 +100,8 @@ def main() -> int:
             name = f"{day}-{slugify(title, 48)}.md"
             head = {"title": yq(title), "source": yq(f"{SOURCE_PREFIX}/{r['path']}"),
                     "type": "notes", "ingested": TODAY, "tags": f"[{kind}]", "summary": yq(""),
-                    "source_date": day, "content_format": kind}
+                    "source_date": day, "content_format": kind,
+                    "derived_by": yq(fair_schema.derived_by_script(__file__))}
             fm = "---\n" + "".join(f"{k}: {v}\n" for k, v in head.items()) + "---\n\n"
             (a.out / name).write_text(fm + f"# {title}\n\n{body}\n", encoding="utf-8")
             print(f"{r['n']}\t{kind}\t-> {name} ({len(body)} chars)")

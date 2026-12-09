@@ -16,6 +16,9 @@ import sys
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fair_schema  # noqa: E402
+
 HOME = str(Path.home())
 TODAY = date.today().isoformat()
 DEC = json.JSONDecoder()
@@ -88,7 +91,7 @@ def convert(item, top=15):
     fm = ["---", f"title: {q(item['title'])}", f"source: {q(source)}", "type: notes", f"ingested: {TODAY}",
           f"tags: [{', '.join(item.get('tags', []))}, chart]",
           f"authors: [{', '.join(item.get('authors', ['unknown']))}]",
-          f"source_date: {item.get('source_date', 'unknown')}", "---", "",
+          f"source_date: {item.get('source_date', 'unknown')}", *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}), "---", "",
           f"# {item['title']}", "",
           f"> Summary of the Plotly chart in `{src.name}` ({src.stat().st_size // 1024} KB), extracted {TODAY}. "
           "Coordinates are not copied; open the original for the picture.", ""] + body

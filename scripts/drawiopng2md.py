@@ -20,6 +20,9 @@ import zlib
 from datetime import date
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import fair_schema  # noqa: E402
+
 HERE = Path(__file__).resolve().parent
 TODAY = date.today().isoformat()
 HOME = str(Path.home())
@@ -67,7 +70,7 @@ def convert(item, drawio_md):
     fm = ["---", f"title: {q(item['title'])}", f"source: {q(source)}", "type: notes", f"ingested: {TODAY}",
           f"tags: [{', '.join(item.get('tags', []))}, diagram]",
           f"authors: [{', '.join(item.get('authors', ['unknown']))}]",
-          f"source_date: {item.get('source_date', 'unknown')}", "sensitivity: confidential", "---", "",
+          f"source_date: {item.get('source_date', 'unknown')}", "sensitivity: confidential", *fair_schema.fm_lines({"derived_by": fair_schema.derived_by_script(__file__)}), "---", "",
           f"# {item['title']}", "",
           f"> Nodes and edges extracted {TODAY} from the diagram embedded in `{src.name}`. "
           "Layout, colours and icons are not captured.", "", body, ""]
