@@ -45,6 +45,8 @@ jobs:
           if $lc --private-repo --more-names "$t.names"; then echo "extra names should be refused"; exit 1; fi
       - name: Retired history (.leak-retired) on a throwaway repository
         run: PY=python sh scripts/test_leak_retired.sh
+      - name: FAIR layer (schema, redaction, stamping) on a synthetic wiki root
+        run: PY=python sh scripts/test_fair.sh
       - name: Shell syntax
         run: for f in bootstrap.sh hooks/*; do sh -n "$f" || exit 1; done
       - name: One llm-wiki plugin version (bootstrap.sh, bootstrap.ps1, README.md and every other pin)

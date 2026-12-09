@@ -61,6 +61,8 @@ Tests: each step adds cases to `scripts/test_fair.sh`, which builds a small synt
 
 ### Step 1. Frontmatter schema and lint [builder]
 
+Built: `scripts/fair_schema.py` (a module), `raw_check.py --wiki`; tests in `scripts/test_fair.sh`. An unstamped root gets one summary warning per root (`fair-not-stamped`) instead of one line per file; `wiki_findings()` is unchanged, so `ll_file.py` does not refuse notes without the new fields.
+
 - New `scripts/fair_schema.py` (or a module imported by the others): required fields after stamping are `id`, `title`, `sensitivity` (may be implicit), `derived_by`; `license` and `language` join at step 9. Field order: new fields are appended at the end of the frontmatter, values JSON-quoted; malformed YAML is read as empty frontmatter, never a crash.
 - `raw_check.py --wiki` reports files missing required fields (warning until a root is stamped, error after: a root counts as stamped once `.audit/fair/ids.csv` exists).
 - Done when: the test root shows the missing-field report; `raw_check.py --wiki` on an unstamped root still passes.

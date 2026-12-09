@@ -26,7 +26,12 @@ employer domains are themselves confidential).
 - internal URLs and hosts in raw/*.local.md are expected there and not counted
   (secrets still are);
 - --names FILE (one customer/prospect name per line): a file that mentions one
-  carries `sensitivity: confidential` (warning).
+  carries `sensitivity: confidential` (warning);
+- FAIR fields (fair_schema.py): every .md under raw/, wiki/ and output/ except _index.md
+  carries id, title and derived_by. Until the root is stamped (no .audit/fair/ids.csv)
+  one summary warning per root counts the files that lack them; once it is stamped each
+  missing field is an error. Malformed frontmatter, a malformed id, an unknown derived_by
+  and an unknown sensitivity (read as confidential) are warnings.
 """
 from __future__ import annotations
 
@@ -36,6 +41,9 @@ import re
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
+import fair_schema  # noqa: E402
 
 MARK = "[REDACTED:secret]"
 DEFAULT_PATTERNS = [Path.home() / ".config/wiki-kit/internal-domains.txt",
@@ -204,6 +212,38 @@ def wiki_findings(f: Path, text: str, names: list[str]) -> list[tuple[int, str, 
     return out
 
 
+def fair_findings(f: Path, text: str, unstamped: Counter) -> list[tuple[int, str, str, str]]:
+    """FAIR frontmatter rules for a file in the scope of a wiki root. For an unstamped root
+    missing fields are only counted in `unstamped` (keys: (root, field) and (root, None))."""
+    root = fair_schema.root_of(f)
+    if root is None:
+        return []
+    try:
+        rel = f.resolve().relative_to(root)
+    except ValueError:
+        return []
+    if not fair_schema.in_scope(rel):
+        return []
+    out = []
+    if fair_schema.state(text) == "malformed":
+        out.append((1, "warning", "frontmatter-malformed", "no closing ---"))
+    fm = fair_schema.read(text)
+    miss = fair_schema.missing(fm)
+    if fair_schema.stamped(root):
+        out += [(1, "error", f"fair-missing-{k}", "") for k in miss]
+    else:
+        unstamped[(root, None)] += 1
+        for k in miss:
+            unstamped[(root, k)] += 1
+    if fm.get("id") and not fair_schema.ID_RE.match(fm["id"]):
+        out.append((1, "warning", "fair-id-malformed", fm["id"][:60]))
+    if fm.get("derived_by") and not fair_schema.valid_derived_by(fm["derived_by"]):
+        out.append((1, "warning", "fair-derived-by-unknown", fm["derived_by"][:60]))
+    if fm.get("sensitivity") and fm["sensitivity"] not in fair_schema.LEVELS:
+        out.append((1, "warning", "fair-sensitivity-unknown", fm["sensitivity"][:30] + " (counts as confidential)"))
+    return out
+
+
 def iter_files(paths: list[str]):
     for p in map(Path, paths):
         if p.is_dir():
@@ -243,6 +283,7 @@ def main() -> int:
         return 0
 
     total: Counter = Counter()
+    unstamped: Counter = Counter()
     blocked = errors = 0
     for f in iter_files(args.paths):
         try:
@@ -251,7 +292,7 @@ def main() -> int:
             print(f"skip {f}: {e}", file=sys.stderr)
             continue
         if args.wiki:
-            for n, sev, rule, excerpt in wiki_findings(f, text, names):
+            for n, sev, rule, excerpt in wiki_findings(f, text, names) + fair_findings(f, text, unstamped):
                 print(f"{f}:{n}: {sev} {rule}" + (f": {excerpt}" if excerpt else ""))
                 errors += sev == "error"
         new, counts = redact(text, extra)
@@ -272,6 +313,12 @@ def main() -> int:
         elif in_raw:
             blocked += 1
 
+    for (root, k), files in sorted(unstamped.items(), key=lambda x: str(x[0][0])):
+        if k is None:
+            lack = ", ".join(f"{fld} {unstamped[(root, fld)]}" for fld in fair_schema.REQUIRED if unstamped[(root, fld)])
+            if lack:
+                print(f"{root}: warning fair-not-stamped: of {files} files in raw/, wiki/, output/ "
+                      f"these lack a field: {lack} (run fair_stamp.py)")
     n = sum(total.values())
     verb = "redacted" if args.fix else "found"
     print(f"{verb}: {n}" + (f"  ({', '.join(f'{k}={v}' for k, v in sorted(total.items()))})" if n else ""))

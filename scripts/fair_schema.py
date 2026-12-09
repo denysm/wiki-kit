@@ -1,0 +1,215 @@
+"""FAIR frontmatter schema for llm-wiki roots, shared by raw_check.py, fair_stamp.py and the converters.
+
+Not a command. Design: docs/fair-layer.md.
+
+- Files in scope: every .md under raw/, wiki/ and output/ of a wiki root, except _index.md
+  and anything under a hidden folder.
+- Required after stamping: id, title, derived_by. sensitivity may be implicit (missing
+  means internal); an unknown value counts as confidential. license and language join later.
+- A root counts as stamped once <root>/.audit/fair/ids.csv exists: missing fields are then
+  errors instead of warnings.
+- New fields are appended at the end of the frontmatter with JSON-quoted values. Malformed
+  frontmatter (an opening --- with no closing one) reads as empty, never a crash.
+"""
+from __future__ import annotations
+
+import hashlib
+import json
+import re
+import subprocess
+from pathlib import Path
+
+REQUIRED = ("id", "title", "derived_by")
+SCOPE = ("raw", "wiki", "output")
+IDS_CSV = Path(".audit/fair/ids.csv")
+IDS_HEADER = ("id", "path", "source", "date", "sensitivity")
+LEVELS = ("internal", "confidential")  # ordered: later is stricter
+DERIVED_FIXED = ("model", "human", "transcribed", "transcribed+verified")
+DERIVED_SCRIPT = re.compile(r"^script:[A-Za-z0-9_.-]+@[0-9a-f]{4,40}$|^script:[A-Za-z0-9_.-]+@unknown$")
+ID_RE = re.compile(r"^[a-z][a-z0-9-]*:\S+$")
+KEY_RE = re.compile(r"^([A-Za-z_][\w-]*):[ \t]*(.*)$")
+KIT = Path(__file__).resolve().parent.parent
+
+
+# --- frontmatter -----------------------------------------------------------
+
+def _bounds(lines: list[str]):
+    """(start, end) line indexes of the opening and closing ---, None if there is no
+    frontmatter, or "malformed" when it opens and never closes."""
+    if not lines or lines[0].lstrip("﻿").strip() != "---":
+        return None
+    for i in range(1, len(lines)):
+        if lines[i].strip() == "---":
+            return 0, i
+    return "malformed"
+
+
+def state(text: str) -> str:
+    """'ok', 'none' (no frontmatter) or 'malformed'."""
+    b = _bounds(text.splitlines())
+    return "none" if b is None else "malformed" if b == "malformed" else "ok"
+
+
+def unquote(v: str) -> str:
+    v = v.strip()
+    if len(v) >= 2 and v[0] == '"' and v[-1] == '"':
+        try:
+            out = json.loads(v)
+            return out if isinstance(out, str) else v
+        except ValueError:
+            return v[1:-1]
+    if len(v) >= 2 and v[0] == "'" and v[-1] == "'":
+        return v[1:-1].replace("''", "'")
+    return v
+
+
+def read(text: str) -> dict:
+    """Top-level scalar fields of the frontmatter; {} when it is missing or malformed."""
+    lines = text.splitlines()
+    b = _bounds(lines)
+    if not isinstance(b, tuple):
+        return {}
+    fm = {}
+    for line in lines[1:b[1]]:
+        m = KEY_RE.match(line)
+        if m:
+            fm[m.group(1)] = unquote(m.group(2))
+    return fm
+
+
+def append(text: str, fields: dict) -> str:
+    """Append `key: "value"` lines at the end of the frontmatter (a new block when there is
+    none). Raises ValueError on malformed frontmatter. Keeps the file's line endings."""
+    if not fields:
+        return text
+    nl = "\r\n" if "\r\n" in text else "\n"
+    new = [f"{k}: {json.dumps(str(v), ensure_ascii=False)}" for k, v in fields.items()]
+    lines = text.splitlines(keepends=True)
+    b = _bounds([l.rstrip("\r\n") for l in lines])
+    if b == "malformed":
+        raise ValueError("malformed frontmatter")
+    if b is None:
+        return nl.join(["---", *new, "---"]) + nl + text
+    end = b[1]
+    return "".join(lines[:end]) + "".join(l + nl for l in new) + "".join(lines[end:])
+
+
+def fm_lines(fields: dict) -> list[str]:
+    """The same `key: "value"` lines, for converters that build their frontmatter as a list."""
+    return [f"{k}: {json.dumps(str(v), ensure_ascii=False)}" for k, v in fields.items() if v]
+
+
+# --- values ----------------------------------------------------------------
+
+def level(value: str | None) -> str:
+    """Effective sensitivity: missing means internal, an unknown value confidential."""
+    if not value:
+        return "internal"
+    return value if value in LEVELS else "confidential"
+
+
+def valid_derived_by(value: str) -> bool:
+    return value in DERIVED_FIXED or bool(DERIVED_SCRIPT.match(value))
+
+
+_COMMIT: list[str] = []
+
+
+def kit_commit() -> str:
+    if not _COMMIT:
+        try:
+            r = subprocess.run(["git", "-C", str(KIT), "rev-parse", "--short", "HEAD"],
+                               capture_output=True, text=True, timeout=10)
+            _COMMIT.append(r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else "unknown")
+        except (OSError, subprocess.SubprocessError):
+            _COMMIT.append("unknown")
+    return _COMMIT[0]
+
+
+def derived_by_script(script: str) -> str:
+    """`script:<name>@<kit-commit>` for a converter, from its __file__ or name."""
+    return f"script:{Path(script).stem}@{kit_commit()}"
+
+
+# --- identifiers -----------------------------------------------------------
+
+def _slug(s: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:60] or "x"
+
+
+CONF_API = re.compile(r"^confluence:([^/\s]+)/pageId=(\d+)(?:/attachment/(.+))?$")
+CONF_SNAP = re.compile(r"^confluence:[^/\s]+/([^/\s]+)/[a-z]+=(\d+)(?:/attachment/(.+))?$")
+JIRA_KEY = re.compile(r"^jira:([A-Z][A-Z0-9_]*-\d+)\b(?:.*?/attachment/(.+))?")
+JIRA_TITLE = re.compile(r"^Jira ([A-Z][A-Z0-9_]*-\d+):")
+JIRA_UNPARENTED = re.compile(r"^Jira ([A-Z][A-Z0-9_]*) unparented issues: (.+)$")
+JIRA_INDEX = re.compile(r"^Jira ([A-Z][A-Z0-9_]*) index:")
+
+
+def system_id(source: str, title: str = "") -> str | None:
+    """The system form of an exported raw file, or None: conf:<SPACE>:<page-id>,
+    jira:<KEY>, with /att:<name> for an attachment converted beside its page."""
+    source, title = (source or "").strip(), (title or "").strip()
+    for rx in (CONF_API, CONF_SNAP):
+        m = rx.match(source)
+        if m:
+            return f"conf:{m.group(1)}:{m.group(2)}" + (f"/att:{_slug(m.group(3))}" if m.group(3) else "")
+    m = JIRA_KEY.match(source)
+    if m:
+        return f"jira:{m.group(1)}" + (f"/att:{_slug(m.group(2))}" if m.group(2) else "")
+    if source.startswith("jira:"):  # one CSV export behind many files: the title names the group
+        m = JIRA_TITLE.match(title)
+        if m:
+            return f"jira:{m.group(1)}"
+        m = JIRA_UNPARENTED.match(title)
+        if m:
+            return f"jira:{m.group(1)}/unparented-{_slug(m.group(2))}"
+        m = JIRA_INDEX.match(title)
+        if m:
+            return f"jira:{m.group(1)}/index"
+    return None
+
+
+def hash_id(prefix: str, source: str, relpath: str) -> str:
+    return f"{prefix}:{hashlib.sha1((source + '|' + relpath).encode('utf-8')).hexdigest()[:12]}"
+
+
+def prefix_for(rel: Path) -> str:
+    """raw/<category>/… gives the category (notes, articles, papers, repos, data); wiki/ gives
+    wiki, output/ gives out."""
+    top = rel.parts[0]
+    if top == "wiki":
+        return "wiki"
+    if top == "output":
+        return "out"
+    return _slug(rel.parts[1]) if len(rel.parts) > 2 else "raw"
+
+
+# --- roots -----------------------------------------------------------------
+
+def in_scope(rel: Path) -> bool:
+    return (len(rel.parts) >= 2 and rel.parts[0] in SCOPE and rel.suffix == ".md"
+            and rel.name != "_index.md" and not any(p.startswith(".") for p in rel.parts))
+
+
+def root_of(path: Path) -> Path | None:
+    """The wiki root a file belongs to: the parent of its nearest raw/, wiki/ or output/
+    folder that looks like a root (has _index.md, config.md or .audit/), else the parent
+    of the nearest such folder."""
+    path = path.resolve()
+    fallback = None
+    for d in path.parents:
+        if d.name in SCOPE:
+            r = d.parent
+            if (r / "_index.md").exists() or (r / "config.md").exists() or (r / ".audit").is_dir():
+                return r
+            fallback = fallback or r
+    return fallback
+
+
+def stamped(root: Path) -> bool:
+    return (root / IDS_CSV).is_file()
+
+
+def missing(fm: dict) -> list[str]:
+    """Required fields a file in scope lacks."""
+    return [k for k in REQUIRED if not fm.get(k)]
