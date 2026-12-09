@@ -97,4 +97,51 @@ silent "a complete file has no error" "summary.md:1: error"
 silent "_index.md is out of scope" "_index.md"
 rm -r "$w/.audit"
 
+# --- step 2: redaction keeps the line count, new kinds ---------------------
+# Test values are built at run time, so this file holds nothing the leak check would flag.
+s="$t/secrets"; mkdir -p "$s"
+B="-----BEGIN"; E="-----END"; K="PRIVATE KEY-----"
+{ echo "line one"; echo "$B RSA $K"; echo "MIIEowIBAAKCAQEAx1"; echo "MIIEowIBAAKCAQEAx2"; echo "$E RSA $K"; echo "line six"; } > "$s/pem.md"
+no "pem block is found" "$here/raw_check.py" "$s/pem.md"
+says "pem: kind reported" "private-key=1"
+says "pem: line of the block" "lines 2"
+ok "pem block is fixed" "$here/raw_check.py" --fix "$s/pem.md"
+[ "$(wc -l < "$s/pem.md")" -eq 6 ] || { echo "FAIL: pem --fix changed the line count"; cat "$s/pem.md"; fail=1; }
+[ "$(grep -c '^\[REDACTED:secret\]$' "$s/pem.md")" -eq 4 ] || { echo "FAIL: pem --fix wrote not one marker per line"; fail=1; }
+has "pem: text around kept" "$s/pem.md" "^line six$"
+
+AK="AKIA"; SK="wJalrXUtnFEMI/K7MDENG/bPxRfiCY"; SK2="EXAMPLEKEY12"
+{ echo "aws_access_key_id = ${AK}IOSFODNN7EXAMPLE"; echo "and the other one"; echo "the value $SK$SK2"; } > "$s/aws.md"
+no "aws secret is found" "$here/raw_check.py" "$s/aws.md"
+says "aws: both kinds" "aws-key=1, aws-secret=1"
+silent "aws: value never printed" "$SK"
+ok "aws: fixed" "$here/raw_check.py" --fix "$s/aws.md"
+if grep -q "$SK" "$s/aws.md"; then echo "FAIL: aws secret left after --fix"; fail=1; fi
+{ echo "a commit ${SK}x0 with no key id near"; } > "$s/aws-alone.md"
+ok "aws-like string without a key id is not a secret" "$here/raw_check.py" "$s/aws-alone.md"
+
+T=token; V="abcd1234efgh5678ijkl"
+{ echo "see https://example.com/file?a=1&$T=$V for it"; echo "public https://example.com/x?$T=short1"; } > "$s/url.md"
+no "url credential is found" "$here/raw_check.py" "$s/url.md"
+says "url: kind and line" "url-credential=1] lines 1"
+silent "url: value never printed" "$V"
+ok "url: fixed" "$here/raw_check.py" --fix "$s/url.md"
+has "url: value replaced, URL kept" "$s/url.md" "example.com/file?a=1&$T=\[REDACTED:secret\] for it"
+
+P=Password; PV="Sup3rS3cretValue"
+{ printf '**%s:** %s\n' "$P" "$PV"
+  printf '<strong>%s:</strong>&nbsp;%s\n' "$P" "$PV"
+  printf '<td>%s</td><td>%s</td>\n' "$P" "$PV"
+  printf '**%s:** ${DB_PASS}\n' "$P"
+  printf '<strong>%s:</strong> <your-password>\n' "$P"
+  printf 'the %s requirements are strict\n' "$P"
+  printf '**%s** reset instructions\n' "$P"; } > "$s/pw.md"
+no "password behind markup is found" "$here/raw_check.py" "$s/pw.md"
+says "pw: three hits on lines 1-3 only" "password=3] lines 1,2,3$"
+silent "pw: value never printed" "$PV"
+ok "pw: fixed" "$here/raw_check.py" --fix "$s/pw.md"
+if grep -q "$PV" "$s/pw.md"; then echo "FAIL: password left after --fix"; fail=1; fi
+has "pw: placeholder kept" "$s/pw.md" 'DB_PASS'
+has "pw: angle placeholder kept" "$s/pw.md" '<your-password>'
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

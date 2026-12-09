@@ -9,7 +9,12 @@ Usage:
   raw_check.py --wiki [--names FILE] ROOT...  # also check wiki structure (see below)
 
 PATH may be a file or a directory (recursed for text files). Matched values are
-never printed, only kind and line number. Files under a `raw/` directory are
+never printed, only kind and line number. --fix writes one marker per original line,
+so a multi-line private-key block keeps the file's line count (line citations stay valid).
+Kinds include aws-secret (a base64-like value near an access key id), url-credential
+(?token=, &sig=, ... with 16+ characters) and password behind markup (**Password:** x,
+<strong>Password:</strong>&nbsp;x, table cells); placeholders ${...} and <...> are skipped.
+url-credentials (plural) is a user:password@ part of a URL. Files under a `raw/` directory are
 reported but never rewritten: raw/ is immutable, a hit there needs a human.
 
 Extra patterns (one per line, `#` comments): a plain host such as `corp.example.com`
@@ -50,6 +55,20 @@ DEFAULT_PATTERNS = [Path.home() / ".config/wiki-kit/internal-domains.txt",
                     Path.home() / ".config/llm-wiki/raw_check_patterns.txt"]
 TEXT_EXT = {".md", ".txt", ".json", ".yaml", ".yml", ".html", ".htm", ".csv", ".tsv", ".xml"}
 
+# Separators between a password label and its value: space, &nbsp;, **, quotes, inline HTML tags.
+_SEP = (r"(?:\s|&nbsp;|\*\*|[\"'`]|"
+        r"</?(?:strong|b|em|i|u|span|code|p|div|font|td|th|tr|li|br)\b[^<>]{0,80}>)")
+URL_CRED = re.compile(r"(?i)[?&;#](?:key|token|access_token|signature|sig|api_key)="
+                      r"(?!\[REDACTED)(?=[\w%.~+/=-]*\d)(?=[\w%.~+/=-]*[a-z])([\w%.~+/=-]{16,})")
+# An AWS secret key: 20+ base64-like characters with upper case, lower case and digits,
+# within AWS_WINDOW characters of an access key id.
+AWS_KEY_ID = re.compile(r"\b(?:AKIA|ASIA)[0-9A-Z]{16}\b")
+AWS_SECRET = re.compile(r"(?<![A-Za-z0-9+/=])(?=[A-Za-z0-9+/]*[A-Z])(?=[A-Za-z0-9+/]*[a-z])(?=[A-Za-z0-9+/]*\d)"
+                        r"[A-Za-z0-9+/]{20,}={0,2}(?![A-Za-z0-9+/=])")
+AWS_WINDOW = 400
+# Kinds found on the whole text, not line by line (a block, or a key and its secret on two lines).
+WHOLE_TEXT_KINDS = {"private-key", "aws-secret"}
+
 # (kind, regex, group to replace: 0 = whole match)
 SECRET_PATTERNS: list[tuple[str, re.Pattern, int]] = [
     ("private-key", re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S), 0),
@@ -63,6 +82,14 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern, int]] = [
     ("assignment", re.compile(
         r"(?i)\b(?:password|passwd|pwd|passcode|secret|api[_-]?key|access[_-]?key|client[_-]?secret|auth[_-]?token|"
         r"пароль)\b[\"']?\s*[:=]\s*[\"']?(?!\[REDACTED)([^\s\"',;<>]{6,})"), 1),
+    # A password behind markup: **Password:** x, <strong>Password:</strong>&nbsp;x, "password" : "x",
+    # <td>Password</td><td>x</td>. Placeholders ${…} and <…> are not values.
+    ("password", re.compile(
+        r"(?i)\b(?:password|passwd|pwd|passcode|пароль)\b"
+        r"(?:" + _SEP + r"*[:=]" + _SEP + r"*|(?:\s|&nbsp;|:)*</t[dh]>\s*<t[dh]\b[^<>]{0,80}>" + _SEP + r"*)"
+        r"(?!\[REDACTED)(?!\$\{)(?!<)([^\s\"'`<>&;,*]{8,})"), 1),
+    # A credential in a URL parameter: ?token=…, &sig=… (16+ characters with letters and digits).
+    ("url-credential", URL_CRED, 1),
     # Infrastructure identifiers: not secrets, but they map the employer's systems.
     ("s3-bucket", re.compile(r"\bs3://[\w.-]+"), 0),
     ("aws-arn", re.compile(r"\barn:aws[\w-]*:[\w-]+:[^\s\"'`)\]]*"), 0),
@@ -130,8 +157,23 @@ def url_kind(url: str, extra: list[re.Pattern]) -> str | None:
     return None
 
 
-def redact(text: str, extra: list[re.Pattern] | None = None) -> tuple[str, Counter]:
-    """Return (redacted text, Counter of kinds). Idempotent."""
+def aws_secret_spans(text: str) -> list[tuple[int, int]]:
+    """Spans of AWS secret keys: candidates within AWS_WINDOW characters of a key id."""
+    keys = [k.span() for k in AWS_KEY_ID.finditer(text)]
+    if not keys:
+        return []
+    return [m.span() for m in AWS_SECRET.finditer(text)
+            if any(m.start() < ke + AWS_WINDOW and m.end() > ks - AWS_WINDOW for ks, ke in keys)]
+
+
+def _block_mark(block: str) -> str:
+    """One marker per line of a multi-line match, so --fix keeps the line count."""
+    return "\n".join(MARK + ("\r" if part.endswith("\r") else "") for part in block.split("\n"))
+
+
+def redact(text: str, extra: list[re.Pattern] | None = None, skip: set | frozenset = frozenset()) -> tuple[str, Counter]:
+    """Return (redacted text, Counter of kinds). Idempotent; keeps the number of lines.
+    `skip` names kinds not to look for (scan() finds WHOLE_TEXT_KINDS itself)."""
     extra = extra or []
     counts: Counter = Counter()
 
@@ -140,21 +182,30 @@ def redact(text: str, extra: list[re.Pattern] | None = None) -> tuple[str, Count
         if not kind:
             return m.group(0)
         counts[kind] += 1
+        if "url-credential" not in skip and URL_CRED.search(m.group(0)):  # swallowed with the URL
+            counts["url-credential"] += 1
         return MARK
 
     text = URL_RE.sub(sub_url, text)
+    if "aws-secret" not in skip:  # before aws-key, which removes the key id it is found by
+        for s, e in reversed(aws_secret_spans(text)):
+            counts["aws-secret"] += 1
+            text = text[:s] + MARK + text[e:]
     for kind, rx, grp in SECRET_PATTERNS:
+        if kind in skip:
+            continue
+
         def sub(m: re.Match, kind=kind, grp=grp) -> str:
             counts[kind] += 1
             if grp == 0:
-                return MARK
+                return _block_mark(m.group(0))
             s, e = m.span(grp)
-            return m.group(0)[: s - m.start()] + MARK + m.group(0)[e - m.start():]
+            return m.group(0)[: s - m.start()] + _block_mark(m.group(grp)) + m.group(0)[e - m.start():]
         text = rx.sub(sub, text)
     for p in extra:  # bare internal hosts outside URLs
         def sub_host(m: re.Match) -> str:
             counts["internal-host"] += 1
-            return MARK
+            return _block_mark(m.group(0))
         text = p.sub(sub_host, text)
 
     def sub_ip(m: re.Match) -> str:
@@ -168,12 +219,17 @@ def redact(text: str, extra: list[re.Pattern] | None = None) -> tuple[str, Count
 
 
 def scan(text: str, extra: list[re.Pattern] | None = None) -> list[tuple[int, str]]:
-    """Return (line number, kind) for every hit, without changing anything."""
-    hits = []
+    """Return (line number, kind) for every hit, without changing anything. Values are
+    never returned. A private-key block counts once, at its first line."""
+    def line_of(pos: int) -> int:
+        return text.count("\n", 0, pos) + 1
+    hits = [(line_of(m.start()), "private-key") for kind, rx, _ in SECRET_PATTERNS if kind == "private-key"
+            for m in rx.finditer(text)]
+    hits += [(line_of(s), "aws-secret") for s, _ in aws_secret_spans(text)]
     for n, line in enumerate(text.splitlines(), 1):
-        _, c = redact(line, extra)
+        _, c = redact(line, extra, skip=WHOLE_TEXT_KINDS)
         hits += [(n, k) for k, v in c.items() for _ in range(v)]
-    return hits
+    return sorted(hits)
 
 
 REQUIRED = ("title", "source", "type", "ingested", "authors", "source_date")

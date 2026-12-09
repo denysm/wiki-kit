@@ -69,6 +69,8 @@ Built: `scripts/fair_schema.py` (a module), `raw_check.py --wiki`; tests in `scr
 
 ### Step 2. Redaction keeps the line count [builder]
 
+Built: `raw_check.py` (`redact()` keeps lines; `scan()` finds a key block and an AWS secret on the whole text, so a block is reported once at its first line); tests in `scripts/test_fair.sh`. The new kinds found nothing in the owner's existing wikis.
+
 - `raw_check.py --fix` writes one marker per original line, so a multi-line private-key block keeps its line count.
 - New kinds: `aws-secret` (20+ base64-like characters with upper case, lower case and digits within 400 characters of a key id), `url-credential` (URL parameters `key`, `token`, `access_token`, `signature`, `sig`, `api_key` with 16+ letters and digits), `password` with separators (HTML tags, `&nbsp;`, `**`, quotes) before an 8+ character value; placeholders `${…}` and `<…>` skipped.
 - Report lines give kind and length only, never the value.
