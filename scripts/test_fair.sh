@@ -456,4 +456,46 @@ rm "$l/wiki/concepts/bad.md"; lart plain 'No line citations: 1,250 users and "th
 ok "lines: an article without line citations is checked per file" "$here/check_evidence.py" --no-coverage --strict "$l"
 silent "lines: no line findings without line citations" "line-cite\|-on-line"
 
+# --- step 6b: --fix-lines and --locate ---
+x="$t/fixlines"
+mkdir -p "$x/raw/notes" "$x/wiki/concepts"
+cp "$l/raw/notes/n.md" "$x/raw/notes/n.md"
+printf -- '---\ntitle: "O"\nsource: "owner"\n---\n\nOther note: 9999 here.\n' > "$x/raw/notes/o.md"
+fx="$x/wiki/concepts/fix.md"
+{ printf -- '---\ntitle: "F"\nsources: [raw/notes/n.md, raw/notes/o.md]\n---\n\n# F\n\n'
+  printf '%s\n' 'Users 1,250 (raw/notes/n.md:11).' \
+    'Quote "the pipeline runs every night on schedule" (raw/notes/n.md:13).' \
+    'Range 4400 (raw/notes/n.md:13-14).' \
+    'Joint 1,250 and 12.5% (raw/notes/n.md:11; raw/notes/n.md:12).' \
+    'Missing 9999 (raw/notes/n.md:12).' '' '## Sources' '' '- [n](../../raw/notes/n.md)' '- [o](../../raw/notes/o.md)'; } > "$fx"
+ok "fix: before the shift" "$here/check_evidence.py" --no-coverage --strict "$x"
+says "fix: only the missing figure warns" "1 articles, 0 errors, 1 warnings"
+# two lines inserted above "# N" shift every cited line by 2
+"$PY" -I -c 'import sys; p=sys.argv[1]; s=open(p, newline="").read().split("\n"); s[9:9]=["Inserted one.", "Inserted two."]; open(p, "w", newline="").write("\n".join(s))' "$x/raw/notes/n.md"
+sum0=$(cksum < "$fx")
+ok "fix: warnings without --fix-lines" "$here/check_evidence.py" --no-coverage --strict "$x"
+says "fix: shifted citation warns" "warn figure-not-on-line: 1,250 (raw/notes/n.md:11)"
+[ "$(cksum < "$fx")" = "$sum0" ] || { echo "FAIL: the article changed without --fix-lines"; fail=1; }
+ok "fix: --fix-lines" "$here/check_evidence.py" --no-coverage --strict --fix-lines "$x"
+says "fix: figure moved" ": fixed line-cite: raw/notes/n.md:11 -> raw/notes/n.md:13"
+says "fix: quote moved" ": fixed line-cite: raw/notes/n.md:13 -> raw/notes/n.md:15"
+says "fix: range reported" "not-fixed line-cite: raw/notes/n.md:13-14 (a range)"
+says "fix: run reported" "not-fixed line-cite: raw/notes/n.md:11, raw/notes/n.md:12 (a run of 2 citations)"
+says "fix: no line reported" "not-fixed line-cite: raw/notes/n.md:12 (no line of the file holds"
+silent "fix: the moved warnings are gone" "warn figure-not-on-line: 1,250 (raw/notes/n.md:11)$\|quote-not-on-line"
+has "fix: figure citation rewritten" "$fx" "^Users 1,250 (raw/notes/n.md:13)\.$"
+has "fix: quote citation rewritten" "$fx" "schedule\" (raw/notes/n.md:15)\.$"
+has "fix: range untouched" "$fx" "^Range 4400 (raw/notes/n.md:13-14)\.$"
+has "fix: run untouched" "$fx" "^Joint 1,250 and 12.5% (raw/notes/n.md:11; raw/notes/n.md:12)\.$"
+has "fix: no-line citation untouched" "$fx" "^Missing 9999 (raw/notes/n.md:12)\.$"
+sum1=$(cksum < "$fx")
+ok "fix: second --fix-lines" "$here/check_evidence.py" --no-coverage --strict --fix-lines "$x"
+silent "fix: nothing more to move" ": fixed line-cite"
+[ "$(cksum < "$fx")" = "$sum1" ] || { echo "FAIL: the second --fix-lines changed the article"; fail=1; }
+ok "locate: --locate" "$here/check_evidence.py" --no-coverage --strict --locate "$x"
+says "locate: the range figure" "found at: raw/notes/n.md:16$"
+says "locate: in another source" "found at: raw/notes/o.md:6$"
+run "$here/check_evidence.py" --no-coverage --strict "$x"
+silent "locate: off by default" "found at:"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

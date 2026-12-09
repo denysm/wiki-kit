@@ -44,13 +44,14 @@ Append one line per ingested source to `ROOT/log.md`: `## [TODAY] ingest | <titl
 ## Step 2 — Compile
 
 Follow `compilation.md`. Plan articles first (concepts = bounded mechanisms; topics = broad themes; references = maps, timelines, people/roles, ADRs). Then write them in `ROOT/wiki/{concepts,topics,references}/`:
-- Full frontmatter: `title`, `category`, `sources` (exact raw paths, block list), `created`/`updated` = TODAY (set `verified` only when the user explicitly confirmed the conclusions; compilation never sets or bumps it), `tags`, `aliases`, `confidence`, `volatility`, `summary`, plus `sensitivity` where required.
+- Full frontmatter: `title`, `category`, `sources` (exact raw paths, block list), `created`/`updated` = TODAY (set `verified` only when the user explicitly confirmed the conclusions; compilation never sets or bumps it), `tags`, `aliases`, `confidence`, `volatility`, `summary`, `derived_by: model` on every article or ADR you create, plus `sensitivity` where required.
 - Abstract blockquote, synthesized sections (explain, do not paste), `## See Also` with bidirectional dual links (`[[slug|Name]] ([Name](../category/slug.md))`), `## Sources` listing raw files with what each contributed.
 - Decisions become ADRs in `wiki/references/adr-NNNN-<slug>.md` (numbered per wiki, continuing existing numbering), MADR sections as CLAUDE.md specifies, `status`, `decided`, `compiled-from: mixed` when made in a chat. A decision that was only proposed stays `proposed`.
 - Existing articles: integrate new facts with Edit, do not rewrite; bump `updated`.
 - Record contradictions between sources instead of picking a side; say when a number is a claim from a deck rather than a measurement.
 - Status blocks: when a newer source replaces or contradicts a claim, do not rewrite the claim. Keep it and add under it `> **Status: Outdated** — <what changed>; see [source](path), <date>.` or `> **Status: Disputed** — <the other claim>; see [source](path).` Say which source is newer. A fully replaced decision is an ADR (`superseded`), not a status block.
 - Grounding: every number, ISO date and quoted phrase in the body must appear word for word in a raw file the article cites. A figure you derive yourself (sum, ratio) is written as derived and names its inputs.
+- Line citations in new articles: after each claim with a figure or a quote, cite the raw line that holds it, `(raw/<path>.md:<N>)` or a range `(raw/<path>.md:<N>-<M>)`, path from ROOT, numbered as the file stands now (`grep -n`, or the `path:line` that `search.py` prints). Several citations side by side ground the text before them jointly. Do not add line citations to existing articles you only touch with Edit, and do not stamp `derived_by` on them: no backfill.
 - Articles in English. No HR material, no secrets.
 - Coverage: every raw file is cited by at least one article or listed, with a reason, in `wiki/references/uncompiled-source-coverage.md` (rewrite it to the current state; create it if missing).
 
@@ -59,7 +60,7 @@ Follow `compilation.md`. Plan articles first (concepts = bounded mechanisms; top
 - Hub topic: `cd ~/wiki && ~/.claude/plugins/cache/llm-wiki/wiki/1.0.0/bin/llm-wiki lint --wiki <name> --fix`, then again without `--fix`. Never lint the hub root with `--fix`.
 - Repository or private wiki: `~/.claude/plugins/cache/llm-wiki/wiki/1.0.0/bin/llm-wiki lint <ROOT> --fix`, then again without `--fix`.
 - Fix findings until PASS.
-- Then run `python3 -I ~/Projects/wiki-kit/scripts/check_evidence.py ROOT`. Fix every error (missing source, broken link). For each warning (`number-not-in-sources`, `quote-not-in-sources`, `date-not-in-sources`) open the cited raw file, then correct the article or mark the value as derived; do not leave a warning unexamined. Report the final counts.
+- Then run `python3 -I ~/Projects/wiki-kit/scripts/check_evidence.py ROOT`. Fix every error (missing source, broken link). For each warning (`number-not-in-sources`, `quote-not-in-sources`, `date-not-in-sources`) open the cited raw file, then correct the article or mark the value as derived; do not leave a warning unexamined. For `figure-not-on-line` / `quote-not-on-line` run it again with `--locate` to see the lines that hold the value; `--fix-lines` moves a single-line citation to the nearest such line (it rewrites the article; review the moves it prints) and reports the ones it left. Report the final counts.
 - Update `ROOT/_index.md` statistics (sources, articles, Last compiled, Last lint, Recent Changes) and the totals in `ROOT/raw/_index.md`. Append `## [TODAY] compile | N sources → X new articles, Y updated (slugs)` to `ROOT/log.md`.
 
 ## Do not

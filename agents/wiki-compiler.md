@@ -13,6 +13,7 @@ Cost rules on top of it:
 - Read a source once. Take notes in `SCRATCH/notes.md` while reading and plan articles from the notes, not by re-reading sources.
 - Read existing articles' frontmatter and abstract first (`head -40`); open a full article only when you are going to edit it.
 - Do not `cat` whole files through Bash; use Read with offset/limit for long files.
+- New articles cite raw lines (`raw/<path>.md:<N>`) for figures and quotes and carry `derived_by: model` (COMMON.md, Step 2); existing articles are not reworked.
 - Stop and report instead of guessing when routing is unclear.
 
 Final reply to the caller, at most ~300 words: files ingested (count, any left in inbox and why), articles created and updated (slugs), redactions by kind and count, lint result, open questions. Do not paste article text.

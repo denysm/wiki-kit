@@ -1,7 +1,7 @@
 """Deterministic grounding and link check for llm-wiki roots.
 
 Usage: check_evidence.py [--strict] [--json] [--no-coverage] [--output] [--generalised-names]
-                         <wiki_root> [...]
+                         [--fix-lines] [--locate] <wiki_root> [...]
 
 Runs the mechanical half of the CLAUDE.md "Sources" rule so a model reads only
 the flagged lines. For every article in <root>/wiki/ (index files skipped):
@@ -48,6 +48,14 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
   Years, ISO dates, issue keys, ADR numbers, versions and timestamps are not
   figures. A line counts by either numbering, `str.splitlines()` or `\\n` only.
   An article without line citations is checked only per file, as above.
+  --fix-lines moves a single-line citation with a figure or quote warning to the
+  nearest line of the same file that holds all the figures and quotes of its text
+  (same rules, either numbering; two equally near lines are left alone), rewrites
+  the article in place (line endings kept) and checks it again. Ranges, runs of
+  several citations and citations with no such line are reported as `not-fixed`.
+  Without --fix-lines no file is changed. --locate prints under each
+  figure-not-on-line / quote-not-on-line the lines of the cited file, then of the
+  article's other sources, where that figure or quote occurs.
 - coverage: every raw file is cited by an article or named in
   wiki/references/uncompiled-source-coverage.md (skip with --no-coverage).
 Findings print as path:line: severity rule: excerpt. Errors (missing source,
@@ -94,9 +102,47 @@ def raw_lines(path):
     return _LINES[path]
 
 
-def check_line_cites(root, path, line, fl, ground, fair, add):
+def line_text(rel_lines, k):
+    """Normalised text of line k (1-based) by both numberings, as a citation reads it."""
+    return norm_text("\n".join(ls[k - 1] for ls in rel_lines if k <= len(ls)))
+
+
+def holds(t, quotes, figs):
+    nums = norm_numbers(t)
+    return all(norm_text(q) in t for q in quotes) and all(num_in(nums, f.rstrip("%")) for f in figs)
+
+
+def locate(root, rels, quotes, figs, cap=20):
+    """Lines of the files rels (paths from root) that hold all the quotes and figures."""
+    out = []
+    for rel in rels:
+        p = os.path.join(root, rel)
+        if not os.path.isfile(p):
+            continue
+        ls = raw_lines(p)
+        for k in range(1, max(len(ls[0]), len(ls[1])) + 1):
+            if holds(line_text(ls, k), quotes, figs):
+                out.append(f"{rel}:{k}")
+    return out if len(out) <= cap else out[:cap] + [f"... {len(out) - cap} more"]
+
+
+def nearest_line(ls, n, quotes, figs):
+    """The line nearest to n that holds all quotes and figures: (k, None), or (None, reason)."""
+    total = max(len(ls[0]), len(ls[1]))
+    for d in range(1, total):
+        hits = [k for k in (n - d, n + d) if 1 <= k <= total and holds(line_text(ls, k), quotes, figs)]
+        if len(hits) == 1:
+            return hits[0], None
+        if hits:
+            return None, f"lines {hits[0]} and {hits[1]} are equally near"
+    return None, "no line of the file holds all its figures and quotes"
+
+
+def check_line_cites(root, path, line, fl, ground, fair, add, fixes=None, find_in=None):
     """Line citations on one body line: the files and lines exist; with ground, each
-    run of adjacent citations holds the figures and quotes of the text before it."""
+    run of adjacent citations holds the figures and quotes of the text before it.
+    fixes (a list) collects moves for --fix-lines; find_in (paths from root, the
+    article's sources) turns on --locate."""
     cites = list(LINECITE.finditer(line))
     if not cites:
         return
@@ -109,7 +155,7 @@ def check_line_cites(root, path, line, fl, ground, fair, add):
         prev = m
     start = 0
     for run in runs:
-        texts, usable = [], True
+        texts, usable, rels = [], True, []
         for m in run:
             cite, n, e = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
             rel = cite if not cite.startswith("../") else os.path.relpath(
@@ -131,24 +177,43 @@ def check_line_cites(root, path, line, fl, ground, fair, add):
                 add(fl, "error", "line-cite-past-end", f"{m.group(0)} (file has {max(len(by_n), len(by_s))} lines)")
                 continue
             texts += ["\n".join(ls[n - 1:e]) for ls in (by_n, by_s)]
+            rels.append(rel)
         seg, start = line[start:run[0].start()], run[-1].end()
         if not (ground and usable and texts):
             continue
         cited = norm_text("\n".join(texts))
+        names = ", ".join(m.group(0) for m in run)
+        others = rels + [r for r in (find_in or []) if r not in rels]
         seg = MDLINK.sub(" ", WIKILINK.sub(" ", seg)).replace("**", "")
-        for a, b in QUOTE.findall(seg):
-            q = a or b
+        quotes, figs, missing = [a or b for a, b in QUOTE.findall(seg)], [], False
+        for q in quotes:
             if norm_text(q) not in cited:
-                add(fl, "warn", "quote-not-on-line", f"{q[:80]} ({', '.join(m.group(0) for m in run)})")
+                missing = True
+                add(fl, "warn", "quote-not-on-line", f"{q[:80]} ({names})",
+                    locate(root, others, [q], []) if find_in is not None else None)
         seg = NOT_FIGURE.sub(" ", CODE.sub(" ", QUOTE.sub(" ", seg)))
-        nums, seen = norm_numbers(cited), set()
+        nums = norm_numbers(cited)
         for f in FIGURE.finditer(seg):
             tok = f.group(1)
-            if tok in seen or re.fullmatch(r"(19|20)\d\d", tok):
+            if tok in figs or re.fullmatch(r"(19|20)\d\d", tok):
                 continue
-            seen.add(tok)
+            figs.append(tok)
             if not num_in(nums, tok.rstrip("%")):
-                add(fl, "warn", "figure-not-on-line", f"{tok} ({', '.join(m.group(0) for m in run)})")
+                missing = True
+                add(fl, "warn", "figure-not-on-line", f"{tok} ({names})",
+                    locate(root, others, [], [tok]) if find_in is not None else None)
+        if fixes is None or not missing:
+            continue
+        m = run[0]
+        if len(run) > 1:
+            fixes.append({"line": fl, "fixed": False, "cite": names, "why": f"a run of {len(run)} citations"})
+        elif m.group(3):
+            fixes.append({"line": fl, "fixed": False, "cite": names, "why": "a range"})
+        else:
+            k, why = nearest_line(raw_lines(os.path.join(root, rels[0])), int(m.group(2)), quotes, figs)
+            new = f"{m.group(1)}:{k}" if k else None
+            fixes.append({"line": fl, "fixed": bool(k), "cite": names, "why": why, "new": new,
+                          "text": line, "span": (m.start(), m.end())})
 
 
 def load_blur():
@@ -276,11 +341,14 @@ class Fair:
         return None
 
 
-def check_article(root, path, findings, slugs, strict, fair=None):
+def check_article(root, path, findings, slugs, strict, fair=None, fixes=None, locate_on=False):
     rel = os.path.relpath(path, root)
 
-    def add(line, sev, rule, msg):
-        findings.append({"file": rel, "line": line, "severity": sev, "rule": rule, "msg": msg})
+    def add(line, sev, rule, msg, where=None):
+        f = {"file": rel, "line": line, "severity": sev, "rule": rule, "msg": msg}
+        if where is not None:
+            f["where"] = where
+        findings.append(f)
 
     text = open(path, encoding="utf-8", errors="replace").read()
     fm, body, off = split_frontmatter(text)
@@ -332,6 +400,7 @@ def check_article(root, path, findings, slugs, strict, fair=None):
         if os.sep + "raw" + os.sep in s:
             add(1, "warn", "section-source-not-in-frontmatter", os.path.relpath(s, root))
 
+    find_in = [p for _, p in src_levels if os.path.isfile(os.path.join(root, p))] if locate_on else None
     raw_all = norm_text("\n".join(raw_texts))
     raw_nums = norm_numbers(raw_all)
     can_ground = bool(raw_texts) and unverifiable == 0
@@ -357,7 +426,7 @@ def check_article(root, path, findings, slugs, strict, fair=None):
                 add(fl, "error", "broken-wikilink", m.group(1))
 
         if ln not in fenced:
-            check_line_cites(root, path, line, fl, name not in SKIP_SECTIONS, fair, add)
+            check_line_cites(root, path, line, fl, name not in SKIP_SECTIONS, fair, add, fixes, find_in)
         if name in SKIP_SECTIONS:
             continue
         if ln in fenced:  # code: links and wikilinks above, no grounding
@@ -394,6 +463,28 @@ def check_article(root, path, findings, slugs, strict, fair=None):
                 add(fl, "warn" if not strict else "error", "number-not-in-sources", tok)
 
 
+def apply_fixes(path, todo):
+    """Rewrite the citations in todo in place; line endings are kept (newline='').
+    A fix whose line no longer reads as checked is dropped. True if the file changed."""
+    with open(path, encoding="utf-8", errors="replace", newline="") as fh:
+        lines = fh.read().splitlines(keepends=True)
+    changed, orig = False, {}
+    for f in sorted(todo, key=lambda f: (f["line"], -f["span"][0])):  # right to left on a line
+        i = f["line"] - 1
+        if i not in orig:
+            orig[i] = lines[i].splitlines()[0] if i < len(lines) and lines[i].splitlines() else ""
+        if orig[i] != f["text"]:
+            f.update(fixed=False, why="the line does not read as checked; not rewritten")
+            continue
+        a, b = f["span"]
+        lines[i] = lines[i][:a] + f["new"] + lines[i][b:]
+        changed = True
+    if changed:
+        with open(path, "w", encoding="utf-8", newline="") as fh:
+            fh.write("".join(lines))
+    return changed
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("roots", nargs="+")
@@ -403,12 +494,27 @@ def main():
     ap.add_argument("--output", action="store_true", help="also check output/*.md artifacts")
     ap.add_argument("--generalised-names", action="store_true",
                     help="warn on generic wording that replaced a customer name (blur_patterns.py)")
+    ap.add_argument("--fix-lines", action="store_true",
+                    help="move a single-line citation with a warning to the nearest line that holds its figures and quotes")
+    ap.add_argument("--locate", action="store_true",
+                    help="list the source lines where a figure or quote missing from its cited line occurs")
     a = ap.parse_args()
     if a.generalised_names:
         global _BLUR
         _BLUR = load_blur()
 
-    findings, n_articles = [], 0
+    findings, n_articles, fixlog = [], 0, []
+
+    def check(root, p, slugs, fair):
+        fixes = [] if a.fix_lines else None
+        check_article(root, p, findings, slugs, a.strict, fair, fixes, a.locate)
+        rel = os.path.relpath(p, root)
+        for f in fixes or []:
+            fixlog.append(dict(f, file=rel))
+        todo = [f for f in fixes or [] if f["fixed"]]
+        if todo and apply_fixes(p, todo):
+            findings[:] = [f for f in findings if f["file"] != rel]
+            check_article(root, p, findings, slugs, a.strict, fair, None, a.locate)
     for root in a.roots:
         root = os.path.abspath(root)
         wiki = os.path.join(root, "wiki")
@@ -432,7 +538,7 @@ def main():
         fair = Fair(root)
         for p in sorted(arts):
             n_articles += 1
-            check_article(root, p, findings, slugs, a.strict, fair)
+            check(root, p, slugs, fair)
             fm, _, _ = split_frontmatter(open(p, encoding="utf-8", errors="replace").read())
             for s in fm.get("sources") or []:
                 cited.add(os.path.normpath(os.path.join(root, s)))
@@ -442,7 +548,7 @@ def main():
                 for fn in sorted(fns):
                     if fn.endswith(".md") and not fn.startswith("_"):
                         n_articles += 1
-                        check_article(root, os.path.join(dp, fn), findings, slugs, a.strict, fair)
+                        check(root, os.path.join(dp, fn), slugs, fair)
         if not a.no_coverage:
             cov = os.path.join(wiki, "references", "uncompiled-source-coverage.md")
             cov_text = open(cov, encoding="utf-8", errors="replace").read() if os.path.isfile(cov) else ""
@@ -454,11 +560,19 @@ def main():
     findings.sort(key=lambda f: (f["severity"] != "error", f["file"], f["line"]))
     errors = sum(f["severity"] == "error" for f in findings)
     warns = len(findings) - errors
+    fixlog = [{k: v for k, v in f.items() if k not in ("text", "span")} for f in fixlog]
     if a.json:
-        print(json.dumps(findings, ensure_ascii=False, indent=1))
+        print(json.dumps({"findings": findings, "fixes": fixlog} if a.fix_lines else findings, ensure_ascii=False, indent=1))
     else:
+        for f in fixlog:
+            if f["fixed"]:
+                print(f"{f['file']}:{f['line']}: fixed line-cite: {f['cite']} -> {f['new']}")
+            else:
+                print(f"{f['file']}:{f['line']}: not-fixed line-cite: {f['cite']} ({f['why']})")
         for f in findings:
             print(f"{f['file']}:{f['line']}: {f['severity']} {f['rule']}: {f['msg']}")
+            if "where" in f:
+                print(f"    found at: {', '.join(f['where']) or 'no line of the sources'}")
         print(f"check_evidence: {n_articles} articles, {errors} errors, {warns} warnings")
     return 1 if errors else 0
 
