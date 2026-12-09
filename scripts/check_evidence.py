@@ -36,6 +36,18 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
 - dates in the labels of dated notes, `> **Note (YYYY-MM-DD):**` and
   `> **Status: ... (YYYY-MM-DD):**`, are the date of the edit, not a fact, and
   are not checked.
+- line citations (step 6): `raw/<path>.md:<N>` or `raw/<path>.md:<N>-<M>` in the
+  body (a path from the root, or `../` from the article; not in fenced blocks).
+  Errors: the file is missing (`line-cite-missing`; an absent *.local.md is a
+  warning, a moved or removed one says so), the line or the range end is past
+  the file or the range is empty (`line-cite-past-end`). Warnings: a figure
+  (3+ digits, thousands-separated, decimal, percentage) or a quote of 20+
+  characters in the text before the citation, back to the previous citation on
+  the line, is not on the cited line or range (`figure-not-on-line`,
+  `quote-not-on-line`). A run of adjacent citations grounds that text jointly.
+  Years, ISO dates, issue keys, ADR numbers, versions and timestamps are not
+  figures. A line counts by either numbering, `str.splitlines()` or `\\n` only.
+  An article without line citations is checked only per file, as above.
 - coverage: every raw file is cited by an article or named in
   wiki/references/uncompiled-source-coverage.md (skip with --no-coverage).
 Findings print as path:line: severity rule: excerpt. Errors (missing source,
@@ -58,6 +70,85 @@ WIKILINK = re.compile(r"\[\[([^\]|#]+)(?:#[^\]|]*)?(?:\|[^\]]*)?\]\]")
 CODE = re.compile(r"`[^`\n]*`")
 # Label of a dated note or status line in a blockquote; its date is the edit date.
 LABEL = re.compile(r"^\*\*(?:Note \(20\d\d-\d\d-\d\d\)|Status:[^*\n]*):?\*\*:?")
+# Line citation (step 6): raw/<path>.md:<N>[-<M>], from the root or with ../ from the article.
+LINECITE = re.compile(r"(?<![\w./-])((?:\.\./)*raw/[^\s:()\[\]`\"'<>]+?\.md):(\d+)(?:-(\d+))?(?![\d\w])")
+# What may stand between citations of one run: "(raw/a.md:3; raw/b.md:7)", "raw/a.md:3 and raw/b.md:9".
+CITE_GAP = re.compile(r"^[\s,;()\[\]`]*(?:(?:and|see)[\s,;()\[\]`]*)?$")
+# Not figures: ISO dates and date-times, timestamps, issue keys, ADR numbers, versions.
+NOT_FIGURE = re.compile(
+    r"\b\d{4}-\d\d-\d\d(?:[T ]\d\d:\d\d(?::\d\d)?(?:\.\d+)?Z?)?\b"
+    r"|\b\d{1,2}:\d\d(?::\d\d)?(?:[.,]\d+)?\b|\b\d+h\d+m(?:\d+s)?\b|\b\d+m\d+s\b"
+    r"|\b[A-Z][A-Z0-9]*-\d+\b|\badr[- ]?\d+\b|\bv?\d+(?:\.\d+){2,}\b", re.I)
+FIGURE = re.compile(r"(?<![\w.,])(\d{1,3}(?:,\d{3})+(?:\.\d+)?%?|\d+\.\d+%?|\d+%|\d{3,})(?!\d|[.,]\d)")
+_LINES = {}  # path -> (lines split at \n only, lines by str.splitlines())
+
+
+def raw_lines(path):
+    """Both line numberings of a file; newline='' keeps \\r so the two can differ."""
+    if path not in _LINES:
+        text = open(path, encoding="utf-8", errors="replace", newline="").read()
+        n = text.split("\n")
+        if n and n[-1] == "":
+            n.pop()
+        _LINES[path] = (n, text.splitlines())
+    return _LINES[path]
+
+
+def check_line_cites(root, path, line, fl, ground, fair, add):
+    """Line citations on one body line: the files and lines exist; with ground, each
+    run of adjacent citations holds the figures and quotes of the text before it."""
+    cites = list(LINECITE.finditer(line))
+    if not cites:
+        return
+    runs, prev = [], None
+    for m in cites:
+        if prev is not None and CITE_GAP.match(line[prev.end():m.start()]):
+            runs[-1].append(m)
+        else:
+            runs.append([m])
+        prev = m
+    start = 0
+    for run in runs:
+        texts, usable = [], True
+        for m in run:
+            cite, n, e = m.group(1), int(m.group(2)), int(m.group(3) or m.group(2))
+            rel = cite if not cite.startswith("../") else os.path.relpath(
+                os.path.normpath(os.path.join(os.path.dirname(path), cite)), root)
+            p = os.path.join(root, rel)
+            if not os.path.isfile(p):
+                usable = False
+                fate = fair.fate(rel)
+                if fate:
+                    add(fl, "error", "line-cite-missing", f"{m.group(0)} ({'moved to ' + fate[1] if fate[0] == 'moved' else 'removed: ' + fate[1]})")
+                elif rel.endswith(".local.md"):
+                    add(fl, "warn", "line-cite-missing-local", m.group(0))
+                else:
+                    add(fl, "error", "line-cite-missing", m.group(0))
+                continue
+            by_n, by_s = raw_lines(p)
+            if n < 1 or e < n or e > max(len(by_n), len(by_s)):
+                usable = False
+                add(fl, "error", "line-cite-past-end", f"{m.group(0)} (file has {max(len(by_n), len(by_s))} lines)")
+                continue
+            texts += ["\n".join(ls[n - 1:e]) for ls in (by_n, by_s)]
+        seg, start = line[start:run[0].start()], run[-1].end()
+        if not (ground and usable and texts):
+            continue
+        cited = norm_text("\n".join(texts))
+        seg = MDLINK.sub(" ", WIKILINK.sub(" ", seg)).replace("**", "")
+        for a, b in QUOTE.findall(seg):
+            q = a or b
+            if norm_text(q) not in cited:
+                add(fl, "warn", "quote-not-on-line", f"{q[:80]} ({', '.join(m.group(0) for m in run)})")
+        seg = NOT_FIGURE.sub(" ", CODE.sub(" ", QUOTE.sub(" ", seg)))
+        nums, seen = norm_numbers(cited), set()
+        for f in FIGURE.finditer(seg):
+            tok = f.group(1)
+            if tok in seen or re.fullmatch(r"(19|20)\d\d", tok):
+                continue
+            seen.add(tok)
+            if not num_in(nums, tok.rstrip("%")):
+                add(fl, "warn", "figure-not-on-line", f"{tok} ({', '.join(m.group(0) for m in run)})")
 
 
 def load_blur():
@@ -265,6 +356,8 @@ def check_article(root, path, findings, slugs, strict, fair=None):
             if m.group(1).strip().rstrip("\\") not in slugs:
                 add(fl, "error", "broken-wikilink", m.group(1))
 
+        if ln not in fenced:
+            check_line_cites(root, path, line, fl, name not in SKIP_SECTIONS, fair, add)
         if name in SKIP_SECTIONS:
             continue
         if ln in fenced:  # code: links and wikilinks above, no grounding
@@ -275,7 +368,7 @@ def check_article(root, path, findings, slugs, strict, fair=None):
                 add(fl, "warn", "generalised-name", m.group(0))
         if not can_ground:
             continue
-        plain = MDLINK.sub(" ", WIKILINK.sub(" ", line))
+        plain = LINECITE.sub(" ", MDLINK.sub(" ", WIKILINK.sub(" ", line)))
         plain = re.sub(r"^\s*(\d+[.)]|[-*]|>)\s+", "", plain)
         if line.lstrip().startswith(">"):
             plain = LABEL.sub(" ", plain)

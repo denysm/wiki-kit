@@ -385,4 +385,75 @@ printf '\n```\n[x](missing.md)\n```\n' >> "$g/wiki/concepts/f.md"
 no "fence: a broken link inside a block is still found" "$here/check_evidence.py" --no-coverage --strict "$g"
 says "fence: broken link" "broken-link: missing.md"
 
+# --- step 6a: line citations in check_evidence ------------------------------------
+l="$t/lines"
+mkdir -p "$l/raw/notes" "$l/wiki/concepts"
+cat > "$l/raw/notes/n.md" <<'EOF'
+---
+title: "N"
+source: "owner"
+type: notes
+ingested: 2026-01-01
+authors: [owner]
+source_date: 2026-01-01
+---
+
+# N
+The team had 1,250 users in 2025.
+Latency fell by 12.5% after the change.
+They said "the pipeline runs every night on schedule" in the review.
+A second fact: 4400 more.
+Other: 2026-03-04 ABC-1234 ADR-0006 10:45:30 v1.20.3 2027 3m20s 1h05m
+EOF
+# a bare \r ends a line for str.splitlines() but not for a \n-only count:
+# \n numbering 1 "Old\r777", 2 "New 888"; splitlines() numbering 1 "Old", 2 "777", 3 "New 888"
+printf 'Old\r777\nNew 888\n' > "$l/raw/notes/cr.md"
+lart() {  # lart <name> <body lines...>: an article citing n.md and cr.md
+  f="$l/wiki/concepts/$1.md"; shift
+  printf -- '---\ntitle: "L"\nsources: [raw/notes/n.md, raw/notes/cr.md]\n---\n\n# L\n\n' > "$f"
+  for b in "$@"; do printf '%s\n' "$b" >> "$f"; done
+  printf '\n## Sources\n\n- [n](../../raw/notes/n.md)\n- [cr](../../raw/notes/cr.md)\n' >> "$f"
+}
+lart good \
+  'Users reached 1,250 in 2025 (raw/notes/n.md:11).' \
+  'Latency fell by 12.5% (`raw/notes/n.md:12`), from the article folder too (../../raw/notes/n.md:12).' \
+  'The review said "the pipeline runs every night on schedule" (raw/notes/n.md:13).' \
+  'Jointly: 1,250 users and 4400 more (raw/notes/n.md:11, raw/notes/n.md:14); also (raw/notes/n.md:11) and (raw/notes/n.md:14).' \
+  'A range: 1,250 and 4400 (raw/notes/n.md:11-14).' \
+  'Not figures: 2026-03-04, ABC-1234, ADR-0006, 10:45:30, v1.20.3, 2027, 3m20s, 1h05m (raw/notes/n.md:12).' \
+  'Either numbering: 777 (raw/notes/cr.md:1), 777 (raw/notes/cr.md:2), 888 (raw/notes/cr.md:3).'
+ok "lines: grounded citations pass --strict" "$here/check_evidence.py" --no-coverage --strict "$l"
+silent "lines: no finding on grounded citations" "line-cite\|-on-line"
+says "lines: the article is counted" "1 articles, 0 errors, 0 warnings"
+lart bad 'Gone (raw/notes/nope.md:3).'
+no "lines: a missing file is an error" "$here/check_evidence.py" --no-coverage "$l"
+says "lines: missing file" "error line-cite-missing: raw/notes/nope.md:3"
+lart bad 'Local (raw/notes/x.local.md:3).'
+ok "lines: an absent local export is a warning" "$here/check_evidence.py" --no-coverage --strict "$l"
+says "lines: absent local export" "warn line-cite-missing-local: raw/notes/x.local.md:3"
+for c in n.md:99 n.md:11-99 n.md:14-11 n.md:0 cr.md:4; do
+  lart bad "Past ($(printf 'raw/notes/%s' "$c"))."
+  no "lines: $c is an error" "$here/check_evidence.py" --no-coverage "$l"
+  says "lines: $c past the end" "error line-cite-past-end: raw/notes/$c"
+done
+silent "lines: a bad citation is not also grounded" "on-line"
+lart bad \
+  'Thousands 1,250 (raw/notes/n.md:12).' \
+  'Decimal and percentage 12.5% (raw/notes/n.md:11).' \
+  'Three digits 4400 (raw/notes/n.md:11).' \
+  'A quote "the pipeline runs every night on schedule" (raw/notes/n.md:12).' \
+  'Separate runs: 1,250 (raw/notes/n.md:11) and then 888 (raw/notes/n.md:11).' \
+  'A range that misses it: 4400 (raw/notes/n.md:11-13).'
+ok "lines: ungrounded text is a warning, also under --strict" "$here/check_evidence.py" --no-coverage --strict "$l"
+says "lines: thousands" "warn figure-not-on-line: 1,250 (raw/notes/n.md:12)"
+says "lines: percentage" "warn figure-not-on-line: 12.5% (raw/notes/n.md:11)"
+says "lines: three digits" "warn figure-not-on-line: 4400 (raw/notes/n.md:11)"
+says "lines: quote" "warn quote-not-on-line: the pipeline runs every night on schedule (raw/notes/n.md:12)"
+says "lines: only adjacent citations ground jointly" "warn figure-not-on-line: 888 (raw/notes/n.md:11)"
+says "lines: a range" "warn figure-not-on-line: 4400 (raw/notes/n.md:11-13)"
+says "lines: six warnings" "2 articles, 0 errors, 6 warnings"
+rm "$l/wiki/concepts/bad.md"; lart plain 'No line citations: 1,250 users and "the pipeline runs every night on schedule".'
+ok "lines: an article without line citations is checked per file" "$here/check_evidence.py" --no-coverage --strict "$l"
+silent "lines: no line findings without line citations" "line-cite\|-on-line"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }
