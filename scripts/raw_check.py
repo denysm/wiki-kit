@@ -80,14 +80,15 @@ SECRET_PATTERNS: list[tuple[str, re.Pattern, int]] = [
     ("jwt", re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}"), 0),
     ("bearer", re.compile(r"(?i)\bbearer\s+(?!\[REDACTED)([A-Za-z0-9._~+/-]{20,}=*)"), 1),
     ("assignment", re.compile(
-        r"(?i)\b(?:password|passwd|pwd|passcode|secret|api[_-]?key|access[_-]?key|client[_-]?secret|auth[_-]?token|"
-        r"пароль)\b[\"']?\s*[:=]\s*[\"']?(?!\[REDACTED)([^\s\"',;<>]{6,})"), 1),
+        r"(?i)\b(?:password|passwd|(?P<pwd>pwd)|passcode|secret|api[_-]?key|access[_-]?key|client[_-]?secret|"
+        r"auth[_-]?token|пароль)\b[\"']?\s*[:=]\s*[\"']?(?!\[REDACTED)(?(pwd)(?![/~]))([^\s\"',;<>]{6,})"), 2),
     # A password behind markup: **Password:** x, <strong>Password:</strong>&nbsp;x, "password" : "x",
     # <td>Password</td><td>x</td>. Placeholders ${…} and <…> are not values.
+    # After `pwd` (both rules) a value starting with / or ~ is a directory (`pwd : /Users/x`), not a secret.
     ("password", re.compile(
-        r"(?i)\b(?:password|passwd|pwd|passcode|пароль)\b"
+        r"(?i)\b(?:password|passwd|(?P<pwd>pwd)|passcode|пароль)\b"
         r"(?:" + _SEP + r"*[:=]" + _SEP + r"*|(?:\s|&nbsp;|:)*</t[dh]>\s*<t[dh]\b[^<>]{0,80}>" + _SEP + r"*)"
-        r"(?!\[REDACTED)(?!\$\{)(?!<)([^\s\"'`<>&;,*]{8,})"), 1),
+        r"(?!\[REDACTED)(?!\$\{)(?!<)(?(pwd)(?![/~]))([^\s\"'`<>&;,*]{8,})"), 2),
     # A credential in a URL parameter: ?token=…, &sig=… (16+ characters with letters and digits).
     ("url-credential", URL_CRED, 1),
     # Infrastructure identifiers: not secrets, but they map the employer's systems.

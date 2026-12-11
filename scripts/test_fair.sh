@@ -144,6 +144,18 @@ if grep -q "$PV" "$s/pw.md"; then echo "FAIL: password left after --fix"; fail=1
 has "pw: placeholder kept" "$s/pw.md" 'DB_PASS'
 has "pw: angle placeholder kept" "$s/pw.md" '<your-password>'
 
+# A directory after `pwd` is not a secret; any other value after it, and a path after `password`, still are.
+W=pwd
+{ printf '%s : /Users/someone/Documents/tmp/proj\n' "$W"
+  printf '%s=~/work/proj\n' "$W"
+  printf '**%s:** /home/someone/work\n' "$W"; } > "$s/pwd-path.md"
+ok "pwd: a directory is not a secret" "$here/raw_check.py" "$s/pwd-path.md"
+{ printf '%s = %s\n' "$W" "$PV"
+  printf '**%s:** %s\n' "$W" "$PV"
+  printf '%s: /not-a-dir-%s\n' "$P" "$PV"; } > "$s/pwd-secret.md"
+no "pwd: other values are still secrets" "$here/raw_check.py" "$s/pwd-secret.md"
+says "pwd: all three lines found" "lines 1,2,3$"
+
 # --- step 3: identifiers, derived_by and ids.csv ----------------------------
 st() { "$PY" -I "$here/fair_stamp.py" "$@"; }
 tree() { (cd "$1" && find . -type f | LC_ALL=C sort | xargs cksum | cksum); }
@@ -695,6 +707,7 @@ has "data product: collection" "$e9/DATA_PRODUCT.md" "^| raw/notes | 1 |$"
 has "data product: last modified from the files" "$e9/DATA_PRODUCT.md" "^| Last modified | 2026-02-03 |$"
 has "data product: own licence counted" "$e9/DATA_PRODUCT.md" "1 file(s) state their own licence"
 has "data product: evidence summary" "$e9/DATA_PRODUCT.md" "error(s), .* warning(s)"
+has "data product: left-out local exports counted" "$e9/DATA_PRODUCT.md" "^- 1 source file(s) are verbatim exports"
 has "citation: version" "$e9/CITATION.cff" '^cff-version: 1.2.0$'
 has "citation: authors" "$e9/CITATION.cff" '^  - name: "Second Author"$'
 has "citation: licence" "$e9/CITATION.cff" '^license: "CC-BY-4.0"$'

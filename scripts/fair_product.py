@@ -198,7 +198,8 @@ def terms(card: dict, audience: str) -> str:
 
 
 def data_product(card: dict, audience: str, s: dict, export_date: str, kit: str,
-                 evidence: str, include_unverified: bool) -> str:
+                 evidence: str, include_unverified: bool, local_left_out: int = 0) -> str:
+    """`local_left_out`: verbatim exports from corporate systems (`*.local.md`) the export left out."""
     modified = max(s["dates"]) if s["dates"] else export_date
     rows = [("Identifier", f"`{card['id']}`"), ("Title", card["title"]),
             ("Description", card["description"]), ("Audience", card["audience"]),
@@ -222,6 +223,13 @@ def data_product(card: dict, audience: str, s: dict, export_date: str, kit: str,
         out += ["", "Exceptions: "
                 f"{s['own_license']} file(s) state their own licence, {s['own_language']} their own "
                 f"language; {s['other_files']} other text file(s) (not Markdown) carry no level."]
+    if local_left_out:
+        out += ["", "## Not in this export", "",
+                f"- {local_left_out} source file(s) are verbatim exports from corporate systems "
+                "(`*.local.md`: Confluence, Jira, SharePoint). They stay on the owner's machine and "
+                "are not here; articles that cite them keep the path in `sources:`, and the file's "
+                "`source` field in the wiki names the original, so anyone with access to that system "
+                "can read it there."]
     out += ["", "## Quality guarantees", "",
             "- Every Markdown file carries a stable `id`, kept when the file moves; `ids.csv` maps "
             "identifiers to paths.",

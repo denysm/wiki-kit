@@ -34,7 +34,8 @@ Checks over the neutralised copies, as leak_check.py does for the kit:
   hosts); internal URLs, hosts and infrastructure ids are counted, not blocked;
 - private names: each line of each --names FILE is a case-insensitive regex (default
   ~/.config/wiki-kit/private-names.txt, the kit's list; for an export that may name the
-  owner's organisation, give a list made for that audience). File paths are checked too.
+  owner's organisation, give a list made for that audience, such as names-internal.txt or
+  the empty names-confidential.txt beside it). File paths are checked too.
 A file with a secret or a private name is blocked: it is not written. The export folder
 gets leak_report.md: counts per category, up to 60 example lines as `path:line kind`
 (a secret or a name shown only as <N chars>; a name in a path as <N chars> too).
@@ -350,7 +351,8 @@ def main() -> int:
             print(f"fair_export: names list {f} not found", file=sys.stderr)
             return 2
     if not names:
-        print(f"warning: no private names list at {NAMES}; names not checked", file=sys.stderr)
+        where = ", ".join(str(f) for f in name_files) if args.names else f"no private names list at {NAMES}"
+        print(f"warning: no private names ({where}); names not checked", file=sys.stderr)
     chk = Checker(rc, names, rc.load_patterns(args.patterns))
     hosts = host_rx(host_names(args.host))
 
@@ -377,7 +379,8 @@ def main() -> int:
     survey = fp.survey(texts, args.audience)
     gen["TERMS.md"] = fp.terms(card, args.audience)
     gen["DATA_PRODUCT.md"] = fp.data_product(card, args.audience, survey, today, fs.kit_commit(),
-                                             evidence_summary(root), args.include_unverified)
+                                             evidence_summary(root), args.include_unverified,
+                                             counts["skipped: local export"])
     gen["CITATION.cff"] = fp.citation(card, today)
     gen["catalog.jsonld"] = fp.catalog(card, args.audience, survey, today,
                                        dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
