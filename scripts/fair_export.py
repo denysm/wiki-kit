@@ -5,9 +5,11 @@ Usage:
   fair_export.py ROOT --to DIR [--audience internal|confidential] [--include-unverified]
                  [--overlay DIR] [--names FILE ...] [--patterns FILE] [--host NAME ...]
   fair_export.py ROOT --check-only [same options, no --to]
+  fair_export.py ROOT --init-product
 
-Design: docs/fair-layer.md, step 7. The source root is only read; every change is made
-to the copies.
+Design: docs/fair-layer.md, steps 7, 9 and 10. The source root is only read (except
+--init-product, which writes a template <root>/.audit/fair/product.json when there is none);
+every change is made to the copies.
 
 What is copied (paths kept, relative to ROOT):
 - every .md under raw/, wiki/ and output/ (fair_schema.py scope: no _index.md, no hidden
@@ -37,6 +39,14 @@ A file with a secret or a private name is blocked: it is not written. The export
 gets leak_report.md: counts per category, up to 60 example lines as `path:line kind`
 (a secret or a name shown only as <N chars>; a name in a path as <N chars> too).
 
+Consumer files at the top of DIR (fair_product.py), made from the product card
+<root>/.audit/fair/product.json: TERMS.md (DRAFT until the card says terms_status:
+confirmed), DATA_PRODUCT.md (product table, counts by part, level and collection, quality
+guarantees, how to use), CITATION.cff (CFF 1.2.0), and copies of ids.csv (rows of exported
+files) and links.csv (rows whose both ends are exported); tombstones.csv is not copied. They
+are neutralised and checked like the rest; a file of the same name in the overlay replaces
+the generated one. No card: fields read as TBD, with a warning.
+
 DIR safety: DIR may not be ROOT, lie inside ROOT, or contain ROOT. An existing non-empty
 DIR is wiped only when it holds .export-marker (written by this script); otherwise the
 run refuses. --check-only writes nothing and prints the report.
@@ -46,10 +56,13 @@ Exit 0 clean, 1 when a file is blocked, 2 on a refusal or bad arguments.
 from __future__ import annotations
 
 import argparse
+import datetime as dt
 import importlib.util
+import json
 import re
 import shutil
 import socket
+import subprocess
 import sys
 import tempfile
 from collections import Counter
@@ -58,6 +71,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))  # sibling import under python3 -I
 import fair_schema as fs  # noqa: E402
+import fair_product as fp  # noqa: E402
 
 MARKER = ".export-marker"
 REPORT = "leak_report.md"
@@ -248,6 +262,30 @@ def report_text(chk: Checker, root: Path, audience: str, counts: Counter, kinds:
     return "\n".join(lines) + "\n"
 
 
+def evidence_summary(root: Path) -> str:
+    """check_evidence.py on the source root, as one phrase for DATA_PRODUCT.md."""
+    try:
+        r = subprocess.run([sys.executable, "-I", str(HERE / "check_evidence.py"), "--json", "--no-coverage",
+                            str(root)], capture_output=True, text=True, timeout=600)
+        found = json.loads(r.stdout)
+        found = found.get("findings", []) if isinstance(found, dict) else found
+    except (OSError, subprocess.SubprocessError, ValueError):
+        return "not run (check_evidence.py failed)"
+    sev = [f.get("severity") for f in found]
+    return f"{sev.count('error')} error(s), {sev.count('warn')} warning(s), all levels included"
+
+
+def init_product(root: Path) -> int:
+    p = root / fp.PRODUCT_JSON
+    if p.exists():
+        print(f"fair_export: {p} exists; left as it is")
+        return 0
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(fp.TEMPLATE, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"fair_export: wrote the template {p}; fill it in and commit it")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root", type=Path)
@@ -261,12 +299,23 @@ def main() -> int:
                     help=f"private-names list, one regex per line (repeatable; default {NAMES})")
     ap.add_argument("--patterns", type=Path, help="internal hosts, as raw_check.py --patterns")
     ap.add_argument("--host", action="append", default=[], help="another machine name to neutralise")
+    ap.add_argument("--init-product", action="store_true",
+                    help="write a template .audit/fair/product.json when there is none, and stop")
     args = ap.parse_args()
 
     root = args.root.resolve()
     if not root.is_dir():
         print(f"fair_export: {args.root} is not a folder", file=sys.stderr)
         return 2
+    if args.init_product:
+        return init_product(root)
+    try:
+        card, card_warn = fp.load(root)
+    except fp.ProductError as e:
+        print(f"fair_export: {e}", file=sys.stderr)
+        return 2
+    for w in card_warn:
+        print(f"warning: {w}", file=sys.stderr)
     if not args.check_only and not args.to:
         print("fair_export: --to DIR is required (or --check-only)", file=sys.stderr)
         return 2
@@ -303,11 +352,29 @@ def main() -> int:
 
     kinds: Counter = Counter()
     examples, blocked, out = [], [], {}
+    texts = {}
     for rel, src in sorted(files.items()):
         text = is_text(src.read_bytes())
         if text is None:  # an overlay file that is not text
             counts["skipped: not UTF-8 text"] += 1
             continue
+        texts[rel] = text
+    # consumer files, from what will be exported (an overlay file of the same name wins)
+    exported = set(texts)
+    today = dt.date.today().isoformat()
+    gen = fp.csv_copies(root, exported)
+    survey = fp.survey(texts, args.audience)
+    gen["TERMS.md"] = fp.terms(card, args.audience)
+    gen["DATA_PRODUCT.md"] = fp.data_product(card, args.audience, survey, today, fs.kit_commit(),
+                                             evidence_summary(root), args.include_unverified)
+    gen["CITATION.cff"] = fp.citation(card, today)
+    for rel, text in gen.items():
+        if rel in texts:
+            counts["consumer files from the overlay"] += 1
+        else:
+            texts[rel] = text
+            counts["consumer files generated"] += 1
+    for rel, text in sorted(texts.items()):
         text, changed = neutralise(text, hosts, counts)
         examples += [f"{chk.mask(rel)}:{n} {k}" for n, k in changed]
         hits = chk.scan(text)

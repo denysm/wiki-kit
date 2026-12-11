@@ -655,4 +655,68 @@ says "cites: the move is printed" "moved: raw/notes/one.md -> raw/notes/old/one.
 says "cites: a moved source is resolved" "unresolved 0$"
 has "cites: the moved source keeps its id in cites" "$c8/wiki/concepts/k.md" '^cites: \["notes:one", "notes:three", "notes:two"\]$'
 
+# --- step 9: product card, TERMS.md, DATA_PRODUCT.md, CITATION.cff, CSV copies -------
+x9="$t/prod-root"; mkdir -p "$x9/raw/notes" "$x9/raw/articles" "$x9/wiki/concepts"
+printf -- '---\ntitle: "P"\nsensitivity: internal\nupdated: 2026-02-03\n---\n\nLine.\n' > "$x9/raw/notes/p.md"
+printf -- '---\ntitle: "Q"\nsensitivity: confidential\n---\n\nStrict.\n' > "$x9/raw/notes/q.md"
+printf -- '---\ntitle: "L"\nsensitivity: internal\n---\n\nCorporate.\n' > "$x9/raw/articles/l.local.md"
+printf -- '---\ntitle: "A"\nsensitivity: internal\nlicense: CC0-1.0\nsources:\n  - raw/notes/p.md\n  - raw/notes/q.md\n  - raw/articles/l.local.md\n---\n\nFrom p.\n' > "$x9/wiki/concepts/a.md"
+ok "product: stamp the root" "$here/fair_stamp.py" --derived-by 'raw/*=human' "$x9"
+printf 'id,last_path,source,removed,reason\nnotes:gone,raw/notes/gone.md,,2026-01-01,no longer in the wiki\n' > "$x9/.audit/fair/tombstones.csv"
+x9ex() { want=$1; name=$2; shift 2
+  if run "$here/fair_export.py" "$x9" --names "$nm" "$@"; then got=0; else got=$?; fi
+  [ "$got" = "$want" ] || { echo "FAIL (exit $got, wanted $want): $name"; cat "$t/out"; fail=1; }; }
+e9="$t/e9"
+x9ex 0 "product: export without a card" --to "$e9"
+says "product: no card warns" "no .audit/fair/product.json"
+has "product: no card gives TBD" "$e9/DATA_PRODUCT.md" "^| Licence | TBD |$"
+ok "product: --init-product" "$here/fair_export.py" "$x9" --init-product
+has "product: template written" "$x9/.audit/fair/product.json" '"terms_status": "draft"'
+echo '{"title": "kept"}' > "$x9/.audit/fair/product.json"
+ok "product: --init-product keeps a card" "$here/fair_export.py" "$x9" --init-product
+has "product: card untouched" "$x9/.audit/fair/product.json" '"kept"'
+echo '{not json' > "$x9/.audit/fair/product.json"
+x9ex 2 "product: a bad card is refused" --to "$e9"
+cat > "$x9/.audit/fair/product.json" <<'EOF'
+{"id": "urn:exorg:kb:demo", "title": "Demo knowledge base", "description": "A test product.",
+ "audience": "Staff of the test org", "license": "CC-BY-4.0", "language": "en",
+ "owner": "Test Owner", "contact_point": "owner@example.invalid", "authors": ["Test Owner", "Second Author"],
+ "version": "0.1", "keywords": ["test"], "terms_status": "draft"}
+EOF
+x9ex 0 "product: export with a card" --to "$e9"
+for f in TERMS.md DATA_PRODUCT.md CITATION.cff ids.csv links.csv; do
+  [ -f "$e9/$f" ] || { echo "FAIL: product: $f missing"; fail=1; }; done
+[ ! -e "$e9/tombstones.csv" ] || { echo "FAIL: product: tombstones.csv copied"; fail=1; }
+has "terms: DRAFT" "$e9/TERMS.md" "^# Terms of use (DRAFT)$"
+has "terms: access level of the org" "$e9/TERMS.md" "Access level: \`exorg-internal\`"
+has "data product: title" "$e9/DATA_PRODUCT.md" "^# Demo knowledge base$"
+has "data product: counts" "$e9/DATA_PRODUCT.md" "^| all | 2 |$"
+has "data product: collection" "$e9/DATA_PRODUCT.md" "^| raw/notes | 1 |$"
+has "data product: last modified from the files" "$e9/DATA_PRODUCT.md" "^| Last modified | 2026-02-03 |$"
+has "data product: own licence counted" "$e9/DATA_PRODUCT.md" "1 file(s) state their own licence"
+has "data product: evidence summary" "$e9/DATA_PRODUCT.md" "error(s), .* warning(s)"
+has "citation: version" "$e9/CITATION.cff" '^cff-version: 1.2.0$'
+has "citation: authors" "$e9/CITATION.cff" '^  - name: "Second Author"$'
+has "citation: licence" "$e9/CITATION.cff" '^license: "CC-BY-4.0"$'
+has "citation: product id" "$e9/CITATION.cff" '^    value: "urn:exorg:kb:demo"$'
+[ "$(wc -l < "$e9/ids.csv")" -eq 3 ] || { echo "FAIL: ids.csv copy should hold a header and 2 rows"; cat "$e9/ids.csv"; fail=1; }
+grep -q 'q.md\|l.local.md' "$e9/ids.csv" && { echo "FAIL: ids.csv copy names a left-out file"; fail=1; }
+[ "$(wc -l < "$e9/links.csv")" -eq 2 ] || { echo "FAIL: links.csv copy should hold a header and 1 row"; cat "$e9/links.csv"; fail=1; }
+if command -v cffconvert > /dev/null 2>&1; then
+  cffconvert --validate -i "$e9/CITATION.cff" > "$t/out" 2>&1 || { echo "FAIL: CITATION.cff schema"; cat "$t/out"; fail=1; }
+else echo "skip: cffconvert not installed (CITATION.cff schema not checked)"; fi
+# confirmed terms; an overlay replaces a consumer file; a name in the card blocks the file
+sed -i.bak 's/"terms_status": "draft"/"terms_status": "confirmed"/' "$x9/.audit/fair/product.json"
+x9ex 0 "terms: confirmed" --to "$e9"
+silent_f() { if grep -q -- "$3" "$2"; then echo "FAIL ('$3' in $2): $1"; fail=1; fi; }
+silent_f "terms: no DRAFT once confirmed" "$e9/TERMS.md" "DRAFT"
+ov9="$t/ov9"; mkdir -p "$ov9"; printf '# Our own terms\n' > "$ov9/TERMS.md"
+x9ex 0 "overlay: own TERMS.md" --to "$e9" --overlay "$ov9"
+has "overlay: TERMS.md from the overlay" "$e9/TERMS.md" "^# Our own terms$"
+has "overlay: counted" "$e9/leak_report.md" "consumer files from the overlay | 1"
+sed -i.bak 's/"Demo knowledge base"/"Demo for Acme Corp"/' "$x9/.audit/fair/product.json"
+x9ex 1 "product: a private name in the card blocks the generated files" --to "$e9"
+says "product: the blocked file is named" "blocked: CITATION.cff"
+mv "$x9/.audit/fair/product.json.bak" "$x9/.audit/fair/product.json"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

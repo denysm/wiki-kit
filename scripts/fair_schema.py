@@ -5,7 +5,8 @@ Not a command. Design: docs/fair-layer.md.
 - Files in scope: every .md under raw/, wiki/ and output/ of a wiki root, except _index.md
   and anything under a hidden folder.
 - Required after stamping: id, title, derived_by. sensitivity may be implicit (missing
-  means internal); an unknown value counts as confidential. license and language join later.
+  means internal); an unknown value counts as confidential. license and language are
+  product-level (.audit/fair/product.json, fair_product.py); a file may state its own.
 - State files in <root>/.audit/fair/: ids.csv (written by fair_stamp.py), tombstones.csv
   (identifiers that are gone; check_evidence.py reads both, and the git history of ids.csv)
   and links.csv (from_id, type, to_id: what each article and output cites).
