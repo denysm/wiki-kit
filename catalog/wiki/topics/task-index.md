@@ -34,6 +34,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md
   - raw/repos/agemagician-prottrans-desk-check-2026-11-21.md
@@ -59,6 +60,7 @@ sources:
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md
+  - raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md
   - raw/repos/insidegui-audiocap-desk-check-2026-11-21.md
   - raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md
   - raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md
@@ -440,6 +442,7 @@ Area page: [Learning languages](area-learning-languages.md).
 | Print IPA for a word pair to see where two confusable words differ | [espeak-ng/espeak-ng: `espeak-ng`](../references/espeak-ng-espeak-ng.md) | in use |  |
 | Score how a learner says confusable word pairs (code/coat, word/world, stuck/stock), on the device | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use |  |
 | Get the phones a speaker actually produced, to see which sound was swapped | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use |  |
+| Speak French text locally, free, as a language tutor's voice | [hexgrad/Kokoro-82M: `ff_siwis`](../references/hexgrad-kokoro-82m.md) | tried |  |
 | Score how a learner says confusable word pairs, on the device | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried |  |
 | Get frame phone posteriors tuned to what annotators heard in learner English | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried |  |
 | tell vowels the merged 42-token set cannot separate (distraction/destruction was missed on all 5 voices) | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried | see the card's rejected row |
@@ -468,8 +471,10 @@ Area page: [Live speech and calls](area-live-speech-and-calls.md).
 | Tell up to 4 speakers apart while a call runs | [FluidInference/FluidAudio: Sortformer](../references/fluidinference-fluidaudio.md) | candidate |  |
 | Cut speech from silence before recognition | [FluidInference/FluidAudio: Silero VAD](../references/fluidinference-fluidaudio.md) | candidate |  |
 | Remove loudspeaker echo from the microphone when no headset is used | [FluidInference/FluidAudio: LocalVQE](../references/fluidinference-fluidaudio.md) | candidate |  |
-| Speak text in Russian, Ukrainian, Dutch, French, German or Spanish from a Swift app | [FluidInference/FluidAudio: Supertonic-3](../references/fluidinference-fluidaudio.md) | candidate |  |
+| Speak text in Russian, Ukrainian, Dutch, French, German or Spanish from a Swift app | [FluidInference/FluidAudio: Supertonic-3](../references/fluidinference-fluidaudio.md) | tried |  |
 | Read the code of open-source apps that already capture both sides of a Mac call | [FluidInference/FluidAudio: Showcase apps](../references/fluidinference-fluidaudio.md) | reference |  |
+| Speak text in a second language from a script and write it to a file | [hexgrad/Kokoro-82M: `ff_siwis`](../references/hexgrad-kokoro-82m.md) | tried |  |
+| Speak English text locally with a choice of voices | [hexgrad/Kokoro-82M: English voices](../references/hexgrad-kokoro-82m.md) | listed |  |
 | Capture a call app's sound on a Mac without a virtual audio driver | [insidegui/AudioCap: `ProcessTap`](../references/insidegui-audiocap.md) | reference |  |
 | Know which Info.plist key and which steps a capture app needs | [insidegui/AudioCap: README "API Description"](../references/insidegui-audiocap.md) | reference |  |
 | check the system-audio permission through public API. There is none; AudioCap uses private TCC calls behind a flag | [insidegui/AudioCap: `AudioRecordingPermission`](../references/insidegui-audiocap.md) | rejected | see the card's rejected row |
@@ -480,7 +485,7 @@ Area page: [Live speech and calls](area-live-speech-and-calls.md).
 | Transcribe the microphone live from a terminal on this machine | [NVIDIA/NeMo-Speech.cpp: `transcribe --live`](../references/nvidia-nemo-speech-cpp.md) | candidate |  |
 | Tell up to eight speakers apart in a call, as it runs or afterwards | [NVIDIA/NeMo-Speech.cpp: `diarize`](../references/nvidia-nemo-speech-cpp.md) | candidate |  |
 | Translate text locally between English and Russian, Ukrainian, French, German or Dutch | [NVIDIA/NeMo-Speech.cpp: `translate`](../references/nvidia-nemo-speech-cpp.md) | candidate |  |
-| Speak text aloud locally in English, French, German or Spanish | [NVIDIA/NeMo-Speech.cpp: `synthesize`](../references/nvidia-nemo-speech-cpp.md) | candidate |  |
+| Speak text aloud locally in English, French, German or Spanish | [NVIDIA/NeMo-Speech.cpp: `synthesize`](../references/nvidia-nemo-speech-cpp.md) | tried |  |
 | Serve live transcription to other local programs over a WebSocket | [NVIDIA/NeMo-Speech.cpp: `serve`](../references/nvidia-nemo-speech-cpp.md) | candidate |  |
 | Show what a call participant says within about a second, in Russian, Ukrainian, English, French, German, Spanish or Dutch, on this machine | [nvidia/nemotron-3.5-asr-streaming-0.6b: `q8_0.gguf`](../references/nvidia-nemotron-3-5-asr-streaming-0-6b.md) | tried |  |
 | Transcribe a call where the language changes, with a language tag per utterance | [nvidia/nemotron-3.5-asr-streaming-0.6b: `q8_0.gguf`](../references/nvidia-nemotron-3-5-asr-streaming-0-6b.md) | tried |  |
@@ -667,6 +672,7 @@ Area page: [Science](area-science.md).
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md)
 - [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md](../../raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md)
 - [raw/repos/agemagician-prottrans-desk-check-2026-11-21.md](../../raw/repos/agemagician-prottrans-desk-check-2026-11-21.md)
@@ -692,6 +698,7 @@ Area page: [Science](area-science.md).
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
 - [raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md](../../raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md)
+- [raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md](../../raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md)
 - [raw/repos/insidegui-audiocap-desk-check-2026-11-21.md](../../raw/repos/insidegui-audiocap-desk-check-2026-11-21.md)
 - [raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md](../../raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md)
 - [raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md](../../raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md)

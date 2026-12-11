@@ -5,11 +5,13 @@ sources:
   - raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md
   - raw/notes/trials/2026-11-21-apple-translation-languages-and-speed.md
   - raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md
   - raw/repos/apple-translation-desk-check-2026-11-21.md
   - raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md
   - raw/repos/fluidinference-fluidaudio-desk-check-2026-11-21.md
+  - raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md
   - raw/repos/insidegui-audiocap-desk-check-2026-11-21.md
   - raw/repos/makeusabrew-audiotee-desk-check-2026-11-21.md
   - raw/repos/nvidia-nemo-speech-cpp-desk-check-2026-11-21.md
@@ -51,7 +53,9 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 | [FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md) | Showcase apps | reference |
 | [FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md) | Silero VAD | candidate |
 | [FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md) | Sortformer | candidate |
-| [FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md) | Supertonic-3 | candidate |
+| [FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md) | Supertonic-3 | tried |
+| [hexgrad/Kokoro-82M](../references/hexgrad-kokoro-82m.md) | English voices (`af_*`, `am_*`, `bf_*`, `bm_*`) | listed |
+| [hexgrad/Kokoro-82M](../references/hexgrad-kokoro-82m.md) | `ff_siwis` (French) | tried |
 | [insidegui/AudioCap](../references/insidegui-audiocap.md) | README "API Description" | reference |
 | [insidegui/AudioCap](../references/insidegui-audiocap.md) | `AudioRecordingPermission` | rejected |
 | [insidegui/AudioCap](../references/insidegui-audiocap.md) | `ProcessTap` | reference |
@@ -61,7 +65,7 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 | [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `NeMoSpeech::ASR` streaming API | candidate |
 | [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `diarize` | candidate |
 | [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `serve` | candidate |
-| [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `synthesize` | candidate |
+| [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `synthesize` | tried |
 | [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `transcribe --live` | candidate |
 | [NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md) | `translate` | candidate |
 | [nvidia/nemotron-3.5-asr-streaming-0.6b](../references/nvidia-nemotron-3-5-asr-streaming-0-6b.md) | `q8_0.gguf` | tried |
@@ -83,6 +87,7 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 - [[emotion2vec-emotion2vec-plus-large|emotion2vec/emotion2vec_plus_large]] ([emotion2vec/emotion2vec_plus_large](../references/emotion2vec-emotion2vec-plus-large.md))
 - [[facebook-wav2vec2-xlsr-53-espeak-cv-ft|facebook/wav2vec2-xlsr-53-espeak-cv-ft]] ([facebook/wav2vec2-xlsr-53-espeak-cv-ft](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md))
 - [[fluidinference-fluidaudio|FluidInference/FluidAudio]] ([FluidInference/FluidAudio](../references/fluidinference-fluidaudio.md))
+- [[hexgrad-kokoro-82m|hexgrad/Kokoro-82M]] ([hexgrad/Kokoro-82M](../references/hexgrad-kokoro-82m.md))
 - [[insidegui-audiocap|insidegui/AudioCap]] ([insidegui/AudioCap](../references/insidegui-audiocap.md))
 - [[makeusabrew-audiotee|makeusabrew/audiotee]] ([makeusabrew/audiotee](../references/makeusabrew-audiotee.md))
 - [[nvidia-nemo-speech-cpp|NVIDIA/NeMo-Speech.cpp]] ([NVIDIA/NeMo-Speech.cpp](../references/nvidia-nemo-speech-cpp.md))
@@ -96,11 +101,13 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 - [raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md](../../raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md)
 - [raw/notes/trials/2026-11-21-apple-translation-languages-and-speed.md](../../raw/notes/trials/2026-11-21-apple-translation-languages-and-speed.md)
 - [raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md](../../raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md)
+- [raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md)
 - [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md](../../raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md)
 - [raw/repos/apple-translation-desk-check-2026-11-21.md](../../raw/repos/apple-translation-desk-check-2026-11-21.md)
 - [raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md](../../raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md)
 - [raw/repos/fluidinference-fluidaudio-desk-check-2026-11-21.md](../../raw/repos/fluidinference-fluidaudio-desk-check-2026-11-21.md)
+- [raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md](../../raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md)
 - [raw/repos/insidegui-audiocap-desk-check-2026-11-21.md](../../raw/repos/insidegui-audiocap-desk-check-2026-11-21.md)
 - [raw/repos/makeusabrew-audiotee-desk-check-2026-11-21.md](../../raw/repos/makeusabrew-audiotee-desk-check-2026-11-21.md)
 - [raw/repos/nvidia-nemo-speech-cpp-desk-check-2026-11-21.md](../../raw/repos/nvidia-nemo-speech-cpp-desk-check-2026-11-21.md)

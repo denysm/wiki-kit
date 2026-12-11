@@ -8,10 +8,11 @@ version: "27.2.1"
 licence: Apple system software (macOS licence)
 desk_checked: 2026-11-21
 sources:
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md
   - raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-12
 tags: [catalog, card, area-live-speech-and-calls, kind-library, text-to-speech, apple, on-device, say]
 confidence: medium
 volatility: warm
@@ -43,7 +44,7 @@ summary: "macOS speech output: the say command and AVSpeechSynthesizer. say spea
 | Part | What it does | Status | Needs | Check when |
 |------|--------------|--------|-------|------------|
 | `say` | Speaks text with a chosen voice, rate and output device; 0.6–1.0 s per sentence in the trial. | tried | Nothing | The real task that would move it to `in use`: spoken answers from a Claude Code hook. |
-| installed voices | ru Milena, uk Lesya, kk Aru, nl-BE Ellen, nl Xander, es Mónica, fr Thomas, de Anna, en Samantha on the trial machine. | tried | The voices; Enhanced/Premium are extra downloads | The real task: the earpiece voice in a real call. |
+| installed voices | fr Thomas, Jacques and Amélie also scored 2.2% WER on 8 French sentences (0.13 to 0.23 of real time). ru Milena, uk Lesya, kk Aru, nl-BE Ellen, nl Xander, es Mónica, fr Thomas, de Anna, en Samantha on the trial machine. | tried | The voices; Enhanced/Premium are extra downloads | The real task: the earpiece voice in a real call. |
 | `AVSpeechSynthesizer` | In-process synthesis with `speechVoices()`. | candidate | AVFAudio, macOS 10.14 or later | Try it inside the capture app, checking that its speech stays out of the tapped track. |
 | Personal Voice | The user's own synthetic voice; authorization from macOS 14.0. | tried | A signed app and the user's consent | The real task: a signed capture app asks for it; denied to an unsigned command-line program in the trial. |
 | Enhanced and Premium voices | Higher-quality voices. | candidate | A download per voice | Try one for ru and fr against the compact voices. |
@@ -55,6 +56,7 @@ summary: "macOS speech output: the say command and AVSpeechSynthesizer. say spea
 | 2026-11-21 | Speak sentences in Russian and Ukrainian | `say` | 0.6–1.0 s per sentence with Milena and Lesya. | No cost | [trial record](../../raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md) |
 | 2026-11-21 | List voices for nine languages | installed voices | A voice for each of ru, uk, kk, en, fr, de, es, nl, nl-BE. | No cost | [trial record](../../raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md) |
 | 2026-11-21 | Use the owner's own voice | Personal Voice | Denied to an unsigned command-line program. | No cost | [trial record](../../raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md) |
+| 2026-12-12 | Speak 8 French tutor sentences to files, score by Whisper | installed voices | Thomas, Jacques, Amélie (fr_CA): 2.2% WER each (2 of 90 words, a digit-format miss), 0.13 to 0.23 of real time; nobody listened. | No cost | [trial record](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md) |
 
 ## Verdict
 
@@ -69,3 +71,4 @@ The default earpiece voice: free, on the device, every needed language including
 
 - [Desk check: Apple speech synthesis](../../raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md): `say` options, class documentation.
 - [Trial: macOS say voices and speed](../../raw/notes/trials/2026-11-21-apple-speech-synthesis-voices-and-speed.md): timings, voices, Personal Voice.
+- [Trial: four local French voices for a second-language speaking tutor](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md): WER, speed, sizes, setup.

@@ -2,9 +2,11 @@
 title: "Learning languages"
 category: topic
 sources:
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md
   - raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md
+  - raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md
   - raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md
 created: 2026-12-12
 updated: 2026-12-12
@@ -27,6 +29,7 @@ Neighbouring areas: [Live speech and calls](area-live-speech-and-calls.md), [Con
 |------|------|--------|
 | [espeak-ng/espeak-ng](../references/espeak-ng-espeak-ng.md) | `espeak-ng` | in use |
 | [facebook/wav2vec2-xlsr-53-espeak-cv-ft](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | `pytorch_model.bin` | in use |
+| [hexgrad/Kokoro-82M](../references/hexgrad-kokoro-82m.md) | `ff_siwis` (French) | tried |
 | [Pransfrance/cmubye-phoneme-encoder](../references/pransfrance-cmubye-phoneme-encoder.md) | `model.safetensors` | tried |
 
 ## See Also
@@ -36,11 +39,14 @@ Neighbouring areas: [Live speech and calls](area-live-speech-and-calls.md), [Con
 - [[area-converting-documents-and-recordings|Converting documents and recordings]] ([Converting documents and recordings](area-converting-documents-and-recordings.md))
 - [[espeak-ng-espeak-ng|espeak-ng/espeak-ng]] ([espeak-ng/espeak-ng](../references/espeak-ng-espeak-ng.md))
 - [[facebook-wav2vec2-xlsr-53-espeak-cv-ft|facebook/wav2vec2-xlsr-53-espeak-cv-ft]] ([facebook/wav2vec2-xlsr-53-espeak-cv-ft](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md))
+- [[hexgrad-kokoro-82m|hexgrad/Kokoro-82M]] ([hexgrad/Kokoro-82M](../references/hexgrad-kokoro-82m.md))
 - [[pransfrance-cmubye-phoneme-encoder|Pransfrance/cmubye-phoneme-encoder]] ([Pransfrance/cmubye-phoneme-encoder](../references/pransfrance-cmubye-phoneme-encoder.md))
 
 ## Sources
 
+- [raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md)
 - [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md](../../raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md)
 - [raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md](../../raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md)
+- [raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md](../../raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md)
 - [raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md](../../raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md)

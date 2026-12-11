@@ -8,11 +8,12 @@ version: "0.3.0"
 licence: Apache-2.0
 desk_checked: 2026-11-21
 sources:
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md
   - raw/repos/nvidia-nemo-speech-cpp-desk-check-2026-11-21.md
   - raw/repos/nvidia-nemo-speech-cpp-freshness-2026-11-23.md
 created: 2026-11-21
-updated: 2026-11-23
+updated: 2026-12-12
 tags: [catalog, card, area-live-speech-and-calls, area-converting-documents-and-recordings, kind-cli, nemo-speech-cpp, speech-to-text, streaming, diarization, translation, text-to-speech, ggml, metal, local]
 confidence: medium
 volatility: hot
@@ -55,7 +56,7 @@ Parts are the commands of `app/main.cpp` and the SDK component that matters here
 | `transcribe --live` | Live transcription of the default microphone (miniaudio capture). | candidate | The archive, a model, a microphone | Try it to measure time to first text before building the native path. |
 | `diarize` | Streaming Sortformer 4-speaker v2 (`cc-by-4.0`) or Nemotron 3 Diarization (`openmdw-1.1`, up to eight speakers), alone or with ASR. The default is a stateful streaming pass. | candidate | The archive and a diarization GGUF | Try it on a recording with a speaker-labelled reference, as it runs and afterwards. |
 | `translate` | Riva Translate 4B Instruct v2 (`nvidia-open-model-license`): English and 36 other languages, including Russian, Ukrainian, French, German and Dutch; not Kazakh. | candidate | The archive, a 4B-parameter model (several GB of memory) | Try it against Apple Translation and a local LLM on call sentences. |
-| `synthesize` | MagpieTTS Multilingual 357M (`nvidia-open-model-license`); no Russian, Ukrainian or Kazakh. | candidate | The archive and the TTS model with its codec | Try it for French or German speech in an earpiece against the system voices. |
+| `synthesize` | MagpieTTS Multilingual 357M (`nvidia-open-model-license`); no Russian, Ukrainian or Kazakh. French tried: 2.2% WER on 8 sentences, real-time factor 0.89 per process, 645 MB of models. | tried | The archive and the TTS model with its codec | The real task: a person listens to its French voice in a lesson against the system voices; German not tried. |
 | `serve` | Local HTTP server with OpenAI-compatible routes and realtime WebSocket transcription. | candidate | The archive; loopback only | Try it when a second program needs live text without linking the SDK. |
 | `pull`, `model` | Download a model ahead of time; list defaults and short names. | candidate | Network access to Hugging Face | Try it when models are fetched for a trial. |
 | `bench`, `doctor`, `health` | Benchmarking and diagnostics. | listed | The archive | Read `BENCHMARK.md` and `docs/troubleshooting.md` when a trial needs numbers or fails. |
@@ -65,6 +66,7 @@ Parts are the commands of `app/main.cpp` and the SDK component that matters here
 | Date | Task (by kind) | Part | Result | Cost | Record |
 |------|----------------|------|--------|------|--------|
 | 2026-11-21 | Smoke test on synthetic Russian speech, 51.4 s | `transcribe` | The macOS Metal archive (checksum matched) ran Nemotron 3.5 and Parakeet v3 faster than real time on an Apple M4: real-time factor 0.071 (Nemotron, whole file), 0.119 (`--stream`), 0.345 (Parakeet); English terms came out in Cyrillic. | No cost | [trial record](../../raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md) |
+| 2026-12-12 | Speak 8 French tutor sentences to files, score by Whisper | `synthesize` | 2.2% WER (2 of 90 words, a digit-format miss); 2.4 to 3.5 s per call with a model load each time, 0.89 of real time; 645 MB downloaded. Slowest and heaviest of four French routes. | No cost | [trial record](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md) |
 
 ## Verdict
 
@@ -83,3 +85,4 @@ A strong candidate for the live recogniser of a native call app: one runtime, a 
 - [Desk check: NVIDIA/NeMo-Speech.cpp v0.3.0](../../raw/repos/nvidia-nemo-speech-cpp-desk-check-2026-11-21.md): commands, SDK streaming API, install and build paths, outbound calls, model licences and languages.
 - [Freshness re-check after v0.3.0](../../raw/repos/nvidia-nemo-speech-cpp-freshness-2026-11-23.md): no release after 0.3.0, nothing new in diarize.
 - [Trial: speech engines, smoke test on synthetic Russian speech](../../raw/notes/trials/2026-11-21-nemo-speech-cpp-smoke-test-synthetic-russian.md): runs on an Apple M4, speeds, a pipeline check only.
+- [Trial: four local French voices for a second-language speaking tutor](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md): WER, speed, sizes, setup.

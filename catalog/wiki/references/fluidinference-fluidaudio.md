@@ -8,9 +8,10 @@ version: "0.18.4"
 licence: Apache-2.0
 desk_checked: 2026-11-21
 sources:
+  - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/repos/fluidinference-fluidaudio-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-12
 tags: [catalog, card, area-live-speech-and-calls, area-converting-documents-and-recordings, kind-library, swift, coreml, neural-engine, speech-to-text, streaming, diarization, vad, text-to-speech, echo-cancellation]
 confidence: medium
 volatility: hot
@@ -58,13 +59,15 @@ Parts are the model managers listed in `Documentation/Models.md` that matter for
 | Pyannote CoreML Pipeline | Online (3.1-based) and offline (community-1-based) diarization. | candidate | The package and the models | Try it for the after-call pass against Sortformer. |
 | Silero VAD | Voice activity detection. | candidate | The package | Try it if the recogniser has no VAD of its own. |
 | LocalVQE | Echo cancellation and noise suppression for 16 kHz mic audio given the far-end signal, 16 ms latency, beta. | candidate | The package; the call's own sound as reference | Try it on a call taken on speakers. |
-| Supertonic-3 | TTS in 31 languages incl. ru, uk, nl, fr, de, es; ~398 MB; 44.1 kHz. | candidate | The package and the model | Try it against the system voices for the earpiece. |
+| Supertonic-3 | TTS in 31 languages incl. ru, uk, nl, fr, de, es; ~398 MB; 44.1 kHz. French tried through the CLI: 2.2% WER, one inserted word, about 0.04 of real time, 164 MB downloaded. | tried | The package built with Swift (102 s) and the model | The real task: a person listens to its French voice in a lesson; ru, uk, nl, de, es not tried. |
 | Showcase apps | Open-source Meeting Transcriber (dual-track, Teams/Zoom/Webex), Subtitles (process tap, overlay), Muesli. | reference | Their own repositories | Consult when building the capture app or the overlay. |
 | Kokoro, PocketTTS, Phonon, LFM3-Audio, Cohere Transcribe, SenseVoice, Paraformer, Transcribe Lite | Other TTS and recognition models. | listed | The package and the model | Read when the candidates above fall short. |
 
 ## Tried
 
-none yet
+| Date | Task (by kind) | Part | Result | Cost | Record |
+|------|----------------|------|--------|------|--------|
+| 2026-12-12 | Speak 8 French tutor sentences to files, score by Whisper | Supertonic-3 | `fluidaudiocli tts --backend supertonic3 --lang fr` built from the 0.18.4 clone in 102 s; 2.2% WER (2 of 90 words, including one inserted word); 0.15 to 0.19 s per call; first call 46 s with a 164 MB download. Fastest of four French routes. | No cost | [trial record](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md) |
 
 ## Verdict
 
@@ -82,3 +85,4 @@ The fastest-looking path for a native Mac call app: everything on the Neural Eng
 ## Sources
 
 - [Desk check: FluidInference/FluidAudio v0.18.4](../../raw/repos/fluidinference-fluidaudio-desk-check-2026-11-21.md): package facts, model list, showcase apps, outbound calls.
+- [Trial: four local French voices for a second-language speaking tutor](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md): WER, speed, sizes, setup.
