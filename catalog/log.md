@@ -27,3 +27,5 @@
 ## [2026-12-07] trial | egm-lite summary record for 2026-11-26 to 2026-12-07 — 28 more private-app use records: 48 rounds, 387 findings (with the first summary 45 records, 83 rounds, 572 findings) → raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md; egm card Tried row and sources
 
 ## [2026-12-07] trial | egm-lite summary 2026-11-26 to 2026-12-07 updated: one late record (14 rounds, 104 findings, rebuilt from git and transcripts) → 29 records, 62 rounds, 491 findings; with the first summary 46 records, 97 rounds, 676 findings
+
+## [2026-12-12] ingest | Learning languages: new area; 3 desk checks (wav2vec2-xlsr-53-espeak-cv-ft, cmubye-phoneme-encoder, espeak-ng), 3 cards, 1 trial record (confusable word pairs; xlsr-53-espeak and espeak-ng in use, cmubye tried)

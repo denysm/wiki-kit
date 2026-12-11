@@ -34,6 +34,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md
   - raw/repos/agemagician-prottrans-desk-check-2026-11-21.md
   - raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md
@@ -43,6 +44,8 @@ sources:
   - raw/repos/blader-humanizer-desk-check-2026-11-21.md
   - raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md
   - raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md
+  - raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md
+  - raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md
   - raw/repos/facebookresearch-esm-desk-check-2026-11-21.md
   - raw/repos/facebookresearch-faiss-desk-check-2026-11-21.md
   - raw/repos/ffmpeg-ffmpeg-desk-check-2026-11-21.md
@@ -74,6 +77,7 @@ sources:
   - raw/repos/obra-superpowers-desk-check-2026-11-21.md
   - raw/repos/ollama-ollama-desk-check-2026-11-21.md
   - raw/repos/onnxruntime-onnxruntime-desk-check-2026-11-21.md
+  - raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md
   - raw/repos/py-pdf-pypdf-desk-check-2026-11-21.md
   - raw/repos/python-openxml-python-docx-desk-check-2026-11-21.md
   - raw/repos/qwen-qwen3-embedding-4b-desk-check-2026-11-21.md
@@ -85,11 +89,11 @@ sources:
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-12-07
+updated: 2026-12-12
 tags: [catalog, area, task-index]
 confidence: low
 volatility: hot
-verified: 2026-12-07
+verified: 2026-12-12
 summary: "Generated entry to the catalog: one table per area, each task in the words an agent arrives with, the part to open, its status, and why a rejected part is not the answer."
 ---
 
@@ -426,6 +430,20 @@ Area page: [Verifying code](area-verifying-code.md).
 | Pin the exact binary a proof is about and rebuild it reproducibly | [google-deepmind/code-verification: Pinned binary scripts](../references/google-deepmind-code-verification.md) | reference |  |
 | Read the statements of a large verification without building it | [google-deepmind/code-verification: Reviewers' site, `docs/PAPER_MAP.md`](../references/google-deepmind-code-verification.md) | reference |  |
 
+## Learning languages
+
+Area page: [Learning languages](area-learning-languages.md).
+
+| Task | Go to | Status | Not this, because |
+|------|-------|--------|-------------------|
+| Get the target phones of a sentence in a language or accent, to score a learner against | [espeak-ng/espeak-ng: `espeak-ng`](../references/espeak-ng-espeak-ng.md) | in use |  |
+| Print IPA for a word pair to see where two confusable words differ | [espeak-ng/espeak-ng: `espeak-ng`](../references/espeak-ng-espeak-ng.md) | in use |  |
+| Score how a learner says confusable word pairs (code/coat, word/world, stuck/stock), on the device | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use |  |
+| Get the phones a speaker actually produced, to see which sound was swapped | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use |  |
+| Score how a learner says confusable word pairs, on the device | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried |  |
+| Get frame phone posteriors tuned to what annotators heard in learner English | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried |  |
+| tell vowels the merged 42-token set cannot separate (distraction/destruction was missed on all 5 voices) | [Pransfrance/cmubye-phoneme-encoder: `model.safetensors`](../references/pransfrance-cmubye-phoneme-encoder.md) | tried | see the card's rejected row |
+
 ## Live speech and calls
 
 Area page: [Live speech and calls](area-live-speech-and-calls.md).
@@ -444,6 +462,8 @@ Area page: [Live speech and calls](area-live-speech-and-calls.md).
 | Kazakh. The pair status is `unsupported` | [Apple Translation: `LanguageAvailability`](../references/apple-translation.md) | tried | see the card's rejected row |
 | Label the emotion of an utterance, in Russian or English, on this machine | [emotion2vec/emotion2vec_plus_large: `model.pt` through FunASR](../references/emotion2vec-emotion2vec-plus-large.md) | candidate |  |
 | Get a speech-emotion embedding to train a small classifier on your own labelled speech | [emotion2vec/emotion2vec_plus_large: `model.pt` through FunASR](../references/emotion2vec-emotion2vec-plus-large.md) | candidate |  |
+| Hear phones of languages other than English in a learner's speech (multilingual label set) | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use |  |
+| turn speech into words. The model outputs phonetic labels and needs a dictionary to reach words | [facebook/wav2vec2-xlsr-53-espeak-cv-ft: `pytorch_model.bin`](../references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md) | in use | see the card's rejected row |
 | Show live text for an English, French, German or Spanish speaker in a Swift app | [FluidInference/FluidAudio: Nemotron Speech Streaming Multilingual 0.6B](../references/fluidinference-fluidaudio.md) | candidate |  |
 | Tell up to 4 speakers apart while a call runs | [FluidInference/FluidAudio: Sortformer](../references/fluidinference-fluidaudio.md) | candidate |  |
 | Cut speech from silence before recognition | [FluidInference/FluidAudio: Silero VAD](../references/fluidinference-fluidaudio.md) | candidate |  |
@@ -609,6 +629,7 @@ Area page: [Science](area-science.md).
 - [[area-writing-documents-and-articles|Writing documents and articles]] ([Writing documents and articles](area-writing-documents-and-articles.md))
 - [[area-building-interfaces-for-agents|Building interfaces for agents]] ([Building interfaces for agents](area-building-interfaces-for-agents.md))
 - [[area-verifying-code|Verifying code]] ([Verifying code](area-verifying-code.md))
+- [[area-learning-languages|Learning languages]] ([Learning languages](area-learning-languages.md))
 - [[area-live-speech-and-calls|Live speech and calls]] ([Live speech and calls](area-live-speech-and-calls.md))
 - [[area-science|Science]] ([Science](area-science.md))
 
@@ -646,6 +667,7 @@ Area page: [Science](area-science.md).
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md](../../raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md)
 - [raw/repos/agemagician-prottrans-desk-check-2026-11-21.md](../../raw/repos/agemagician-prottrans-desk-check-2026-11-21.md)
 - [raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md](../../raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md)
@@ -655,6 +677,8 @@ Area page: [Science](area-science.md).
 - [raw/repos/blader-humanizer-desk-check-2026-11-21.md](../../raw/repos/blader-humanizer-desk-check-2026-11-21.md)
 - [raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md](../../raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md)
 - [raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md](../../raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md)
+- [raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md](../../raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md)
+- [raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md](../../raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md)
 - [raw/repos/facebookresearch-esm-desk-check-2026-11-21.md](../../raw/repos/facebookresearch-esm-desk-check-2026-11-21.md)
 - [raw/repos/facebookresearch-faiss-desk-check-2026-11-21.md](../../raw/repos/facebookresearch-faiss-desk-check-2026-11-21.md)
 - [raw/repos/ffmpeg-ffmpeg-desk-check-2026-11-21.md](../../raw/repos/ffmpeg-ffmpeg-desk-check-2026-11-21.md)
@@ -686,6 +710,7 @@ Area page: [Science](area-science.md).
 - [raw/repos/obra-superpowers-desk-check-2026-11-21.md](../../raw/repos/obra-superpowers-desk-check-2026-11-21.md)
 - [raw/repos/ollama-ollama-desk-check-2026-11-21.md](../../raw/repos/ollama-ollama-desk-check-2026-11-21.md)
 - [raw/repos/onnxruntime-onnxruntime-desk-check-2026-11-21.md](../../raw/repos/onnxruntime-onnxruntime-desk-check-2026-11-21.md)
+- [raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md](../../raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md)
 - [raw/repos/py-pdf-pypdf-desk-check-2026-11-21.md](../../raw/repos/py-pdf-pypdf-desk-check-2026-11-21.md)
 - [raw/repos/python-openxml-python-docx-desk-check-2026-11-21.md](../../raw/repos/python-openxml-python-docx-desk-check-2026-11-21.md)
 - [raw/repos/qwen-qwen3-embedding-4b-desk-check-2026-11-21.md](../../raw/repos/qwen-qwen3-embedding-4b-desk-check-2026-11-21.md)
