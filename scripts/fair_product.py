@@ -1,4 +1,4 @@
-"""Consumer files of a FAIR export: TERMS.md, DATA_PRODUCT.md, CITATION.cff and the state CSV copies.
+"""Consumer files of a FAIR export: TERMS.md, DATA_PRODUCT.md, CITATION.cff, catalog.jsonld, CSV copies.
 
 Not a command: fair_export.py calls it. Design: docs/fair-layer.md, steps 9 and 10.
 
@@ -44,7 +44,7 @@ TEMPLATE = {
     "keywords": [],
     "terms_status": "draft",
 }
-CONSUMER = ("TERMS.md", "DATA_PRODUCT.md", "CITATION.cff", "ids.csv", "links.csv")
+CONSUMER = ("TERMS.md", "DATA_PRODUCT.md", "CITATION.cff", "catalog.jsonld", "ids.csv", "links.csv")
 
 
 class ProductError(ValueError):
@@ -264,3 +264,65 @@ def citation(card: dict, export_date: str) -> str:
         out.append("keywords:")
         out += [f"  - {q(k)}" for k in card["keywords"]]
     return "\n".join(out) + "\n"
+
+
+CONTEXT = {
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "void": "http://rdfs.org/ns/void#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "vcard": "http://www.w3.org/2006/vcard/ns#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+}
+
+
+def catalog(card: dict, audience: str, s: dict, export_date: str, ended_at: str, kit: str,
+            root_commit: str) -> str:
+    """One DCAT 3 dcat:Dataset for the export and one child dcat:Dataset per collection
+    (raw/<category>, wiki/<area>, output), counted with void:entities."""
+    pid = card["id"]
+    lic = card["license"]
+    contact = {"@type": "vcard:Kind", "vcard:fn": card["contact_point"]}
+    if re.match(r"^[^@\s]+@[^@\s]+\.[^@\s]+$", card["contact_point"]):
+        contact["vcard:hasEmail"] = {"@id": "mailto:" + card["contact_point"]}
+    node = {
+        "@context": CONTEXT,
+        "@id": pid,
+        "@type": "dcat:Dataset",
+        "dct:identifier": pid,
+        "dct:title": card["title"],
+        "dct:description": card["description"],
+        "dct:audience": card["audience"],
+        "dct:license": {"@id": f"https://spdx.org/licenses/{lic}"} if lic != TBD else TBD,
+        "dct:accessRights": access_rights(card, audience),
+        "dct:modified": {"@value": max(s["dates"]) if s["dates"] else export_date, "@type": "xsd:date"},
+        "dct:language": card["language"],
+        "dct:publisher": {"@type": "foaf:Agent", "foaf:name": card["owner"]},
+        "dcat:contactPoint": contact,
+        "void:entities": s["docs"],
+        "prov:wasGeneratedBy": {
+            "@type": "prov:Activity",
+            "prov:used": {"@type": "prov:Entity", "dct:title": "source wiki root",
+                          "dct:identifier": f"git:{root_commit}"},
+            "prov:wasAssociatedWith": {"@type": "prov:SoftwareAgent", "foaf:name": f"fair_export.py@{kit}"},
+            "prov:endedAtTime": {"@value": ended_at, "@type": "xsd:dateTime"},
+        },
+        "dcat:distribution": {
+            "@type": "dcat:Distribution",
+            "dct:title": "export folder",
+            "dct:description": "Markdown files with YAML frontmatter under raw/, wiki/ and output/, "
+                               "with ids.csv, links.csv, TERMS.md, DATA_PRODUCT.md and CITATION.cff",
+            "dcat:mediaType": "text/markdown",
+        },
+        "dct:hasPart": [
+            {"@id": f"{pid}/{c}", "@type": "dcat:Dataset", "dct:title": c, "void:entities": n,
+             "dct:isPartOf": {"@id": pid}}
+            for c, n in sorted(s["collections"].items())
+        ],
+    }
+    if card["keywords"]:
+        node["dcat:keyword"] = card["keywords"]
+    if card["version"]:
+        node["dcat:version"] = card["version"]
+    return json.dumps(node, indent=2, ensure_ascii=False) + "\n"

@@ -42,7 +42,9 @@ gets leak_report.md: counts per category, up to 60 example lines as `path:line k
 Consumer files at the top of DIR (fair_product.py), made from the product card
 <root>/.audit/fair/product.json: TERMS.md (DRAFT until the card says terms_status:
 confirmed), DATA_PRODUCT.md (product table, counts by part, level and collection, quality
-guarantees, how to use), CITATION.cff (CFF 1.2.0), and copies of ids.csv (rows of exported
+guarantees, how to use), CITATION.cff (CFF 1.2.0), catalog.jsonld (one DCAT 3
+dcat:Dataset with prov:wasGeneratedBy and dcat:distribution, and one child dcat:Dataset per
+collection raw/<category>, wiki/<area>, output, counted by void:entities), and copies of ids.csv (rows of exported
 files) and links.csv (rows whose both ends are exported); tombstones.csv is not copied. They
 are neutralised and checked like the rest; a file of the same name in the overlay replaces
 the generated one. No card: fields read as TBD, with a warning.
@@ -275,6 +277,15 @@ def evidence_summary(root: Path) -> str:
     return f"{sev.count('error')} error(s), {sev.count('warn')} warning(s), all levels included"
 
 
+def root_commit(root: Path) -> str:
+    try:
+        r = subprocess.run(["git", "-C", str(root), "rev-parse", "--short", "HEAD"],
+                           capture_output=True, text=True, timeout=10)
+        return r.stdout.strip() if r.returncode == 0 and r.stdout.strip() else "unknown"
+    except (OSError, subprocess.SubprocessError):
+        return "unknown"
+
+
 def init_product(root: Path) -> int:
     p = root / fp.PRODUCT_JSON
     if p.exists():
@@ -368,6 +379,9 @@ def main() -> int:
     gen["DATA_PRODUCT.md"] = fp.data_product(card, args.audience, survey, today, fs.kit_commit(),
                                              evidence_summary(root), args.include_unverified)
     gen["CITATION.cff"] = fp.citation(card, today)
+    gen["catalog.jsonld"] = fp.catalog(card, args.audience, survey, today,
+                                       dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),
+                                       fs.kit_commit(), root_commit(root))
     for rel, text in gen.items():
         if rel in texts:
             counts["consumer files from the overlay"] += 1

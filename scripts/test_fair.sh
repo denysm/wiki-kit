@@ -719,4 +719,37 @@ x9ex 1 "product: a private name in the card blocks the generated files" --to "$e
 says "product: the blocked file is named" "blocked: CITATION.cff"
 mv "$x9/.audit/fair/product.json.bak" "$x9/.audit/fair/product.json"
 
+# --- step 10: catalog.jsonld ---------------------------------------------------------
+x9ex 0 "catalog: export" --to "$e9"
+cat > "$t/cat.py" <<'EOF'
+import json, sys
+d = json.load(open(sys.argv[1], encoding="utf-8"))
+assert d["@type"] == "dcat:Dataset" and d["@id"] == "urn:exorg:kb:demo", d.get("@id")
+for k in ("dct:title", "dct:description", "dct:audience", "dct:license", "dct:accessRights", "dct:modified",
+          "dct:language", "dct:publisher", "dcat:contactPoint", "prov:wasGeneratedBy", "dcat:distribution"):
+    assert k in d, k
+g = d["prov:wasGeneratedBy"]
+for k in ("prov:used", "prov:wasAssociatedWith", "prov:endedAtTime"):
+    assert k in g, k
+assert d["dct:license"] == {"@id": "https://spdx.org/licenses/CC-BY-4.0"}, d["dct:license"]
+assert d["dct:accessRights"] == "exorg-internal"
+assert d["dct:modified"]["@value"] == "2026-02-03"
+assert d["dcat:contactPoint"]["vcard:hasEmail"] == {"@id": "mailto:owner@example.invalid"}
+parts = {c["dct:title"]: c for c in d["dct:hasPart"]}
+assert set(parts) == {"raw/notes", "wiki/concepts"}, set(parts)
+assert all(c["@type"] == "dcat:Dataset" and c["void:entities"] == 1 for c in parts.values())
+assert d["void:entities"] == 2 and "dcat:recordCount" not in json.dumps(d)
+try:
+    from pyld import jsonld
+except ImportError:
+    print("skip: pyld not installed (JSON-LD expansion not checked)")
+else:
+    assert jsonld.expand(d), "empty expansion"
+print("catalog ok")
+EOF
+ok "catalog: parses and holds the DCAT 3 fields" "$t/cat.py" "$e9/catalog.jsonld"
+says "catalog: checked" "catalog ok"
+grep -q '^skip' "$t/out" && grep '^skip' "$t/out"
+has "catalog: listed in the distribution" "$e9/catalog.jsonld" '"dcat:mediaType": "text/markdown"'
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

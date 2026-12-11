@@ -1,6 +1,6 @@
 # FAIR layer for llm-wiki roots: design and build plan
 
-Status: accepted by the owner on 2026-12-08; steps 1–7 built on 2026-12-09, steps 8–9 on 2026-12-11; steps 11 and 12 deferred. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
+Status: accepted by the owner on 2026-12-08; steps 1–7 built on 2026-12-09, steps 8–10 on 2026-12-11; steps 11 and 12 deferred. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
 
 The FAIR layer makes a wiki root (a hub topic or a project `.wiki/`) a data product: every file has a stable identifier, a level that says who may read it, a record of how it was made, typed links to what it cites, and a record of what was removed. An export step turns a root into a shareable folder with a terms file, a product card, a citation file and a DCAT 3 catalogue entry. The mechanisms follow a working implementation on another clone of the kit; this document adapts them to llm-wiki and to the kit's scripts.
 
@@ -147,6 +147,7 @@ Built: `check_evidence.py`; tests in `scripts/test_fair.sh`. Builder calls made 
 
 - `fair_export.py` writes one DCAT 3 node (`dcat:Dataset`; `dct:title`, `dct:description`, `dct:audience`, `dct:license`, `dct:accessRights`, `dct:modified`, `dct:language`, `dct:publisher`, `dcat:contactPoint`, `prov:wasGeneratedBy` with `prov:used`, `prov:wasAssociatedWith` and `prov:endedAtTime`, `dcat:distribution`) and one child `dcat:Dataset` per collection (`raw/<category>`, `wiki/<area>`), with `void:entities` for the count instead of the non-core `dcat:recordCount`.
 - Done when: the output parses as JSON-LD (`json.loads`, and `pyld` expansion when available).
+- Done 2026-12-11 (`scripts/fair_product.py`, `scripts/fair_export.py`; tests in `scripts/test_fair.sh`; `pyld` not installed, so expansion is skipped). Choices: the node's `@id` is the product id and children are `<product id>/<collection>`, joined by `dct:hasPart` and `dct:isPartOf`; collections are `raw/<category>`, `wiki/<area>` and `output` (a file directly under `raw/` or `wiki/` counts as `raw` or `wiki`); the parent carries `void:entities` too; `dct:license` is the SPDX URL of the card's licence, or the literal `TBD`; `dct:accessRights` and `dct:audience` are literals, as the access decision above names them; `dct:modified` is the newest file date, as in `DATA_PRODUCT.md`; `dcat:contactPoint` is a `vcard:Kind` with `vcard:hasEmail` when the contact looks like an address; `prov:used` names the source only by its git commit (`git:<short sha>` or `git:unknown`), never by path; `prov:wasAssociatedWith` is `fair_export.py@<kit commit>`; `prov:endedAtTime` is the export time in UTC; `dcat:distribution` describes the folder (`text/markdown`) without a URL, since the folder has none until the owner publishes it; `dcat:keyword` and `dcat:version` only when the card has them.
 
 ### Step 11. SKOS glossary [builder]
 
