@@ -197,9 +197,29 @@ def terms(card: dict, audience: str) -> str:
     return "\n".join(head + body) + "\n"
 
 
+LOCAL_SYSTEMS = (("confluence", "Confluence page"), ("jira", "Jira issue"),
+                 ("sharepoint", "SharePoint file"), ("teams", "Teams chat or meeting"))
+
+
+def local_kind(source) -> str:
+    """What a left-out `*.local.md` copies, from its `source` field: a corporate system
+    (Confluence, Jira, SharePoint, Teams), else the original's file type (`.pdf extract`), else `other`."""
+    src = re.sub(r"\S+@\S+", "", str(source or "").strip().lower())  # "x@host.com" is no file type
+    head = re.split(r"[\s(]", src, maxsplit=1)[0]
+    for key, label in LOCAL_SYSTEMS:
+        if head.startswith(key + ":") or key in head or src.startswith(key):
+            return label
+    ext = re.compile(r"\.([a-z][a-z0-9]{1,4})(?=[\s\"')]|$)")
+    found = ext.findall(src.split(" (", 1)[0]) or ext.findall(src)  # "(1).md": past the bracket
+    if found and not head.startswith(("http://", "https://")):
+        return f".{found[-1]} extract"
+    return "other"
+
+
 def data_product(card: dict, audience: str, s: dict, export_date: str, kit: str,
-                 evidence: str, include_unverified: bool, local_left_out: int = 0) -> str:
-    """`local_left_out`: verbatim exports from corporate systems (`*.local.md`) the export left out."""
+                 evidence: str, include_unverified: bool, local_left_out=None) -> str:
+    """`local_left_out`: kinds of the `*.local.md` files the export left out ({kind: count},
+    kinds from `local_kind`); a bare int counts them without kinds."""
     modified = max(s["dates"]) if s["dates"] else export_date
     rows = [("Identifier", f"`{card['id']}`"), ("Title", card["title"]),
             ("Description", card["description"]), ("Audience", card["audience"]),
@@ -224,12 +244,14 @@ def data_product(card: dict, audience: str, s: dict, export_date: str, kit: str,
                 f"{s['own_license']} file(s) state their own licence, {s['own_language']} their own "
                 f"language; {s['other_files']} other text file(s) (not Markdown) carry no level."]
     if local_left_out:
+        kinds = local_left_out if isinstance(local_left_out, dict) else {}
+        total = sum(kinds.values()) if kinds else int(local_left_out)
+        what = "; ".join(f"{n} {k}" for k, n in sorted(kinds.items(), key=lambda kv: (-kv[1], kv[0])))
         out += ["", "## Not in this export", "",
-                f"- {local_left_out} source file(s) are verbatim exports from corporate systems "
-                "(`*.local.md`: Confluence, Jira, SharePoint). They stay on the owner's machine and "
-                "are not here; articles that cite them keep the path in `sources:`, and the file's "
-                "`source` field in the wiki names the original, so anyone with access to that system "
-                "can read it there."]
+                f"- {total} source file(s) are local copies kept on the owner's machine "
+                f"(`*.local.md`{': ' + what if what else ''}). They are not here; articles that cite "
+                "them keep the path in `sources:`, and the file's `source` field in the wiki names "
+                "the original, so anyone with access to it can read it there."]
     out += ["", "## Quality guarantees", "",
             "- Every Markdown file carries a stable `id`, kept when the file moves; `ids.csv` maps "
             "identifiers to paths.",

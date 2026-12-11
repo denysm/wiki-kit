@@ -194,6 +194,11 @@ def select(root: Path, audience: str, unverified: bool, counts: Counter) -> list
                 continue
             if p.name.endswith(".local.md"):
                 counts["skipped: local export"] += 1
+                try:
+                    src = fs.read(p.read_text(encoding="utf-8")).get("source")
+                except (OSError, UnicodeDecodeError):
+                    src = None
+                counts["local kind: " + fp.local_kind(src)] += 1
                 continue
             if p.name == "_index.md":
                 counts["skipped: _index.md"] += 1
@@ -380,7 +385,8 @@ def main() -> int:
     gen["TERMS.md"] = fp.terms(card, args.audience)
     gen["DATA_PRODUCT.md"] = fp.data_product(card, args.audience, survey, today, fs.kit_commit(),
                                              evidence_summary(root), args.include_unverified,
-                                             counts["skipped: local export"])
+                                             {k[len("local kind: "):]: n for k, n in counts.items()
+                                              if k.startswith("local kind: ")})
     gen["CITATION.cff"] = fp.citation(card, today)
     gen["catalog.jsonld"] = fp.catalog(card, args.audience, survey, today,
                                        dt.datetime.now(dt.timezone.utc).replace(microsecond=0).isoformat(),

@@ -671,7 +671,7 @@ has "cites: the moved source keeps its id in cites" "$c8/wiki/concepts/k.md" '^c
 x9="$t/prod-root"; mkdir -p "$x9/raw/notes" "$x9/raw/articles" "$x9/wiki/concepts"
 printf -- '---\ntitle: "P"\nsensitivity: internal\nupdated: 2026-02-03\n---\n\nLine.\n' > "$x9/raw/notes/p.md"
 printf -- '---\ntitle: "Q"\nsensitivity: confidential\n---\n\nStrict.\n' > "$x9/raw/notes/q.md"
-printf -- '---\ntitle: "L"\nsensitivity: internal\n---\n\nCorporate.\n' > "$x9/raw/articles/l.local.md"
+printf -- '---\ntitle: "L"\nsource: "confluence:SP/pageId=9"\nsensitivity: internal\n---\n\nCorporate.\n' > "$x9/raw/articles/l.local.md"
 printf -- '---\ntitle: "A"\nsensitivity: internal\nlicense: CC0-1.0\nsources:\n  - raw/notes/p.md\n  - raw/notes/q.md\n  - raw/articles/l.local.md\n---\n\nFrom p.\n' > "$x9/wiki/concepts/a.md"
 ok "product: stamp the root" "$here/fair_stamp.py" --derived-by 'raw/*=human' "$x9"
 printf 'id,last_path,source,removed,reason\nnotes:gone,raw/notes/gone.md,,2026-01-01,no longer in the wiki\n' > "$x9/.audit/fair/tombstones.csv"
@@ -707,7 +707,7 @@ has "data product: collection" "$e9/DATA_PRODUCT.md" "^| raw/notes | 1 |$"
 has "data product: last modified from the files" "$e9/DATA_PRODUCT.md" "^| Last modified | 2026-02-03 |$"
 has "data product: own licence counted" "$e9/DATA_PRODUCT.md" "1 file(s) state their own licence"
 has "data product: evidence summary" "$e9/DATA_PRODUCT.md" "error(s), .* warning(s)"
-has "data product: left-out local exports counted" "$e9/DATA_PRODUCT.md" "^- 1 source file(s) are verbatim exports"
+has "data product: left-out local copies counted by kind" "$e9/DATA_PRODUCT.md" '^- 1 source file(s) are local copies kept on the owner.s machine (.\*\.local\.md.: 1 Confluence page)'
 has "citation: version" "$e9/CITATION.cff" '^cff-version: 1.2.0$'
 has "citation: authors" "$e9/CITATION.cff" '^  - name: "Second Author"$'
 has "citation: licence" "$e9/CITATION.cff" '^license: "CC-BY-4.0"$'
