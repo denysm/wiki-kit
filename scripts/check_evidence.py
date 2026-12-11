@@ -26,6 +26,10 @@ the flagged lines. For every article in <root>/wiki/ (index files skipped):
   `## See Also`, links, code spans and fenced blocks) appears word for word in the raw files
   the article cites. A number the article derived itself (a sum, a ratio) is
   reported too: that is a judgement for the reader, so it is a warning.
+  A line of an `output/` file that carries `<!-- own-figures -->` states the
+  deliverable's own estimates or computations (effort, schedule, a budget it
+  worked out): its ungrounded numbers are the warning `number-own-figure`, even
+  with --strict. Quotes and dates on that line are checked as usual.
 - generalised-name (only with --generalised-names): generic wording that stands
   where a customer name was ("another client", "a European pharma company"), by
   the pattern in blur_patterns.py. For wikis that keep customer names as
@@ -70,7 +74,7 @@ import fair_schema as fs  # noqa: E402
 SKIP_SECTIONS = {"sources", "see also"}
 # a dotted version of three or more parts ("0.2.1") is one token, searched word for word;
 # split at the first dot it would ask the sources for a standalone "0.2"
-NUM = re.compile(r"(?<![\w./:#-])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+){2,}|\d+(?:[.,]\d+)?)(?![\w-]*[/\\])")
+NUM = re.compile(r"(?<![\w./:#-])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+){2,}|\d+(?:[.,]\d+)?)(?![.,]\d)(?![\w-]*[/\\])")  # no cut-off piece of "198.51.100.0/24"
 ISO = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 QUOTE = re.compile(r"“([^“”\n]{20,}?)”|(?<![\w*])\"([^\"\n]{20,}?)\"(?![\w])")
 MDLINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
@@ -266,7 +270,7 @@ def norm_text(s):
 
 
 def norm_numbers(s):
-    return re.sub(r"(?<=\d),(?=\d{3}\b)", "", s)
+    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)  # "~1,950h": a unit may follow the digits
 
 
 def num_in(raw_numbers_text, token):
@@ -451,6 +455,8 @@ def check_article(root, path, findings, slugs, strict, fair=None, fixes=None, lo
                 add(fl, "warn" if not strict else "error", "date-not-in-sources", d)
         plain = ISO.sub(" ", CODE.sub(" ", plain))
         seen = set()
+        # an output's own estimate or computation, marked on its line: a warning, never an error
+        own_figures = rel.startswith("output" + os.sep) and "<!-- own-figures -->" in line
         for m in NUM.finditer(plain):
             tok = m.group(1)
             digits = re.sub(r"\D", "", tok)
@@ -460,7 +466,10 @@ def check_article(root, path, findings, slugs, strict, fair=None, fixes=None, lo
                 continue
             seen.add(tok)
             if not num_in(raw_nums, tok):
-                add(fl, "warn" if not strict else "error", "number-not-in-sources", tok)
+                if own_figures:
+                    add(fl, "warn", "number-own-figure", tok)
+                else:
+                    add(fl, "warn" if not strict else "error", "number-not-in-sources", tok)
 
 
 def apply_fixes(path, todo):
