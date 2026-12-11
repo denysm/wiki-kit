@@ -342,6 +342,7 @@ tpl="$t/tpl"; mkdir -p "$tpl/raw"; printf '# i\n' > "$tpl/raw/_index.md"
 printf -- '---\ntitle: "Tpl Topic Guide"\ncreated: 2026-10-15\nupdated: 2026-10-15\n---\n\n# Tpl Topic Guide\n' > "$tpl/schema.md"
 ok "scaffold_wiki" "$here/scaffold_wiki.py" "$tpl" "$t/new" "New" "A new wiki" "Scope"
 has "a new root has ids.csv" "$t/new/.audit/fair/ids.csv" '^id,path,source,date,sensitivity$'
+has "a new root has links.csv" "$t/new/.audit/fair/links.csv" '^from_id,type,to_id$'
 
 # check_evidence: fenced blocks are code, not claims (links still checked)
 g="$t/fence"; mkdir -p "$g/raw/notes" "$g/wiki/concepts"
@@ -588,5 +589,70 @@ ex 2 "refuse: a folder inside the root" --to "$x7/out"
 says "refuse: inside" "overlaps the source root"
 ex 2 "refuse: a folder holding the root" --to "$t"
 ex 2 "refuse: no --to and no --check-only"
+
+# --- step 8: cites and links.csv ---------------------------------------------------
+c8="$t/cites"; mkdir -p "$c8/raw/notes" "$c8/raw/data" "$c8/wiki/concepts" "$c8/output"
+for n in one two three; do
+  printf -- '---\ntitle: "%s"\nid: "notes:%s"\nderived_by: "human"\n---\n\nLine of %s.\n' "$n" "$n" "$n" > "$c8/raw/notes/$n.md"
+done
+printf 'a,b\n' > "$c8/raw/data/t.csv"
+cat > "$c8/wiki/concepts/k.md" <<'EOF'
+---
+title: "K"
+id: "wiki:k"
+sources:
+  - raw/notes/one.md
+  - raw/data/t.csv
+  - raw/notes/ghost.md
+---
+
+# K
+
+One fact (raw/notes/one.md:6), another (../../raw/notes/two.md:6) and again (raw/notes/two.md:6).
+
+```
+raw/notes/three.md:6 is an example in a fence
+```
+EOF
+printf -- '---\ntitle: "O"\nid: "out:o"\nsources: [raw/notes/three.md, wiki/concepts/k.md]\n---\n\nSee raw/notes/three.md:6.\n' > "$c8/output/o.md"
+lk="$c8/.audit/fair/links.csv"
+ok "cites: --dry-run" "$here/fair_stamp.py" --dry-run "$c8"
+says "cites: dry run names the change" "would stamp wiki/concepts/k.md: derived_by=model, cites=2"
+says "cites: unresolved named" "cites unresolved: wiki/concepts/k.md: raw/notes/ghost.md"
+[ ! -e "$lk" ] || { echo "FAIL: cites: --dry-run wrote links.csv"; fail=1; }
+ok "cites: stamp" "$here/fair_stamp.py" "$c8"
+says "cites: summary" "links.csv written; cites updated in 2, links 4, unresolved 1$"
+has "cites: sorted ids from sources and line citations, fence and csv left out" "$c8/wiki/concepts/k.md" '^cites: \["notes:one", "notes:two"\]$'
+has "cites: an output cites raw and wiki files" "$c8/output/o.md" '^cites: \["notes:three", "wiki:k"\]$'
+printf 'from_id,type,to_id\nout:o,cites,notes:three\nout:o,cites,wiki:k\nwiki:k,cites,notes:one\nwiki:k,cites,notes:two\n' > "$t/links.want"
+cmp -s "$lk" "$t/links.want" || { echo "FAIL: links.csv does not match the citations"; cat "$lk"; fail=1; }
+grep -q '^cites' "$c8/raw/notes/one.md" && { echo "FAIL: a raw file got cites"; fail=1; }
+once8=$(tree "$c8")
+ok "cites: second stamp" "$here/fair_stamp.py" "$c8"
+says "cites: second stamp changes nothing" "links.csv unchanged; cites updated in 0"
+[ "$(tree "$c8")" = "$once8" ] || { echo "FAIL: cites: a second stamp changed files"; fail=1; }
+run "$here/check_evidence.py" --no-coverage "$c8" || true
+says "cites: check_evidence reads a stamped article" "check_evidence: 1 articles, 1 errors"
+silent "cites: no finding from the cites line" "notes:one"
+# a new source updates cites and links.csv; --check sees the stale state first
+sed -i.bak 's|^  - raw/notes/ghost.md$|  - raw/notes/three.md|' "$c8/wiki/concepts/k.md"; rm "$c8/wiki/concepts/k.md.bak"
+no "cites: --check sees a stale cites" "$here/fair_stamp.py" --check "$c8"
+ok "cites: restamp" "$here/fair_stamp.py" "$c8"
+has "cites: follows sources" "$c8/wiki/concepts/k.md" '^cites: \["notes:one", "notes:three", "notes:two"\]$'
+has "cites: links.csv follows" "$lk" '^wiki:k,cites,notes:three$'
+[ "$(grep -c '^cites' "$c8/wiki/concepts/k.md")" = 1 ] || { echo "FAIL: cites written twice"; fail=1; }
+# a block list written by hand is replaced; no sources and no citations removes the field
+printf -- '---\ntitle: "E"\nid: "wiki:e"\ncites:\n  - notes:one\nupdated: 2026-01-01\n---\n\nNothing cited.\n' > "$c8/wiki/concepts/e.md"
+ok "cites: stamp an article with a stale block list" "$here/fair_stamp.py" "$c8"
+grep -q '^cites\|^  - notes:one' "$c8/wiki/concepts/e.md" && { echo "FAIL: an empty cites stays"; cat "$c8/wiki/concepts/e.md"; fail=1; }
+has "cites: other fields kept" "$c8/wiki/concepts/e.md" '^updated: 2026-01-01$'
+# a moved source resolves through the git history of ids.csv
+G() { git -C "$c8" -c user.name=test -c user.email=test@example.invalid "$@" > /dev/null 2>&1; }
+G init -q && G add -A && G commit -qm init
+mkdir -p "$c8/raw/notes/old"; G mv raw/notes/one.md raw/notes/old/one.md
+ok "cites: stamp after a move" "$here/fair_stamp.py" "$c8"
+says "cites: the move is printed" "moved: raw/notes/one.md -> raw/notes/old/one.md"
+says "cites: a moved source is resolved" "unresolved 0$"
+has "cites: the moved source keeps its id in cites" "$c8/wiki/concepts/k.md" '^cites: \["notes:one", "notes:three", "notes:two"\]$'
 
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

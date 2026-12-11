@@ -1,6 +1,6 @@
 # FAIR layer for llm-wiki roots: design and build plan
 
-Status: accepted by the owner on 2026-12-08; steps 1–7 built on 2026-12-09. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
+Status: accepted by the owner on 2026-12-08; steps 1–7 built on 2026-12-09, step 8 on 2026-12-11; steps 11 and 12 deferred. Each step below is one session and one commit (or a few), pushed after `leak_check.py`.
 
 The FAIR layer makes a wiki root (a hub topic or a project `.wiki/`) a data product: every file has a stable identifier, a level that says who may read it, a record of how it was made, typed links to what it cites, and a record of what was removed. An export step turns a root into a shareable folder with a terms file, a product card, a citation file and a DCAT 3 catalogue entry. The mechanisms follow a working implementation on another clone of the kit; this document adapts them to llm-wiki and to the kit's scripts.
 
@@ -134,6 +134,7 @@ Built: `check_evidence.py`; tests in `scripts/test_fair.sh`. Builder calls made 
 - `fair_stamp.py` writes `cites: [<id>, …]` in each article and output (sorted, unique; from line citations and from `sources:`) and `.audit/fair/links.csv` (`from_id, type, to_id`; type `cites`). In-text citations stay paths.
 - `wiki_graph.py` may read `links.csv` later; not required here.
 - Done when: the test root's `links.csv` matches its citations.
+- Done 2026-12-11 (`scripts/fair_stamp.py`, `fair_schema.put`; tests in `scripts/test_fair.sh`). Choices the text above leaves open: `cites` is one line, a JSON list (valid YAML); it is recomputed on every run, so it follows `sources:`, and an empty list removes the field (a hand-written block list is replaced); line citations are found as `check_evidence.py` finds them (its own regex and fence rule: fenced blocks skipped, code spans not), from the root or `../` from the file; a cited path that moved resolves to its live id through the git history of `ids.csv`; a path in scope with no live id is counted and printed as `cites unresolved` and left out (`check_evidence.py` reports it anyway); a path out of scope (a `.csv`, a folder) is ignored; a file never cites itself; raw files get no `cites`; `links.csv` is sorted by `from_id, to_id` and written with `ids.csv` even when it holds only the header; `--check` fails on a stale `cites` or `links.csv`. Dry run on the owner's hub (five topics, nothing written): `cites` for 128 articles and outputs, 1092 links, 0 unresolved.
 
 ### Step 9. `license`, `TERMS.md`, `DATA_PRODUCT.md`, `CITATION.cff` [builder]
 

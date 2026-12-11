@@ -2,7 +2,8 @@
 
 Usage: scaffold_wiki.py <template_root> <new_root> <title> <description> <scope> [<convention> ...]
 Refuses to write into an existing wiki root (one that already has _index.md).
-The new root starts with the FAIR layer: .audit/fair/ids.csv with its header only, so
+The new root starts with the FAIR layer: .audit/fair/ids.csv and links.csv with their
+headers only, so
 raw_check.py --wiki treats every file without id, title or derived_by as an error and
 fair_stamp.py fills the identifiers (docs/fair-layer.md).
 """
@@ -37,6 +38,9 @@ ids = root / fair_schema.IDS_CSV
 ids.parent.mkdir(parents=True, exist_ok=True)
 if not ids.exists():
     ids.write_text(",".join(fair_schema.IDS_HEADER) + "\n", encoding="utf-8")
+links = root / fair_schema.LINKS_CSV
+if not links.exists():
+    links.write_text(",".join(fair_schema.LINKS_HEADER) + "\n", encoding="utf-8")
 
 conv = "\n".join(f"- {c}" for c in conventions) if conventions else "- Follow the hub `CLAUDE.md` rules."
 (root / "config.md").write_text(f"""---

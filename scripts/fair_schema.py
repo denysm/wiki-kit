@@ -6,8 +6,9 @@ Not a command. Design: docs/fair-layer.md.
   and anything under a hidden folder.
 - Required after stamping: id, title, derived_by. sensitivity may be implicit (missing
   means internal); an unknown value counts as confidential. license and language join later.
-- State files in <root>/.audit/fair/: ids.csv (written by fair_stamp.py) and tombstones.csv
-  (identifiers that are gone; check_evidence.py reads both, and the git history of ids.csv).
+- State files in <root>/.audit/fair/: ids.csv (written by fair_stamp.py), tombstones.csv
+  (identifiers that are gone; check_evidence.py reads both, and the git history of ids.csv)
+  and links.csv (from_id, type, to_id: what each article and output cites).
 - A root counts as stamped once <root>/.audit/fair/ids.csv exists: missing fields are then
   errors instead of warnings.
 - New fields are appended at the end of the frontmatter with JSON-quoted values. Malformed
@@ -28,6 +29,8 @@ IDS_CSV = Path(".audit/fair/ids.csv")
 IDS_HEADER = ("id", "path", "source", "date", "sensitivity")
 TOMBS_CSV = Path(".audit/fair/tombstones.csv")
 TOMBS_HEADER = ("id", "last_path", "source", "removed", "reason")
+LINKS_CSV = Path(".audit/fair/links.csv")
+LINKS_HEADER = ("from_id", "type", "to_id")
 LEVELS = ("internal", "confidential")  # ordered: later is stricter
 DERIVED_FIXED = ("model", "human", "transcribed", "transcribed+verified")
 DERIVED_SCRIPT = re.compile(r"^script:[A-Za-z0-9_.-]+@[0-9a-f]{4,40}$|^script:[A-Za-z0-9_.-]+@unknown$")
@@ -97,6 +100,32 @@ def append(text: str, fields: dict) -> str:
         return nl.join(["---", *new, "---"]) + nl + text
     end = b[1]
     return "".join(lines[:end]) + "".join(l + nl for l in new) + "".join(lines[end:])
+
+
+def put(text: str, key: str, raw: str | None) -> str:
+    """Set a top-level field to `key: <raw>` (raw is written as given, e.g. a JSON list),
+    replacing the old line and any indented or `- ` lines under it; raw None removes the
+    field. A missing field is appended at the end of the frontmatter. Raises ValueError on
+    malformed frontmatter. Keeps the file's line endings."""
+    nl = "\r\n" if "\r\n" in text else "\n"
+    lines = text.splitlines(keepends=True)
+    b = _bounds([l.rstrip("\r\n") for l in lines])
+    if b == "malformed":
+        raise ValueError("malformed frontmatter")
+    if b is None:
+        return text if raw is None else nl.join(["---", f"{key}: {raw}", "---"]) + nl + text
+    end = b[1]
+    for i in range(1, end):
+        m = KEY_RE.match(lines[i].rstrip("\r\n"))
+        if m and m.group(1) == key:
+            j = i + 1
+            while j < end and (lines[j][:1] in (" ", "\t") or lines[j].startswith("- ")):
+                j += 1
+            new = [] if raw is None else [f"{key}: {raw}{nl}"]
+            return "".join(lines[:i] + new + lines[j:])
+    if raw is None:
+        return text
+    return "".join(lines[:end]) + f"{key}: {raw}{nl}" + "".join(lines[end:])
 
 
 def fm_lines(fields: dict) -> list[str]:

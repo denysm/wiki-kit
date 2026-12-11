@@ -7,7 +7,7 @@ Usage:
 
 ROOT is a wiki root (a hub topic or a project .wiki/). Files in scope: every .md under
 raw/, wiki/ and output/ except _index.md and hidden folders (fair_schema.py). Design:
-docs/fair-layer.md, steps 3 and 4.
+docs/fair-layer.md, steps 3, 4 and 8.
 
 id, where missing (an existing id is never overwritten; raw files first, then wiki/, then output/):
 - an export: conf:<SPACE>:<page-id> from `source: confluence:<SPACE>/pageId=<id>` (or a
@@ -37,6 +37,16 @@ back leaves the file. A moved file keeps its id, so it is never a tombstone. The
 created at the first tombstone. Commit both files: check_evidence.py reads tombstones.csv
 and the git history of ids.csv to report cited paths that were removed or moved.
 
+cites (articles and outputs; step 8): a one-line JSON list of the identifiers the file
+cites, sorted and unique, from the paths in `sources:` and from line citations in the body
+(raw/<path>.md:<N>, from the root or ../ from the file; fenced blocks skipped, as in
+check_evidence.py). Recomputed on every run, so it follows `sources:`; an empty list
+removes the field. A path that moved resolves to its id through the git history of
+ids.csv; a path in scope with no live id (missing, removed) is counted as unresolved and
+left out; a path out of scope (not a .md under raw/, wiki/, output/) is ignored. In-text
+citations stay paths. links.csv (from_id, type, to_id; type `cites`; sorted) holds the
+same links and is written with ids.csv.
+
 Exit 1 on duplicate identifiers (up to 3 examples; nothing is written), and with --check
 when a stamp run would change a file or ids.csv. --dry-run prints what would change and
 writes nothing. Several roots: identifiers shared across roots are reported as information.
@@ -46,7 +56,9 @@ from __future__ import annotations
 import argparse
 import csv
 import fnmatch
+import json
 import io
+import posixpath
 import sys
 from collections import defaultdict
 import datetime as dt
@@ -54,6 +66,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))  # sibling import under python3 -I
 import fair_schema as fs  # noqa: E402
+import check_evidence as ce  # noqa: E402
 
 ORDER = {"raw": 0, "wiki": 1, "output": 2}
 
@@ -91,6 +104,20 @@ def derived_for(rel: str, rules: list[tuple[str, str]]) -> str | None:
         if fnmatch.fnmatchcase(rel, glob):
             return value
     return None if rel.startswith("raw/") else "model"
+
+
+def cited_paths(text: str, rel: str) -> list[str]:
+    """Paths (relative to the root) a file cites: its `sources:` and its line citations."""
+    fm, body, _ = ce.split_frontmatter(text.replace("\r\n", "\n"))
+    srcs = fm.get("sources") or []
+    out = [srcs] if isinstance(srcs, str) else list(srcs)
+    fenced = ce.fenced_lines(body)
+    for i, line in enumerate(body.splitlines(), 1):
+        if i not in fenced:
+            out += [m.group(1) for m in ce.LINECITE.finditer(line)]
+    here = posixpath.dirname(rel)
+    return [posixpath.normpath(posixpath.join(here, p) if p.startswith("../") else p)
+            for p in out if p]
 
 
 def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool,
@@ -145,7 +172,8 @@ def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool,
            "derived": sum("derived_by" in a for a in changes.values()), "undecided": undecided,
            "malformed": malformed, "dups": dups, "moved": [], "local_missing": 0, "gone": 0,
            "retired": [], "revived": 0, "csv": "unchanged", "tombs": "unchanged",
-           "changed": bool(changes), "map": {}, "new_tombs": []}
+           "changed": bool(changes), "map": {}, "new_tombs": [], "cites": 0, "links": 0,
+           "unresolved": [], "links_csv": "unchanged"}
     if dups:
         return res
 
@@ -200,22 +228,66 @@ def stamp(root: Path, rules: list[tuple[str, str]], write: bool, verbose: bool,
     old_tcsv = tombs_path.read_text(encoding="utf-8") if tombs_path.is_file() else None
     if new_tcsv != old_tcsv and (all_tombs or old_tcsv is not None):
         res["tombs"] = "written" if write else "would change"
+    # cites and links.csv: articles and outputs, against the final id map (kept local rows too)
+    by_path = {r["path"]: r["id"] for r in rows}
+    past = None
+    links = set()
+    new_texts = {}
+    notes = {p: [f"{k}={v}" for k, v in add.items()] for p, add in changes.items()}
+    for p in files:
+        rel = rels[p]
+        if rel in malformed or rel.startswith("raw/"):
+            continue
+        own = fms[p].get("id") or changes.get(p, {}).get("id")
+        cited = set()
+        for c in cited_paths(texts[p], rel):
+            to = by_path.get(c)
+            if not to and fs.in_scope(Path(c)):
+                if past is None:
+                    past = fs.past_paths(root)
+                to = past.get(c) if past.get(c) in res["map"] else None
+                if not to:
+                    res["unresolved"].append(f"{rel}: {c}")
+            if to and to != own:
+                cited.add(to)
+        ids_sorted = sorted(cited)
+        text = fs.append(texts[p], changes.get(p, {}))
+        text = fs.put(text, "cites", json.dumps(ids_sorted, ensure_ascii=False) if ids_sorted else None)
+        if text != fs.append(texts[p], changes.get(p, {})):
+            res["cites"] += 1
+            notes.setdefault(p, []).append(f"cites={len(ids_sorted)}")
+        if text != texts[p]:
+            new_texts[p] = text
+        links |= {(own, "cites", t) for t in ids_sorted}
+    res["links"] = len(links)
+    res["changed"] = bool(new_texts) or bool(changes)
+    links_path = root / fs.LINKS_CSV
+    new_lcsv = csv_text([dict(zip(fs.LINKS_HEADER, l)) for l in sorted(links)], fs.LINKS_HEADER)
+    old_lcsv = links_path.read_text(encoding="utf-8") if links_path.is_file() else None
+    if new_lcsv != old_lcsv:
+        res["links_csv"] = "written" if write else "would change"
+    for p in changes:
+        new_texts.setdefault(p, fs.append(texts[p], changes[p]))
     if verbose:
-        for p, add in list(changes.items())[:20]:
-            print(f"  {'stamp' if write else 'would stamp'} {rels[p]}: " + ", ".join(f"{k}={v}" for k, v in add.items()))
-        if len(changes) > 20:
-            print(f"  … {len(changes) - 20} more")
+        items = [(p, notes[p]) for p in files if p in notes]
+        for p, what in items[:20]:
+            print(f"  {'stamp' if write else 'would stamp'} {rels[p]}: " + ", ".join(what))
+        if len(items) > 20:
+            print(f"  … {len(items) - 20} more")
         for t in res["new_tombs"]:
             print(f"  would tombstone {t['id']} ({t['last_path']}): {t['reason']}")
     if write:
-        for p, add in changes.items():
-            p.write_text(fs.append(texts[p], add), encoding="utf-8")
+        for p, text in new_texts.items():
+            p.write_text(text, encoding="utf-8")
         if res["csv"] == "written":
             ids_path.parent.mkdir(parents=True, exist_ok=True)
             ids_path.write_text(new_csv, encoding="utf-8")
         if res["tombs"] == "written":
             tombs_path.parent.mkdir(parents=True, exist_ok=True)
             tombs_path.write_text(new_tcsv, encoding="utf-8")
+        if res["links_csv"] == "written":
+            links_path.parent.mkdir(parents=True, exist_ok=True)
+            links_path.write_text(new_lcsv, encoding="utf-8")
     return res
 
 
@@ -270,6 +342,10 @@ def main() -> int:
             print(f"  … {len(r['new_tombs']) - 3} more tombstones")
         for m in r["malformed"][:3]:
             print(f"  malformed frontmatter, skipped: {m}")
+        for u in r["unresolved"][:3]:
+            print(f"  cites unresolved: {u}")
+        if len(r["unresolved"]) > 3:
+            print(f"  … {len(r['unresolved']) - 3} more unresolved")
         for u in r["undecided"][:3]:
             print(f"  derived_by undecided: {u}")
         if len(r["undecided"]) > 3:
@@ -278,8 +354,11 @@ def main() -> int:
         print(f"{root}: {r['files']} files; {verb} id {r['ids']}, derived_by {r['derived']}; "
               f"undecided {len(r['undecided'])}, malformed {len(r['malformed'])}, moved {len(r['moved'])}, "
               f"local-missing {r['local_missing']}, gone {r['gone']}, retired {len(r['retired'])}, "
-              f"revived {r['revived']}; ids.csv {r['csv']}, tombstones.csv {r['tombs']}")
-        if args.check and (r["changed"] or r["csv"] != "unchanged" or r["tombs"] != "unchanged"):
+              f"revived {r['revived']}; ids.csv {r['csv']}, tombstones.csv {r['tombs']}, "
+              f"links.csv {r['links_csv']}; cites {'updated' if write else 'to update'} in {r['cites']}, "
+              f"links {r['links']}, unresolved {len(r['unresolved'])}")
+        if args.check and (r["changed"] or r["csv"] != "unchanged" or r["tombs"] != "unchanged"
+                           or r["links_csv"] != "unchanged"):
             rc = 1
         for i in r["map"]:
             seen[i].append(str(root))
