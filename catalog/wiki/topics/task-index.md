@@ -34,6 +34,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md
@@ -672,6 +673,7 @@ Area page: [Science](area-science.md).
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md)
 - [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md](../../raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md)

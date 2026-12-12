@@ -14,6 +14,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md
   - raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md
   - raw/repos/apple-xcode-agent-tools-desk-check-2026-11-25.md
   - raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md
@@ -24,7 +25,7 @@ sources:
   - raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md
   - raw/repos/obra-superpowers-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-12-07
+updated: 2026-12-12
 tags: [catalog, area, area-writing-code-with-agents]
 confidence: medium
 volatility: hot
@@ -137,6 +138,7 @@ Neighbouring areas: [Designing something new](area-designing-something-new.md), 
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md)
 - [raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md](../../raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md)
 - [raw/repos/apple-xcode-agent-tools-desk-check-2026-11-25.md](../../raw/repos/apple-xcode-agent-tools-desk-check-2026-11-25.md)
 - [raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md](../../raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md)

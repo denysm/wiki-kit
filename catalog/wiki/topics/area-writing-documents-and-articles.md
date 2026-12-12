@@ -10,13 +10,14 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md
   - raw/repos/blader-humanizer-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
   - raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md
   - raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-12-07
+updated: 2026-12-12
 tags: [catalog, area, area-writing-documents-and-articles]
 confidence: high
 volatility: hot
@@ -62,6 +63,7 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 - [raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md)
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md)
 - [raw/repos/blader-humanizer-desk-check-2026-11-21.md](../../raw/repos/blader-humanizer-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
