@@ -1,0 +1,16 @@
+{
+  "id": "urn:denysm:wiki-kit:catalog",
+  "title": "wiki-kit catalog — public tools, libraries, skills and models with trial evidence",
+  "description": "Cards about public repositories, libraries, models and patterns judged useful in work: what is inside, how far each part was checked, and how to run it without installing.",
+  "audience": "Anyone choosing a public tool, library, skill or model for work with coding agents, documents, speech, search or science",
+  "license": "MIT",
+  "language": "en",
+  "owner": "Denys Marushchak",
+  "contact_point": "https://github.com/denysm/wiki-kit/issues",
+  "authors": [
+    "Denys Marushchak"
+  ],
+  "version": "",
+  "keywords": ["catalog", "tools", "agent-skills", "models", "desk-check"],
+  "terms_status": "draft"
+}
