@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-library, text-to-speech, apple, on-device, say]
 summary: "macOS speech output read on 2026-11-21: the say command (man page: voice, rate, output file, audio device) and AVSpeechSynthesizer with speechVoices and Personal Voice authorization (developer documentation JSON). Part of macOS; no install. The voices installed on one machine are in the trial record."
 sensitivity: internal
 id: "repos:defcddf20abc"
+derived_by: "model"
 ---
 
 # Desk check: Apple speech synthesis (macOS 27.2.1)

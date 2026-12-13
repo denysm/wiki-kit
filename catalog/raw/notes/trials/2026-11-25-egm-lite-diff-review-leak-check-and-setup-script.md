@@ -13,6 +13,7 @@ tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, eg
 summary: "egm-lite read from the clone at ef27af6 (upstream had 1 newer commit, none in skills/egm-lite), two standalone diff-review rounds across two repositories: a leak check gaining two flags, two pre-push hooks and a bash 3.2 setup script for an IDE's agent tools. Round 1: 9 findings (4 P1), 8 fixed, 1 contested. Round 2: all fixed, 2 new P2 that the fixes had caused, fixed and covered by tests. Round 2 was cut by a network error and resumed with a message."
 sensitivity: internal
 id: "notes:e5f93f0d0f06"
+derived_by: "model"
 ---
 
 # Use record: egm-lite, two diff-review rounds on a leak check, two hooks and a setup script

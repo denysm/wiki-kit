@@ -11,6 +11,7 @@ url: https://developer.apple.com/xcode/
 version: "27.2"
 sensitivity: internal
 id: "data:4b72e5d68515"
+derived_by: "script:python-mcp-client@unknown"
 ---
 
 # Parts list: Xcode 27.2 MCP tools

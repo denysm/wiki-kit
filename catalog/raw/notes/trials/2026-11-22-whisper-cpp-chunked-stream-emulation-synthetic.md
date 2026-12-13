@@ -13,6 +13,7 @@ tags: [catalog, trial, kind-cli, speech-to-text, whisper-cpp, streaming, vad, sm
 summary: "Sandbox smoke test, 2026-11-22, Apple M4 Mac mini 16 GB: the kit bench's whisper-chunks engine (whisper-cli 1.9.5, large-v3-turbo, greedy, no text context, pieces of 1 to 10 s cut in the middle of pauses, emulating whisper-stream's VAD mode) on 51.4 s of synthetic Russian speech: 6 pieces covering the whole file, WER 26.5 % against 20.7 % for the whole file at once. Pipeline check only; the owner's real recordings decide."
 sensitivity: internal
 id: "notes:3f986a54a6bf"
+derived_by: "model"
 ---
 
 # Trial: whisper-cli on pause-cut pieces (whisper-stream emulation)

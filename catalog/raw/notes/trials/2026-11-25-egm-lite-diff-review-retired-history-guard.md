@@ -13,6 +13,7 @@ tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, eg
 summary: "egm-lite read from the clone at ef27af6, four fresh-reviewer rounds on a pre-push leak-check rule written before a public repository's history rewrite: a file listing the cutoff time and hashes of dropped paths and lines, so that a clone made before the rewrite cannot push the old history back. 7, 6, 5, then 1 findings; P1s in rounds 1 to 3; round 4 passed at the P1 bar. One P1 lies outside any in-repository check and was covered by repository rules on the host and by resetting old clones first."
 sensitivity: internal
 id: "notes:f3aa99de99f6"
+derived_by: "model"
 ---
 
 # Use record: egm-lite, four diff-review rounds on a rule against a rewritten history coming back

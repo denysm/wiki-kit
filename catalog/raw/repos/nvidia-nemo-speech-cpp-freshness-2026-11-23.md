@@ -13,6 +13,7 @@ tags: [catalog, freshness, kind-cli, nemo-speech-cpp, diarization]
 summary: "Re-check on 2026-11-23 after catalog_fresh.py reported a push on 2026-11-22: no release after v0.3.0; nightly adds two commits (CUDA graphs on Jetson, speech-LLM Q2_0 and CPU MoE offload), none touching diarize; the 2026-11-22 push went to side branches. v0.3.0 already carries the diarization fix #87."
 sensitivity: internal
 id: "repos:939700746889"
+derived_by: "model"
 ---
 
 # Freshness re-check: NeMo-Speech.cpp after v0.3.0

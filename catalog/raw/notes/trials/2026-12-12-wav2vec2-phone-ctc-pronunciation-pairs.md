@@ -13,6 +13,7 @@ tags: [catalog, trial, use-record, kind-model, pronunciation, phone-recognition,
 summary: "Sandbox trial on 2026-12-12, Apple M4 Mac mini 16 GB, macOS 27.2: two Hugging Face phone-CTC models (facebook/wav2vec2-xlsr-53-espeak-cv-ft at 2c73378, Pransfrance/cmubye-phoneme-encoder at 454fa24), with target phones from espeak-ng 1.52.0, scored which of two confusable words a speaker said. xlsr-53-espeak: 87 of 100 synthetic clips right, 7 of 9 and 9 of 11 on one learner's lines; cmubye: 81 of 100, 6 of 9, 9 of 11. xlsr-53-espeak taken into use for a tutor's sounds lesson; cmubye tried, not taken."
 sensitivity: internal
 id: "notes:5836b467b292"
+derived_by: "model"
 ---
 
 # Trial: phone-CTC models scoring confusable word pairs

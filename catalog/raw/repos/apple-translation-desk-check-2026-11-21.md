@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-library, translation, apple, on-device, swift]
 summary: "Apple's on-device Translation framework read from its developer documentation (JSON endpoints) on 2026-11-21: TranslationSession from macOS 15, the installedSource:target: initializer for languages already on the device from macOS 26, LanguageAvailability for supported pairs. Part of macOS; no install. Measurements are in the trial record."
 sensitivity: internal
 id: "repos:b42c06d46d85"
+derived_by: "model"
 ---
 
 # Desk check: Apple Translation framework (macOS 27.2.1)

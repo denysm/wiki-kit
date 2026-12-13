@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-app, xcode, mcp, agent-skills, xctrace, apple, 
 summary: "Xcode 27.2 (build 27B52) read on 2026-11-25 from its own help output: xcrun mcpbridge (stdio MCP bridge, 54 tools, server xcode-tools 25464), mcp-server (headless mode, approvals, status), lldb-mcp, and run-agent (launch an agent, export 11 Apple-written skills, plugin content). Part of the Xcode app; nothing extra to install."
 sensitivity: internal
 id: "repos:1b2ea1416ee4"
+derived_by: "model"
 ---
 
 # Desk check: Xcode 27.2 agent tools

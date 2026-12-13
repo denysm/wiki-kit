@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-cli, core-audio, process-tap, system-audio, mac
 summary: "AudioTee read from a read-only clone at commit 56ac954: a Swift command-line tool that streams system or per-process output audio as raw PCM to stdout through Core Audio taps (macOS 14.2+), with include/exclude process lists, mute, mono or stereo, resampling to 16 kHz. No licence file and no licence in the README, so it is reading only. Nothing built or run."
 sensitivity: internal
 id: "repos:c48a3f572980"
+derived_by: "model"
 ---
 
 # Desk check: makeusabrew/audiotee at 56ac954

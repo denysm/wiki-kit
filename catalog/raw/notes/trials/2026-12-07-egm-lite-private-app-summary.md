@@ -13,6 +13,7 @@ tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, eg
 summary: "Totals of 29 egm-lite use records from 2026-11-26 to 2026-12-07, each a fresh-reviewer diff review of changes in the owner's private native macOS app (Swift, with Python, shell and a web page): 62 rounds, 491 findings, no round with no finding; about 2.26 million subagent tokens in the 11 records that counted them. With the first summary: 46 records, 97 rounds, 676 findings."
 sensitivity: internal
 id: "notes:1137366cc774"
+derived_by: "model"
 ---
 
 # Use record summary: egm-lite, 29 more diff reviews on a private native macOS app

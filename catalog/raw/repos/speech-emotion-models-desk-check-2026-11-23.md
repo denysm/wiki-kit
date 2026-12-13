@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-model, speech-emotion-recognition, emotion2vec,
 summary: "Three speech-emotion model families read from their Hugging Face cards, API metadata and the GigaAM README on 2026-11-23: emotion2vec+ large (9 categories, ~300M, 42526 h pseudo-labelled fine-tuning, FunASR model licence), the Odyssey 2024 MSP-Podcast WavLM-large baselines (8 categories, and arousal/dominance/valence; MIT; competition F1 0.31–0.41), and GigaAM-Emo (Russian, MIT, weights only on the authors' CDN). Start: the owner's own review of open emotion models."
 sensitivity: internal
 id: "repos:0f4acb4bfaeb"
+derived_by: "model"
 ---
 
 # Desk check: speech emotion models

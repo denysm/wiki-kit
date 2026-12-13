@@ -13,6 +13,7 @@ tags: [catalog, desk-check, kind-app, core-audio, process-tap, system-audio, mac
 summary: "AudioCap read from a read-only clone at commit 6f609e8: Apple-platform sample code that records audio from another app with the Core Audio process tap API of macOS 14.4, documented step by step in its README; BSD-2-Clause; the permission check uses private TCC functions behind a build flag. Read as the baseline for the kit's own capture helper. Nothing built or run."
 sensitivity: internal
 id: "repos:84a028fdf553"
+derived_by: "model"
 ---
 
 # Desk check: insidegui/AudioCap at 6f609e8
