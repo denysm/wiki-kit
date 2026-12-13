@@ -779,4 +779,18 @@ says "catalog: checked" "catalog ok"
 grep -q '^skip' "$t/out" && grep '^skip' "$t/out"
 has "catalog: listed in the distribution" "$e9/catalog.jsonld" '"dcat:mediaType": "text/markdown"'
 
+# catalog_index keeps FAIR stamp lines of a page on rebuild
+cat > "$t/keep.py" <<'PY'
+import sys; sys.path.insert(0, sys.argv[1])
+from catalog_index import keep_stamp
+old = '---\ntitle: "A"\nsensitivity: internal\nid: "wiki:1"\nderived_by: "model"\ncites: ["n:1"]\n---\nold\n'
+new = '---\ntitle: "A"\nsensitivity: internal\n---\nnew\n'
+out = keep_stamp(old, new)
+assert out == '---\ntitle: "A"\nsensitivity: internal\nid: "wiki:1"\nderived_by: "model"\ncites: ["n:1"]\n---\nnew\n', out
+assert keep_stamp("no front", new) == new
+print("keep ok")
+PY
+ok "catalog_index: keeps id, derived_by, cites" "$t/keep.py" "$(cd "$(dirname "$0")" && pwd)"
+says "catalog_index: keep checked" "keep ok"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

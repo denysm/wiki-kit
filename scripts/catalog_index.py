@@ -339,11 +339,27 @@ def page(title, slug_tags, summary, abstract, body_lines, cards, see_also, root_
         f"created: {created}", f"updated: {updated}",
         "tags: [" + ", ".join(["catalog", "area"] + slug_tags) + "]",
         f"confidence: {conf}", "volatility: hot", f"verified: {verified}",
-        f'summary: "{summary}"', "---", ""]
+        f'summary: "{summary}"', "sensitivity: internal", "---", ""]
     body = [f"# {title}", "", f"> {abstract}", "", MARKER, ""] + body_lines + ["", "## See Also", ""]
     body += [f"- {s}" for s in see_also] + ["", "## Sources", ""]
     body += [f"- [{s}]({root_rel}{s})" for s in srcs]
     return "\n".join(fm + body) + "\n"
+
+
+STAMP_KEYS = ("id", "derived_by", "cites")
+
+
+def keep_stamp(old: str, new: str) -> str:
+    """Carry the FAIR stamp lines (id, derived_by, cites) of the page on disk into the new text,
+    so a rebuild does not undo fair_stamp.py; fair_stamp.py then refreshes cites if sources changed."""
+    if not old.startswith("---\n") or not new.startswith("---\n"):
+        return new
+    end = old.find("\n---\n", 4)
+    kept = [l for l in old[4:end].split("\n") if l.split(":", 1)[0] in STAMP_KEYS] if end > 0 else []
+    if not kept:
+        return new
+    i = new.find("\n---\n", 4)
+    return new[:i] + "\n" + "\n".join(kept) + new[i:]
 
 
 def dual(slug: str, title: str, path: str) -> str:
@@ -527,6 +543,9 @@ def main(argv=None) -> int:
 
     pages = generate(root, schema, cards)
     topics = root / "wiki" / "topics"
+    for n in pages:
+        if (topics / n).exists():
+            pages[n] = keep_stamp((topics / n).read_text(encoding="utf-8"), pages[n])
     diffs = [n for n, t in pages.items() if not (topics / n).exists() or (topics / n).read_text(encoding="utf-8") != t]
     old = stale(topics, pages)
     if args.check:
