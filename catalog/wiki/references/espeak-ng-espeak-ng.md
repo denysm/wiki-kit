@@ -17,6 +17,7 @@ confidence: medium
 volatility: warm
 verified: 2026-12-12
 summary: "Open source speech synthesizer for more than a hundred languages and accents; its --ipa option prints the phones of a text. In use to get the target phones of a sentence for pronunciation scoring, with the en-us and en-gb variants; GPL-3.0-or-later, 26.1MB installed."
+sensitivity: internal
 ---
 
 # espeak-ng/espeak-ng

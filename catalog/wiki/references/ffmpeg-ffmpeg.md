@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 summary: "Command-line toolbox and libraries for audio and video. ffmpeg with the select and showinfo filters is in use in the kit's meeting script to extract 16 kHz audio and scene-change frames; ffprobe and ffplay are read or listed. Read at n9.1 from the GitHub mirror: the old -vsync option is gone and -fps_mode replaces it; LGPL by default, GPL only with --enable-gpl."
 verified: 2026-11-21
+sensitivity: internal
 ---
 
 # FFmpeg/FFmpeg

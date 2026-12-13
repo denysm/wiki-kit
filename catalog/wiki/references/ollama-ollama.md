@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "App and CLI that runs open models locally and serves them over HTTP on localhost port 11434. The app 0.40.16 from ollama.com is in use as the embedding server for the kit's search by meaning (serve, pull, the OpenAI-style /v1/embeddings endpoint); the other commands are read or listed. Read at v0.40.17: it checks for updates hourly, pulls models over HTTPS, and its cloud features can be switched off."
+sensitivity: internal
 ---
 
 # ollama/ollama

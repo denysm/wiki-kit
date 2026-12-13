@@ -9,6 +9,7 @@ authors: [catalog_parts.py]
 source_date: 2026-10-01
 repo: K-Dense-AI/scientific-agent-skills
 version: "2.72.0"
+sensitivity: internal
 ---
 
 # Parts list: K-Dense-AI/scientific-agent-skills 2.72.0

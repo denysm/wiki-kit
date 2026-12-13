@@ -11,6 +11,7 @@ version: "0.2.0"
 licence: Apache-2.0
 tags: [catalog, desk-check, kind-plugin, elephant-goldfish-model, egm, design-review, claude-code, skills, agents]
 summary: "Delta desk check of the v0.2.0 release against the parts read on 2026-11-21 (main at 70406c4) and the egm-lite re-read at ef27af6: personas, standards, the Claude guide and the privacy note unchanged; egm-lite and the other seven skills change only their Codex/ChatGPT preamble and add a logo field; the omp path note moved to the harness docs; a new ChatGPT-only skill egm-in-chat (same-context review); no hooks, no telemetry, no new network call. The parts in use stay in use at 0.2.0."
+sensitivity: internal
 ---
 
 # Desk check: google/elephant-goldfish-model 0.2.0

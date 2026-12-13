@@ -17,6 +17,7 @@ summary: "Six published protein language models (ProtT5-XL-UniRef50 and -BFD, Pr
 confidence: high
 volatility: hot
 verified: 2026-11-21
+sensitivity: internal
 ---
 
 # agemagician/ProtTrans

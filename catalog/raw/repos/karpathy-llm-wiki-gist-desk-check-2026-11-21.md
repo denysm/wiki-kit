@@ -11,6 +11,7 @@ version: "ac46de1"
 licence: "none stated: read only"
 tags: [catalog, desk-check, kind-pattern, llm-wiki, knowledge-base, pattern]
 summary: "The LLM Wiki gist read at its only revision ac46de1: one idea file, llm-wiki.md, describing an agent-maintained Markdown wiki with three layers, three operations, an index and a log, optional search, and Obsidian as the viewer. No licence stated. It is the pattern behind the kit's knowledge-base design, run through nvk/llm-wiki rather than an own schema."
+sensitivity: internal
 ---
 
 # Desk check: karpathy LLM Wiki gist (revision ac46de1)

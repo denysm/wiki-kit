@@ -98,6 +98,7 @@ confidence: low
 volatility: hot
 verified: 2026-12-12
 summary: "Generated entry to the catalog: one table per area, each task in the words an agent arrives with, the part to open, its status, and why a rejected part is not the answer."
+sensitivity: internal
 ---
 
 # Task index

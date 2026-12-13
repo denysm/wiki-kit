@@ -11,6 +11,7 @@ version: "1.32.0"
 licence: MIT
 tags: [catalog, desk-check, kind-runtime, onnxruntime, embeddings, inference, not-cloned]
 summary: "ONNX Runtime 1.32.0 checked from PyPI and the project's web site, not from a clone: the GitHub repository answered 404 to the API and to a plain page request on 2026-11-21. The execution-provider framework and its list; the CPU provider through Python is rejected for embeddings here, with the measured reason retold from the benchmark note."
+sensitivity: internal
 ---
 
 # Desk check: ONNX Runtime 1.32.0 (not cloned)

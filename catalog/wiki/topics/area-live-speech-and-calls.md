@@ -27,6 +27,7 @@ confidence: low
 volatility: hot
 verified: 2026-12-12
 summary: "Generated area page: cards and parts that serve live speech and calls tasks, with their status."
+sensitivity: internal
 ---
 
 # Live speech and calls

@@ -26,6 +26,7 @@ confidence: medium
 volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve search and embeddings tasks, with their status."
+sensitivity: internal
 ---
 
 # Search and embeddings

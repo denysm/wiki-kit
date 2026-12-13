@@ -11,6 +11,7 @@ version: "9.0.2"
 status: in use
 tags: [catalog, trial, use-record, kind-cli, ffmpeg, audio, frames]
 summary: "ffmpeg is in real use in the kit's script meeting2md.py: it extracts 16 kHz mono audio for a local transcriber and, on request, saves a frame each time the picture changes, with the select and showinfo filters and -fps_mode vfr; 53 frames for a 58-minute call with screen sharing. Installed version 9.0.2, checked 2026-11-21 with `--version`."
+sensitivity: internal
 ---
 
 # Use record: FFmpeg audio extraction and scene-change frames for transcripts

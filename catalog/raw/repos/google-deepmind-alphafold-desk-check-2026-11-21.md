@@ -11,6 +11,7 @@ version: "2.3.2"
 licence: Apache-2.0
 tags: [catalog, desk-check, kind-app, alphafold, protein-structure, docker, gpu, genetic-databases, science]
 summary: "AlphaFold v2.3.2 read from a read-only clone: the Docker launcher and image, the pipeline script, eleven database download scripts, the Colab notebook, the AlphaFold DB access guide, the library and docs. Code Apache 2.0, model parameters CC BY 4.0; Linux with an NVIDIA GPU and Docker; full genetic databases 556 GB to download and 2.62 TB unzipped; no network call at prediction time."
+sensitivity: internal
 ---
 
 # Desk check: google-deepmind/alphafold v2.3.2

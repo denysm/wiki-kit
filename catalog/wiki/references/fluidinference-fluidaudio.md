@@ -17,6 +17,7 @@ confidence: medium
 volatility: hot
 verified: 2026-11-21
 summary: "Swift package (no package dependencies) that runs CoreML conversions of open speech models on the Apple Neural Engine: Parakeet v3 and Ultra, streaming Nemotron and Parakeet EOU, Sortformer, LS-EEND and pyannote diarization, Silero VAD, LocalVQE echo cancellation, Supertonic-3 speech in 31 languages. Read, not built; models from Hugging Face."
+sensitivity: internal
 ---
 
 # FluidInference/FluidAudio

@@ -11,6 +11,7 @@ version: "1.16.0"
 licence: MIT
 tags: [catalog, desk-check, kind-library, faiss, vector-search, nearest-neighbours, science]
 summary: "facebookresearch/faiss v1.16.0 read from a read-only clone: the index families (flat, IVF, PQ, HNSW, scalar quantizer, graph and binary indexes, fast-scan variants), clustering, GPU support (CUDA, cuVS, Metal), the Python bindings, contrib, the C API; MIT read from LICENSE; freshness from the GitHub API; why it is the only vector store with a card."
+sensitivity: internal
 ---
 
 # Desk check: facebookresearch/faiss v1.16.0

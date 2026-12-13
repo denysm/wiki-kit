@@ -11,6 +11,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in preclinical research and animal welfare, with its status."
+sensitivity: internal
 ---
 
 # Science: Preclinical research and animal welfare

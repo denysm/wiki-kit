@@ -31,6 +31,7 @@ confidence: medium
 volatility: hot
 verified: 2026-11-23
 summary: "Generated area page: cards and parts that serve converting documents and recordings tasks, with their status."
+sensitivity: internal
 ---
 
 # Converting documents and recordings

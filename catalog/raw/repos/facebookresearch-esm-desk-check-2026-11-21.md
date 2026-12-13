@@ -11,6 +11,7 @@ version: "1.0.3"
 licence: MIT
 tags: [catalog, desk-check, kind-model, protein-language-models, embeddings, inverse-folding, variant-effects, archived]
 summary: "Evolutionary Scale Modeling read from a read-only clone of tag v1.0.3: the pretrained protein language models it loads (ESM-2 in six sizes, ESM-1b, the five ESM-1v models, ESM-MSA-1b, ESM-IF1 and the legacy ESM-1 family), the five entry scripts, the download host and the measured size of each checkpoint, and the freshness check that shows the repository archived and moved to another owner. Nothing was installed, no weights were downloaded."
+sensitivity: internal
 ---
 
 # Desk check: facebookresearch/esm v1.0.3

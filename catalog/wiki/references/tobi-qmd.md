@@ -16,6 +16,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Node CLI, SDK and MCP server for on-device hybrid search over Markdown: BM25, vectors and LLM re-ranking with three GGUF models downloaded from Hugging Face on first use, index in ~/.cache/qmd/index.sqlite. Deferred: considered once a wiki passes about 100 articles; the kit's own search.py does hybrid search meanwhile. Every part a candidate."
+sensitivity: internal
 ---
 
 # tobi/qmd

@@ -11,6 +11,7 @@ version: "1.2.0"
 licence: MIT
 tags: [catalog, desk-check, kind-library, python-docx, docx, word, converting]
 summary: "python-docx 1.2.0 read from a read-only clone at the default-branch commit e454546 (the v1.2.0 release commit): the Document entry point, paragraphs, tables, styles and comments that the kit's doc2md.py uses or could use to turn a .docx into Markdown. Pure Python, no network code found."
+sensitivity: internal
 ---
 
 # Desk check: python-openxml/python-docx 1.2.0

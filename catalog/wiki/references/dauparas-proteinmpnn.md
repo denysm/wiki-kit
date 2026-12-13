@@ -17,6 +17,7 @@ summary: "Gives a protein backbone a sequence: one entry script with five modes 
 confidence: high
 volatility: hot
 verified: 2026-11-21
+sensitivity: internal
 ---
 
 # dauparas/ProteinMPNN

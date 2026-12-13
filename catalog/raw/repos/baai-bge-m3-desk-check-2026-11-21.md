@@ -11,6 +11,7 @@ version: "5617a9f"
 licence: MIT
 tags: [catalog, desk-check, kind-model, embeddings, search, huggingface]
 summary: "bge-m3 read from its Hugging Face model card and API metadata at revision 5617a9f: a multilingual dense, sparse and multi-vector embedding model, 1024 numbers, 8192 tokens; its GGUF Q8_0 file and other quantizations; why the Q8_0 build is kept as the measured runner-up behind EmbeddingGemma 2. No weights downloaded."
+sensitivity: internal
 ---
 
 # Desk check: BAAI/bge-m3 revision 5617a9f

@@ -11,6 +11,7 @@ version: "0.40.17"
 licence: MIT
 tags: [catalog, desk-check, kind-app, ollama, embeddings, runtime, local-models]
 summary: "Ollama v0.40.17 read from a read-only clone: its commands from cmd/ and the docs, the embeddings API, what the server listens on (localhost port 11434), what the app sends outward (hourly update check, model pulls, optional cloud) and how to switch off what can be; the kit runs the app 0.40.16 from ollama.com as its embedding server."
+sensitivity: internal
 ---
 
 # Desk check: ollama/ollama v0.40.17

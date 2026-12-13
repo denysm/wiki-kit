@@ -11,6 +11,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in microscopy, medical imaging and digital pathology, with its status."
+sensitivity: internal
 ---
 
 # Science: Microscopy, medical imaging and digital pathology

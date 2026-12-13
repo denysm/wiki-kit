@@ -16,6 +16,7 @@ confidence: high
 volatility: cold
 verified: 2026-11-21
 summary: "Sample app that documents the Core Audio process tap API of macOS 14.4: tap another app's sound through a private aggregate device and an IO proc. Read as the baseline for the kit's capture helper; BSD-2-Clause; its private permission calls are not taken."
+sensitivity: internal
 ---
 
 # insidegui/AudioCap

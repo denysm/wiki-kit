@@ -11,6 +11,7 @@ version: "2.9.0"
 licence: MIT
 tags: [catalog, desk-check, kind-cli, qmd, search, bm25, embeddings, mcp]
 summary: "tobi/qmd v2.9.0 read from a read-only clone: a Node CLI (with an SDK and an MCP server) for on-device hybrid search over Markdown: BM25, vectors and LLM re-ranking with three GGUF models downloaded from Hugging Face on first use; index in ~/.cache/qmd/index.sqlite; every command, the MCP server, the Claude Code plugin manifest and its two skills; opt-in remote models; freshness; deferred by the kit."
+sensitivity: internal
 ---
 
 # Desk check: tobi/qmd v2.9.0

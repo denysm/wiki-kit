@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "A2UI: a protocol in which an agent streams UI as data and the app renders it with its own native components, with renderers for React, Angular, Lit, Flutter and SwiftUI, agent SDKs in Python, TypeScript and Dart, a CLI, a conformance suite and an eval. Read at tag cli-v0.4.0 from a clone; nothing tried yet. The libraries call no model; samples, Composer and the eval call Gemini or other hosted models and need a key."
+sensitivity: internal
 ---
 
 # a2ui-project/a2ui

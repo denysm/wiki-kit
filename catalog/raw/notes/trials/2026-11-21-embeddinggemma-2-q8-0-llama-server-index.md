@@ -11,6 +11,7 @@ version: "f9972ac"
 status: tried
 tags: [catalog, trial, kind-model, embeddings, search, llama-cpp]
 summary: "EmbeddingGemma 2 Q8_0 on llama.cpp llama-server 0.7.0 (Metal, Apple M4 Pro 24 GB), indexing 13,090 chunks: recall 0.93/0.95 vectors only, index 357 s, server peak 656 MB, 13 ms per query. Retold from the measurement note."
+sensitivity: internal
 ---
 
 # Trial record: EmbeddingGemma 2 Q8_0 on llama-server

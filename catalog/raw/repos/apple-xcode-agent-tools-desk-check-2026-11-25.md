@@ -11,6 +11,7 @@ version: "27.2"
 licence: Apple Xcode and SDK licence (proprietary)
 tags: [catalog, desk-check, kind-app, xcode, mcp, agent-skills, xctrace, apple, macos]
 summary: "Xcode 27.2 (build 27B52) read on 2026-11-25 from its own help output: xcrun mcpbridge (stdio MCP bridge, 54 tools, server xcode-tools 25464), mcp-server (headless mode, approvals, status), lldb-mcp, and run-agent (launch an agent, export 11 Apple-written skills, plugin content). Part of the Xcode app; nothing extra to install."
+sensitivity: internal
 ---
 
 # Desk check: Xcode 27.2 agent tools

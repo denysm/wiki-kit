@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Diffusion model that generates protein backbones: one inference command driven by hydra configs, thirteen worked design modes (unconditional, motif scaffolding, active site, partial diffusion, binder design, fold conditioning, cyclic, dihedral and tetrahedral oligomers, symmetric motif scaffolding), twelve guiding potentials and a secondary-structure helper. BSD per the licence file, which GitHub does not detect. Weights are not in the repository and the environment is CUDA-bound, so nothing here runs on this machine without a decision; every part is a candidate read from a clone at v1.1.0."
+sensitivity: internal
 ---
 
 # RosettaCommons/RFdiffusion

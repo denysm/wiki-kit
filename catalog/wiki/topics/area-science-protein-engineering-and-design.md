@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in protein engineering and design, with its status."
+sensitivity: internal
 ---
 
 # Science: Protein engineering and design

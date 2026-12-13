@@ -11,6 +11,7 @@ version: "2.1.1"
 licence: MIT
 tags: [catalog, desk-check, kind-cli, openspec, spec-driven-development, specifications, brownfield, skills]
 summary: "Fission-AI/OpenSpec v2.1.1 read from a read-only clone: a Node.js CLI (openspec) that keeps living, versioned specs in an openspec/ folder and installs 12 workflow skills that drive it; 23 top-level command entries and 12 skills; telemetry on by default and how to switch it off; the 2.0 move from /opsx:* commands to skills; freshness from the GitHub API; why its parts stay candidates."
+sensitivity: internal
 ---
 
 # Desk check: Fission-AI/OpenSpec v2.1.1

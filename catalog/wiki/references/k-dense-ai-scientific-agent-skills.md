@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Agent Skills collection of 177 science and research skills, plus CI that validates every SKILL.md, guards bundled scripts with contract tests and scans skills weekly with an LLM-based scanner. Skills are read one by one from a clone, never installed. The kit took the spec validation into its own checks and rejected the PR scan for its CI; 23 sampled skills (protein design, scientific databases, deepchem, markitdown) are candidates, the rest are listed in a generated parts list."
+sensitivity: internal
 ---
 
 # K-Dense-AI/scientific-agent-skills

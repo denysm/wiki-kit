@@ -11,6 +11,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in materials science, chemistry and physics, with its status."
+sensitivity: internal
 ---
 
 # Science: Materials science, chemistry and physics

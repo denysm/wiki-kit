@@ -18,6 +18,7 @@ confidence: medium
 volatility: hot
 verified: 2026-11-21
 summary: "Office suite whose soffice launcher converts office files without a window. The kit's instructions use soffice --headless --convert-to pdf to turn image-heavy slide decks into PDF before reading them (version 26.8.3 read, installed 26.8.3.1); other headless uses are read or listed. Licence: the project says MPL-2.0, the GitHub mirror shows GPL-3.0."
+sensitivity: internal
 ---
 
 # LibreOffice/core

@@ -11,6 +11,7 @@ version: "27.2.1"
 status: tried
 tags: [catalog, trial, kind-library, text-to-speech, apple, say]
 summary: "Sandbox checks of macOS speech output for an earpiece voice, 2026-11-21: in the planning session say spoke a sentence in 0.6–1.0 s with Milena (ru) and Lesya (uk), Enhanced/Premium voices were not installed, and Personal Voice was denied to an unsigned command-line program; on an Apple M4 Mac mini with macOS 27.2.1 say -v '?' listed a voice for each of ru, uk, kk, en, fr, de, es, nl and nl-BE. No cost."
+sensitivity: internal
 ---
 
 # Trial: macOS `say` — voices and speed

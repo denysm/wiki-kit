@@ -11,6 +11,7 @@ version: "ea30d66"
 licence: OpenMDW-1.1
 tags: [catalog, desk-check, kind-model, speech-to-text, streaming, multilingual, nvidia, gguf]
 summary: "Nemotron 3.5 ASR Streaming 0.6B read from its Hugging Face card and API metadata at revision ea30d66: a multilingual cache-aware streaming recogniser with punctuation, chunk sizes from 80 ms to 1.12 s, Russian and Ukrainian among 19 transcription-ready locales, FLEURS word error rates per chunk size; a q8_0 GGUF for NeMo-Speech.cpp, a .nemo for NeMo and Transformers support. No weights downloaded."
+sensitivity: internal
 ---
 
 # Desk check: nvidia/nemotron-3.5-asr-streaming-0.6b revision ea30d66

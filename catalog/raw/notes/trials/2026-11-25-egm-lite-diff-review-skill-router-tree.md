@@ -11,6 +11,7 @@ version: "0.1.1"
 status: in use
 tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, egm-lite, diff-review, python, agent-skills, routing]
 summary: "egm-lite read from the clone, one fresh-reviewer round on a change that turns a front-desk skill's flat list of method packages into a tree of divisions with a graph of handoffs, a Python map script and a CI check: 9 findings (2 P1: a crash on a Windows code page, a package that vanished from routing when its division had no parent row), all 9 fixed after the owner's triage; no second round, since the fixes were small and each was re-run by hand."
+sensitivity: internal
 ---
 
 # Use record: egm-lite, one diff-review round on a skill router turned into a tree

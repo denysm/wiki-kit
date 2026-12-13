@@ -11,6 +11,7 @@ version: "0.1.5"
 status: in use
 tags: [catalog, trial, use-record, kind-cli, markitdown, office, pdf]
 summary: "The markitdown command, installed as a uv tool, is in real use by the kit's maintainer for quick one-off conversion of Office files and PDFs to Markdown. The kit's own conversion script does not call it. Installed version 0.1.5, checked 2026-11-21 with `--version`; dates and speed are not stated."
+sensitivity: internal
 ---
 
 # Use record: markitdown command for quick Office and PDF to Markdown

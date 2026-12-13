@@ -9,6 +9,7 @@ authors: [catalog_parts.py]
 source_date: 2026-08-26
 repo: NeoLabHQ/context-engineering-kit
 version: "3.10.0"
+sensitivity: internal
 ---
 
 # Parts list: NeoLabHQ/context-engineering-kit 3.10.0

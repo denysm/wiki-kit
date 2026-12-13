@@ -11,6 +11,7 @@ version: "0.1.1"
 status: in use
 tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, comprehension, design-review]
 summary: "The comprehension persona of google/elephant-goldfish-model 0.1.1 (main at 70406c4), read from a read-only clone and not installed, was used in real work on 2026-11-21: a fresh agent in that role reviewed a tool-catalog design document and its sample card against the kit's card standard. Result: one Blocker and four Major findings; one fix pass then made the sample card pass all 29 checks. Cost: 81753 tokens."
+sensitivity: internal
 ---
 
 # Use record: Elephant-Goldfish comprehension persona, reviewing a catalog design document

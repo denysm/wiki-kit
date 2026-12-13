@@ -19,6 +19,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Google's multimodal embedding model whose 270M text backbone, as the 8-bit Ollama tag embeddinggemma-2:270m-q8_0-text, is in use for search by meaning over Markdown knowledge bases on one machine. Chosen on measured recall over bge-m3 and Qwen3-Embedding-4B; the ONNX route is rejected, the other quantizations and tags are listed."
+sensitivity: internal
 ---
 
 # google/embeddinggemma-2

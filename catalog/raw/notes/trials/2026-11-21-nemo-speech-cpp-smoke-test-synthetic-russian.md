@@ -11,6 +11,7 @@ version: "0.3.0"
 status: tried
 tags: [catalog, trial, kind-cli, speech-to-text, nemo-speech-cpp, whisper-cpp, parakeet, nemotron, smoke-test]
 summary: "Sandbox smoke test, 2026-11-21, Apple M4 Mac mini 16 GB, macOS 27.2.1: the NeMo-Speech.cpp 0.3.0 macOS Metal archive (checksum matched) ran Nemotron 3.5 q8_0 (offline and --stream) and Parakeet v3 q8_0 on 51.4 s of synthetic Russian speech with English terms, faster than real time; whisper-cli 1.9.5 large-v3-turbo ran too; whisper.cpp parakeet-cli 1.9.5 from Homebrew aborted. Pipeline check only: synthetic speech says nothing about accuracy on a real voice."
+sensitivity: internal
 ---
 
 # Trial: speech engines, smoke test on synthetic Russian speech

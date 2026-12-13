@@ -23,6 +23,7 @@ confidence: high
 volatility: hot
 verified: 2026-12-07
 summary: "Generated area page: cards and parts that serve writing documents and articles tasks, with their status."
+sensitivity: internal
 ---
 
 # Writing documents and articles

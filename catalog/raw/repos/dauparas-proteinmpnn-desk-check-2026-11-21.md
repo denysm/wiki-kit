@@ -11,6 +11,7 @@ version: "1.0.1"
 licence: MIT
 tags: [catalog, desk-check, kind-app, proteinmpnn, protein-design, sequence-design, science, protein-engineering-and-design]
 summary: "Every part of ProteinMPNN v1.0.1 read from a read-only clone: the one entry script with its five output modes, the utility module, the two model weight families shipped in the repository (four full-backbone and three CA-only checkpoints of about 6.6 MB each), nine helper scripts that build the JSONL dictionaries for fixed chains, fixed and tied positions, bias and PSSM, ten SLURM example scripts, three Colab notebooks that send the structure to Google Colab, and the bundled example inputs and outputs. Licence MIT in the file and as GitHub reports it; freshness from the GitHub API; no telemetry or outbound call in the local code path."
+sensitivity: internal
 ---
 
 # Desk check: dauparas/ProteinMPNN v1.0.1

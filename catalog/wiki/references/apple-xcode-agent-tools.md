@@ -18,6 +18,7 @@ confidence: medium
 volatility: warm
 verified: 2026-11-25
 summary: "What Xcode 27.2 offers an outside coding agent such as Claude Code: an MCP bridge with 54 tools (open, build, test, run, debug, Apple documentation search), 11 Apple-written skills to export, and xctrace for profiling. Bridge tried on a throwaway package; xctrace skill in use; the editor itself is not needed."
+sensitivity: internal
 ---
 
 # Xcode agent tools (`mcpbridge`, Apple skills, `xctrace`)

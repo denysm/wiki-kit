@@ -11,6 +11,7 @@ version: "2.5.5"
 licence: BSD-3-Clause
 tags: [catalog, desk-check, kind-library, numpy, arrays, vectors, python]
 summary: "numpy/numpy v2.5.5 read from a read-only clone: the ndarray core and the subpackages (linalg, fft, random, ma, polynomial, lib and the rest); BSD-3-Clause read from LICENSE.txt, vendored licences in wheels; freshness from the GitHub API; the one network-capable module; how the kit's search script uses it."
+sensitivity: internal
 ---
 
 # Desk check: numpy/numpy v2.5.5

@@ -11,6 +11,7 @@ version: "27.2"
 status: tried
 tags: [catalog, trial, use-record, kind-app, xcode, mcp, agent-skills, xctrace, instruments, swift, appkit, webkit]
 summary: "Xcode 27.2 on an Apple M4 Mac mini: the MCP bridge answered in 0.8 s with 54 tools; after one approval in Xcode it opened a throwaway Swift package, searched Apple's documentation and built it in 1.363 s. With the owner's yes, 5 of the 11 Apple skills went into a project and the bridge was registered with Claude Code. xctrace Time Profiler on a floating panel with a bundled web page, replaying a fictional session: app process 0.1% CPU on average, 10.0% at most, no hangs over 20.82 s."
+sensitivity: internal
 ---
 
 # Trial and use record: Xcode 27.2 agent tools

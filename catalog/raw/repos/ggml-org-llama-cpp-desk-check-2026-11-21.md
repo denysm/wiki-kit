@@ -11,6 +11,7 @@ version: "1.0.0"
 licence: MIT
 tags: [catalog, desk-check, kind-runtime, llama-cpp, ggml, embeddings, inference]
 summary: "ggml-org/llama.cpp v1.0.0 read from a read-only clone: the backends (CPU, BLAS, Metal, CUDA and the rest), the llama umbrella command and the tools (llama-server with its embeddings routes, llama-embedding, llama-bench, llama-quantize and others); freshness from the GitHub API; outbound calls and how to switch them off; why llama-server is only a reference here."
+sensitivity: internal
 ---
 
 # Desk check: ggml-org/llama.cpp v1.0.0

@@ -17,6 +17,7 @@ confidence: medium
 volatility: hot
 verified: 2026-11-21
 summary: "Microsoft's cross-platform inference engine for ONNX models, with a framework of execution providers for CPU, NVIDIA, Intel, Apple, Qualcomm and others. Checked at 1.32.0 from PyPI and the project site, not from a clone: its GitHub repository answered 404. The CPU provider through Python is rejected for local embeddings: same recall, but 1,246 s to index against 439 s on Ollama, and a peak of 6.3 GB."
+sensitivity: internal
 ---
 
 # ONNX Runtime

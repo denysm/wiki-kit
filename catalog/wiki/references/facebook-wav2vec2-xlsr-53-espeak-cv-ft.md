@@ -17,6 +17,7 @@ confidence: medium
 volatility: cold
 verified: 2026-12-12
 summary: "Multilingual wav2vec2 phone recogniser fine-tuned on Common Voice that outputs espeak-style phonetic labels, Apache-2.0. In use to tell which of two confusable words a learner said: 87 of 100 synthetic clips and 16 of 20 lines of one learner right, 0.094 s median per forward pass on CPU."
+sensitivity: internal
 ---
 
 # facebook/wav2vec2-xlsr-53-espeak-cv-ft

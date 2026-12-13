@@ -11,6 +11,7 @@ version: "0.1.1"
 licence: Apache-2.0
 tags: [catalog, desk-check, kind-plugin, elephant-goldfish-model, egm, design-review, claude-code, skills, agents]
 summary: "Every part of google/elephant-goldfish-model read from a read-only clone of main at commit 70406c4 (manifest version 0.1.1, 48 commits after the v0.1.1 release): 8 skills, 10 reviewer and orchestrator personas, 5 document standards, the shared execution instructions; no hooks, no telemetry; how a reviewer runs without the plugin; freshness from the GitHub API; the kit's real use of the comprehension persona and the standard form it took."
+sensitivity: internal
 ---
 
 # Desk check: google/elephant-goldfish-model 0.1.1

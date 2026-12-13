@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Library for similarity search and clustering of dense vectors: exact and approximate indexes (flat, inverted file, product quantizer, HNSW and more), binary indexes, k-means, CUDA, cuVS and Metal GPU indexes, Python bindings. Read at v1.16.0 (MIT). It is the only vector store in the catalog; Qdrant and Milvus get no card until a task needs a database server, and Pinecone is out. Candidate: read, not tried."
+sensitivity: internal
 ---
 
 # facebookresearch/faiss

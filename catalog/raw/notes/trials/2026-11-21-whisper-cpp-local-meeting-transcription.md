@@ -11,6 +11,7 @@ version: "1.9.5"
 status: in use
 tags: [catalog, trial, use-record, kind-cli, whisper-cpp, transcription]
 summary: "whisper-cli with the large-v3-turbo model is in real use in the kit's script meeting2md.py to transcribe recorded calls locally: 58 minutes of audio took about 2.5 minutes on an Apple M4 Pro. Installed version 1.9.5, checked 2026-11-21 with `--version`."
+sensitivity: internal
 ---
 
 # Use record: whisper.cpp whisper-cli, local transcription of meeting recordings

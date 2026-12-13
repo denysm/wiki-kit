@@ -11,6 +11,7 @@ version: "5cf2132"
 licence: Apache-2.0
 tags: [catalog, desk-check, kind-model, embeddings, search, huggingface]
 summary: "Qwen3-Embedding-4B read from its Hugging Face model card and API metadata at revision 5cf2132: a 4B text embedding model, up to 2560 numbers, 32k context, in a 0.6B, 4B, 8B series; its official GGUF files; why the Q8_0 build is rejected for this kit (nothing measurable gained, far slower). No weights downloaded."
+sensitivity: internal
 ---
 
 # Desk check: Qwen/Qwen3-Embedding-4B revision 5cf2132

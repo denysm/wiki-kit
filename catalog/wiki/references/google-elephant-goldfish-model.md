@@ -24,6 +24,7 @@ confidence: high
 volatility: hot
 verified: 2026-12-07
 summary: "Agent plugin for designing with full context and reviewing with fresh, context-free reviewer subagents: 8 skills (brainstorm, draft, staged review, review loop, resolve, codebase READMEs, drift report, a light loop for small changes), 10 reviewer personas, 5 document standards, plus a ChatGPT-only same-context skill. No hooks, no telemetry; read from a clone at v0.2.0. The comprehension persona and egm-lite are in use, the standard form is in the kit's card standard, the rest wait for a task."
+sensitivity: internal
 ---
 
 # google/elephant-goldfish-model

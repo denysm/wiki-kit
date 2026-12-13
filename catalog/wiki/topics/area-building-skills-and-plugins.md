@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve building skills and plugins tasks, with their status."
+sensitivity: internal
 ---
 
 # Building skills and plugins

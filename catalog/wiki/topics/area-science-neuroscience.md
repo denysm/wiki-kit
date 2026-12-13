@@ -11,6 +11,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in neuroscience and electrophysiology, with its status."
+sensitivity: internal
 ---
 
 # Science: Neuroscience and electrophysiology

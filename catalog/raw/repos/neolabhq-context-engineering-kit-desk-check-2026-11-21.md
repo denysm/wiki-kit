@@ -11,6 +11,7 @@ version: "3.10.0"
 licence: GPL-3.0
 tags: [catalog, desk-check, kind-skill-collection, context-engineering-kit, kaizen, claude-code, skills, gpl]
 summary: "NeoLabHQ/context-engineering-kit v3.10.0 read from a read-only clone: a GPL-3.0 Claude Code marketplace of 13 plugins (269 parts in the generated parts list, most of them copies in provider bundles). The kaizen plugin read in full (7 skills), the only hook read in its source, every plugin's README read for what it is for; which kaizen methods the kit carries in its own words, why the plugin and its text are not taken; freshness from the GitHub API."
+sensitivity: internal
 ---
 
 # Desk check: NeoLabHQ/context-engineering-kit v3.10.0

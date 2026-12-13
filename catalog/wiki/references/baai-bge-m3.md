@@ -18,6 +18,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "BAAI's multilingual embedding model (1024 numbers, 8192 tokens). Its Q8_0 GGUF was measured on the kit's question set and is the runner-up behind EmbeddingGemma 2: within one question on recall, slower to index and larger. Kept as the first challenger to re-run on a larger body; other quantizations and the sparse heads are listed."
+sensitivity: internal
 ---
 
 # BAAI/bge-m3

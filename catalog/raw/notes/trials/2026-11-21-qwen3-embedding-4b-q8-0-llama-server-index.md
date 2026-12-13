@@ -11,6 +11,7 @@ version: "5cf2132"
 status: tried
 tags: [catalog, trial, kind-model, embeddings, search, llama-cpp]
 summary: "Qwen3-Embedding-4B Q8_0 on llama.cpp llama-server 0.7.0 (Metal, Apple M4 Pro 24 GB), indexing 13,090 chunks: recall 0.95/0.98 vectors only, index 5,969 s (an upper bound), 5.0 GB, 100 ms per query. Retold from the measurement note."
+sensitivity: internal
 ---
 
 # Trial record: Qwen3-Embedding-4B Q8_0 on llama-server

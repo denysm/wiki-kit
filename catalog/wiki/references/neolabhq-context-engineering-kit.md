@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "GPL-3.0 Claude Code marketplace of 13 plugins (reflexion, review, git, tdd, sadd, ddd, sdd, kaizen, customaize-agent, docs, tech-stack, mcp, fpf); 269 parts in the generated list, most of them copies in provider bundles. Only kaizen was reviewed: five whys, PDCA and A3 are in the kit's own words, the plugin and its text are rejected (auto-triggered, GPL), four kaizen skills and the reflexion hook are candidates, everything else is listed."
+sensitivity: internal
 ---
 
 # NeoLabHQ/context-engineering-kit

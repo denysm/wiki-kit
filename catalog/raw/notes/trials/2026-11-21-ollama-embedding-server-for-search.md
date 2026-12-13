@@ -11,6 +11,7 @@ version: "0.40.16"
 status: in use
 tags: [catalog, trial, use-record, kind-app, ollama, embeddings, search]
 summary: "The Ollama app 0.40.16 from ollama.com, not Homebrew, serves the embedding model embeddinggemma-2:270m-q8_0-text for the kit's search.py and was kept always on: pull 24 s, index of both roots 442 s, whole query 0.183 s with vectors. Retold from the measurement note."
+sensitivity: internal
 ---
 
 # Use record: Ollama app as the local embedding server

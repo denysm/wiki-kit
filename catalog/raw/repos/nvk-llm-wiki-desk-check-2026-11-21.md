@@ -11,6 +11,7 @@ version: "1.0.0"
 licence: MIT
 tags: [catalog, desk-check, kind-plugin, llm-wiki, claude-code, knowledge-base, wiki]
 summary: "Every part of nvk/llm-wiki v1.0.0 read from a read-only clone: 28 commands and the wiki-manager skill of the Claude Code plugin, six skill ports for Codex, OpenCode, DeepSeek Harness and small models, the Codex session hooks, and the bundled llm-wiki CLI; outbound calls, freshness from the GitHub API, which parts the kit uses and why this engine was chosen."
+sensitivity: internal
 ---
 
 # Desk check: nvk/llm-wiki v1.0.0

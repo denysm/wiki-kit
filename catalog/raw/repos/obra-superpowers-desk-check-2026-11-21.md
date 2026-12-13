@@ -11,6 +11,7 @@ version: "7.0.2"
 licence: MIT
 tags: [catalog, desk-check, kind-plugin, superpowers, claude-code, skills]
 summary: "Every part of obra/superpowers v7.0.2 read from a read-only clone: 15 skills, one SessionStart hook with its ports to other harnesses, no commands or agents folders; the brainstorming visual companion and its telemetry; freshness from the GitHub API; which techniques this kit took into its own rules; the Tried log."
+sensitivity: internal
 ---
 
 # Desk check: obra/superpowers v7.0.2

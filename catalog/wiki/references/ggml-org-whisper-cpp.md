@@ -19,6 +19,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "C/C++ port of the Whisper speech-to-text model with command-line tools. whisper-cli with the large-v3-turbo model is in use in the kit's meeting-recording script for local transcription; the server, stream, quantize, bench and VAD tools are read, the example programs listed. The tools make no network call; models are downloaded from a model hub by a script."
+sensitivity: internal
 ---
 
 # ggml-org/whisper.cpp

@@ -7,6 +7,7 @@ tags: [catalog, measurements, embeddings, search]
 summary: "Retold measurements behind the search-and-embeddings cards: recall of words, vectors and both on a fixed question set; EmbeddingGemma 2, bge-m3 and Qwen3-Embedding-4B on llama.cpp llama-server; Ollama and ONNX Runtime as runtimes; numpy scoring; the choice of EmbeddingGemma 2 through Ollama."
 authors: [wiki-kit maintainer, Claude Code]
 source_date: 2026-11-14
+sensitivity: internal
 ---
 
 # Measurements: local embedding models and runtimes

@@ -16,6 +16,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Tauri desktop app that builds an LLM-maintained knowledge base from documents: two-step ingest, document parsing, chat with citations, optional vector search, a knowledge graph, deep research, review and lint, a web clipper, a local HTTP API and an MCP server. Rejected for work data: its own API keys send data past the organisation's model account. Its source already has Claude Code CLI and Ollama providers, so the revisit condition is due for the owner's review."
+sensitivity: internal
 ---
 
 # nashsu/llm_wiki

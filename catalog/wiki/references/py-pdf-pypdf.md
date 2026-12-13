@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Pure-Python PDF library: text and metadata extraction, splitting, merging, cropping, encryption. Version 7.1.1 runs in the kit's doc2md.py through uv run --with, with no install, to extract page text into Markdown; the writer, images and forms are read or listed. Licence BSD-3-Clause read from the file; one optional external binary."
+sensitivity: internal
 ---
 
 # py-pdf/pypdf

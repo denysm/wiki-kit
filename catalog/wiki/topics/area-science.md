@@ -20,6 +20,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: the science sections, each a page of parts across tools."
+sensitivity: internal
 ---
 
 # Science

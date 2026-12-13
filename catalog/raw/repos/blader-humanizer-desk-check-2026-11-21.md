@@ -11,6 +11,7 @@ version: "4.0.0"
 licence: MIT
 tags: [catalog, desk-check, kind-plugin, humanizer, skills, writing, editing, ai-tells]
 summary: "Every part of blader/humanizer v4.0.0 read from a read-only clone: one skill (SKILL.md, 26 numbered patterns of machine-written prose in six sections, a work process, a voice rule and a file mode), plugin manifests for Claude Code, Cursor and pi, no hooks, commands or agents folders, no outbound calls. Freshness from the GitHub API; which part of it the kit took into its own words and which it did not."
+sensitivity: internal
 ---
 
 # Desk check: blader/humanizer v4.0.0

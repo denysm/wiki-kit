@@ -11,6 +11,7 @@ version: "f9972ac"
 status: in use
 tags: [catalog, trial, use-record, kind-model, embeddings, search, ollama]
 summary: "EmbeddingGemma 2 as the Ollama tag embeddinggemma-2:270m-q8_0-text is in real use as the embedding model of the kit's search.py: chosen on recall measured on 44 questions, indexed two knowledge-base roots in 442 s, and kept always on. Facts retold from raw/notes/2026-11-21-measurements-local-embeddings.md."
+sensitivity: internal
 ---
 
 # Use record: EmbeddingGemma 2 through Ollama, search by meaning

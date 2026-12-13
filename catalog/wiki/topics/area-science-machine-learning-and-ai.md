@@ -14,6 +14,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in machine learning and ai, with its status."
+sensitivity: internal
 ---
 
 # Science: Machine learning and AI

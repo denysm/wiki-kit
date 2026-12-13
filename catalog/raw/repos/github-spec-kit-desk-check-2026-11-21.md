@@ -11,6 +11,7 @@ version: "1.4.3"
 licence: MIT
 tags: [catalog, desk-check, kind-cli, spec-kit, specify-cli, spec-driven-development, specifications, rejected]
 summary: "github/spec-kit v1.4.3 read from a read-only clone: the Python Specify CLI (specify) that sets a project up for spec-driven development with agent commands for many coding agents, plus bundled extensions, presets, workflows and bundles; 12 top-level commands, 9 core agent commands, 7 extensions, 4 presets, 3 workflows, 2 bundles; no telemetry found; freshness from the GitHub API; why every part is rejected here and when to revisit."
+sensitivity: internal
 ---
 
 # Desk check: github/spec-kit v1.4.3

@@ -11,6 +11,7 @@ version: "8584f0d"
 licence: none
 tags: [catalog, desk-check, kind-plugin, claude-code-kit, claude-code, skills, llm-wiki]
 summary: "ygavrilov/claude-code-kit at commit 8584f0d read from a read-only clone: one Claude Code plugin with five skills (skill, agent and plugin authoring assistants, an LLM wiki skill and a wiki operations skill) and a maintainer pre-commit git hook. No licence file, so nothing may be copied. Read as a reference: a simple wiki skill close to the Karpathy pattern and a source of conventions for skills and plugins."
+sensitivity: internal
 ---
 
 # Desk check: ygavrilov/claude-code-kit 8584f0d

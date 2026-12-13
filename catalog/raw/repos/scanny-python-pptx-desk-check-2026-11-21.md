@@ -11,6 +11,7 @@ version: "1.0.2"
 licence: MIT
 tags: [catalog, desk-check, kind-library, python-pptx, pptx, powerpoint, converting]
 summary: "python-pptx 1.0.2 read from a read-only clone at the default-branch commit 278b47b: the Presentation entry point, slides, notes, shapes, text and table modules the kit's doc2md.py uses to turn a .pptx into Markdown, and the modules it does not use (charts, fills, media). Pure Python, no network code found."
+sensitivity: internal
 ---
 
 # Desk check: scanny/python-pptx 1.0.2

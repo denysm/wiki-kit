@@ -16,6 +16,7 @@ confidence: low
 volatility: warm
 verified: 2026-11-23
 summary: "Sber's Conformer speech models for Russian (MIT): GigaAM-Emo for emotion and the GigaAM-v3 recognisers. Read from the README and the package; not run here. GigaAM-Emo's weights come only from the authors' CDN: check its certificate before every download and always the pinned MD5."
+sensitivity: internal
 ---
 
 # salute-developers/GigaAM

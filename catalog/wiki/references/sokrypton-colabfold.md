@@ -17,6 +17,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Python CLI and Colab notebooks for protein structure prediction with AlphaFold2 and fast MMseqs2 MSAs. By default colabfold_batch sends the query sequences to the public MSA server at api.colabfold.com; the local route (940GB of databases, colabfold_search, then colabfold_batch on A3M input) keeps them on the machine. Desk-checked at v1.6.3, nothing tried: commands and main notebooks are candidates, the old search script is rejected, minor notebooks are listed."
+sensitivity: internal
 ---
 
 # sokrypton/ColabFold

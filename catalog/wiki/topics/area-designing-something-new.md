@@ -26,6 +26,7 @@ confidence: high
 volatility: hot
 verified: 2026-12-07
 summary: "Generated area page: cards and parts that serve designing something new tasks, with their status."
+sensitivity: internal
 ---
 
 # Designing something new

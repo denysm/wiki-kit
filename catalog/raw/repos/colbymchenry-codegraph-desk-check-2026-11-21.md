@@ -11,6 +11,7 @@ version: "1.6.4"
 licence: MIT
 tags: [catalog, desk-check, kind-cli, codegraph, mcp, code-navigation, claude-code]
 summary: "colbymchenry/codegraph v1.6.4 read from a read-only clone: a CLI that indexes a code repository into a local SQLite graph and serves it to coding agents over MCP, plus an optional Claude Code UserPromptSubmit hook. Every command read from the CLI reference and its option definitions; the installer's targets and locations, the prompt hook, telemetry, the update check and the beta signup read in the source; freshness from the GitHub API; how it is used here (MCP server per repository at 1.6.2, telemetry off, never user-wide)."
+sensitivity: internal
 ---
 
 # Desk check: colbymchenry/codegraph v1.6.4

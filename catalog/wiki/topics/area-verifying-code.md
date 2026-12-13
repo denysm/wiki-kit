@@ -10,6 +10,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve verifying code tasks, with their status."
+sensitivity: internal
 ---
 
 # Verifying code

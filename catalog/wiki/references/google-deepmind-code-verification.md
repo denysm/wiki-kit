@@ -16,6 +16,7 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 summary: "Lean project of AI-generated proofs that the compiled AArch64 machine code of libsignal meets security properties under a symbolic and a computational model, with a reusable arm64 verification engine, a comparator check, a tiered trusted-base audit and a reviewers' site. Read at commit 8c8d371 (no releases) from a clone, not built: a full check takes hours and up to 34 GiB of RAM. The proof libraries and audits are references for how AI-written proofs are trusted; the engine is a candidate."
+sensitivity: internal
 ---
 
 # google-deepmind/code-verification
