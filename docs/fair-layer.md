@@ -164,6 +164,8 @@ Built: `check_evidence.py`; tests in `scripts/test_fair.sh`. Builder calls made 
 
 ## Rollout [owner]
 
+Step-by-step runbook for an existing wiki, usable as an agent brief: `docs/fair-rollout.md`.
+
 1. The kit: steps above, each pushed after `leak_check.py`.
 2. One small hub topic as the pilot: stamp, fix what `check_evidence.py --strict` flags, commit the state files.
 3. The other hub topics, then the project wikis in their own repositories.
