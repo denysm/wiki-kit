@@ -17,6 +17,10 @@ confidence: medium
 volatility: warm
 verified: 2026-12-12
 summary: "Kokoro-82M, an 82-million-parameter open text-to-speech model under Apache-2.0, run as an MLX bf16 conversion through mlx-audio on Apple Silicon. Its one French voice, ff_siwis, spoke 8 tutor sentences with 2.2% WER (a digit-format miss only), real-time factor 0.055 warm, 327 MB. Tried for French; nobody has listened to it yet."
+id: "wiki:7af8a486399a"
+derived_by: "model"
+cites: ["notes:fea1061a4eb3", "repos:339aa7136ba4"]
+sensitivity: internal
 ---
 
 # hexgrad/Kokoro-82M

@@ -27,7 +27,7 @@ summary: "Agent plugin for designing with full context and reviewing with fresh,
 sensitivity: internal
 id: "wiki:e3a1cc956675"
 derived_by: "model"
-cites: ["notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "repos:0c1702096504", "repos:53dbd869cac5"]
+cites: ["notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "repos:0c1702096504", "repos:53dbd869cac5"]
 ---
 
 # google/elephant-goldfish-model

@@ -31,6 +31,8 @@ notes:f3aa99de99f6,raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-hist
 notes:78e5cbff5620,raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md,session,2026-11-25,internal
 notes:33f6e8b01384,raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md,session,2026-11-25,internal
 notes:1137366cc774,raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md,session,2026-12-07,internal
+notes:fa0c46b4304f,raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md,session,2026-12-12,internal
+notes:fea1061a4eb3,raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md,session,2026-12-12,internal
 notes:5836b467b292,raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md,session,2026-12-12,internal
 repos:4c464fbb4897,raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md,https://github.com/a2ui-project/a2ui/tree/cli-v0.4.0,2026-11-17,internal
 repos:3af09b4b2cc8,raw/repos/agemagician-prottrans-desk-check-2026-11-21.md,https://github.com/agemagician/ProtTrans/tree/1.0,2021-03-24,internal
@@ -57,6 +59,7 @@ repos:9cfb6701e4fb,raw/repos/google-deepmind-code-verification-desk-check-2026-1
 repos:53dbd869cac5,raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md,https://github.com/google/elephant-goldfish-model/tree/70406c4d22cc7ea8299637c2c5b44625c48b3f08,2026-11-17,internal
 repos:0c1702096504,raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md,https://github.com/google/elephant-goldfish-model/tree/v0.2.0,2026-12-04,internal
 repos:a14f50b9a3e2,raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md,https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e,2026-10-28,internal
+repos:339aa7136ba4,raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md,https://huggingface.co/hexgrad/Kokoro-82M,2025-12-02,internal
 repos:84a028fdf553,raw/repos/insidegui-audiocap-desk-check-2026-11-21.md,https://github.com/insidegui/AudioCap/tree/6f609e8,2025-08-07,internal
 repos:5788a69dbd6e,raw/repos/k-dense-ai-scientific-agent-skills-desk-check-2026-11-21.md,https://github.com/K-Dense-AI/scientific-agent-skills/tree/v2.72.0,2026-10-01,internal
 repos:fbdca951f54e,raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md,https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f/ac46de1ad27f92b28ac95459c782c07f6b8c964a,2026-04-04,internal
@@ -89,7 +92,7 @@ repos:748fe071202d,raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md,
 wiki:e7c9765435a5,wiki/references/3loi-ser-odyssey-baseline-wavlm.md,,2026-11-23,internal
 wiki:a1e8076ae2a9,wiki/references/a2ui-project-a2ui.md,,2026-11-21,internal
 wiki:ec787f9b444b,wiki/references/agemagician-prottrans.md,,2026-11-21,internal
-wiki:4cc67bb00d41,wiki/references/apple-speech-synthesis.md,,2026-11-21,internal
+wiki:4cc67bb00d41,wiki/references/apple-speech-synthesis.md,,2026-12-12,internal
 wiki:0e01f04784b0,wiki/references/apple-translation.md,,2026-11-21,internal
 wiki:f3a741d8f2d9,wiki/references/apple-xcode-agent-tools.md,,2026-11-25,internal
 wiki:00aff48a0748,wiki/references/baai-bge-m3.md,,2026-11-21,internal
@@ -103,14 +106,15 @@ wiki:0e46c082fc36,wiki/references/facebookresearch-esm.md,,2026-11-21,internal
 wiki:a3c95ac2cc1a,wiki/references/facebookresearch-faiss.md,,2026-11-21,internal
 wiki:04d75f02052a,wiki/references/ffmpeg-ffmpeg.md,,2026-11-21,internal
 wiki:bab1e68382e2,wiki/references/fission-ai-openspec.md,,2026-11-21,internal
-wiki:8262c754f001,wiki/references/fluidinference-fluidaudio.md,,2026-11-21,internal
+wiki:8262c754f001,wiki/references/fluidinference-fluidaudio.md,,2026-12-12,internal
 wiki:af7754af5d54,wiki/references/ggml-org-llama-cpp.md,,2026-11-21,internal
 wiki:91681ef1f34f,wiki/references/ggml-org-whisper-cpp.md,,2026-11-24,internal
 wiki:8c4d2bd891b8,wiki/references/github-spec-kit.md,,2026-11-21,internal
 wiki:5db2277a63b8,wiki/references/google-deepmind-alphafold.md,,2026-11-21,internal
 wiki:1ba55ba60c87,wiki/references/google-deepmind-code-verification.md,,2026-11-21,internal
-wiki:e3a1cc956675,wiki/references/google-elephant-goldfish-model.md,,2026-12-07,internal
+wiki:e3a1cc956675,wiki/references/google-elephant-goldfish-model.md,,2026-12-12,internal
 wiki:6d142fe0d897,wiki/references/google-embeddinggemma-2.md,,2026-11-21,internal
+wiki:7af8a486399a,wiki/references/hexgrad-kokoro-82m.md,,2026-12-12,internal
 wiki:238d45e8fa47,wiki/references/insidegui-audiocap.md,,2026-11-21,internal
 wiki:13a17693c8f0,wiki/references/k-dense-ai-scientific-agent-skills.md,,2026-11-21,internal
 wiki:471e1470f6fa,wiki/references/karpathy-llm-wiki-gist.md,,2026-11-21,internal
@@ -121,7 +125,7 @@ wiki:9a95f4388c79,wiki/references/nashsu-llm-wiki.md,,2026-11-21,internal
 wiki:75992557a3b3,wiki/references/neolabhq-context-engineering-kit.md,,2026-11-21,internal
 wiki:0b49872fee18,wiki/references/numpy-numpy.md,,2026-11-21,internal
 wiki:a1e534bf46ce,wiki/references/nvidia-bionemo-bionemo-recipes.md,,2026-11-21,internal
-wiki:0af6ab842d72,wiki/references/nvidia-nemo-speech-cpp.md,,2026-11-23,internal
+wiki:0af6ab842d72,wiki/references/nvidia-nemo-speech-cpp.md,,2026-12-12,internal
 wiki:10f09a08a772,wiki/references/nvidia-nemotron-3-5-asr-streaming-0-6b.md,,2026-11-21,internal
 wiki:d59b58f97a74,wiki/references/nvidia-parakeet-tdt-0-6b-v3.md,,2026-11-21,internal
 wiki:cba584545ae5,wiki/references/nvk-llm-wiki.md,,2026-11-21,internal
@@ -141,8 +145,8 @@ wiki:d530b6aeb2c4,wiki/references/tobi-qmd.md,,2026-11-21,internal
 wiki:b43878e680f8,wiki/references/ygavrilov-claude-code-kit.md,,2026-11-21,internal
 wiki:83a9c244f0cf,wiki/topics/area-building-interfaces-for-agents.md,,2026-11-21,internal
 wiki:9235e3def638,wiki/topics/area-building-skills-and-plugins.md,,2026-11-21,internal
-wiki:7783948501b5,wiki/topics/area-converting-documents-and-recordings.md,,2026-11-24,internal
-wiki:4e1d08f7b65e,wiki/topics/area-designing-something-new.md,,2026-12-07,internal
+wiki:7783948501b5,wiki/topics/area-converting-documents-and-recordings.md,,2026-12-12,internal
+wiki:4e1d08f7b65e,wiki/topics/area-designing-something-new.md,,2026-12-12,internal
 wiki:31d00c5c152f,wiki/topics/area-knowledge-bases.md,,2026-11-21,internal
 wiki:d1db6a07041d,wiki/topics/area-learning-languages.md,,2026-12-12,internal
 wiki:10fc83afcda7,wiki/topics/area-live-speech-and-calls.md,,2026-12-12,internal
@@ -169,6 +173,6 @@ wiki:bbcea11491ad,wiki/topics/area-science-scientific-databases.md,,2026-11-21,i
 wiki:7b8a973345bf,wiki/topics/area-science.md,,2026-11-21,internal
 wiki:021e58d11a5f,wiki/topics/area-search-and-embeddings.md,,2026-11-21,internal
 wiki:01be2fcb64e2,wiki/topics/area-verifying-code.md,,2026-11-21,internal
-wiki:76164ea57058,wiki/topics/area-writing-code-with-agents.md,,2026-12-07,internal
-wiki:1c9767181656,wiki/topics/area-writing-documents-and-articles.md,,2026-12-07,internal
+wiki:76164ea57058,wiki/topics/area-writing-code-with-agents.md,,2026-12-12,internal
+wiki:1c9767181656,wiki/topics/area-writing-documents-and-articles.md,,2026-12-12,internal
 wiki:217651ae8ee1,wiki/topics/task-index.md,,2026-12-12,internal

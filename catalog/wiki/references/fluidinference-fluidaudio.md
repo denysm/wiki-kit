@@ -20,7 +20,7 @@ summary: "Swift package (no package dependencies) that runs CoreML conversions o
 sensitivity: internal
 id: "wiki:8262c754f001"
 derived_by: "model"
-cites: ["repos:d8632fe47692"]
+cites: ["notes:fea1061a4eb3", "repos:d8632fe47692"]
 ---
 
 # FluidInference/FluidAudio

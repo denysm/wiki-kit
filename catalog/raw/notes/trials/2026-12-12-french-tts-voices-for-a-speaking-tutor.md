@@ -11,6 +11,9 @@ version: "a71e4d3"
 status: tried
 tags: [catalog, trial, kind-model, text-to-speech, french, kokoro, mlx-audio, magpietts, supertonic, say, language-learning]
 summary: "Sandbox trial on 2026-12-12, Apple M4 Mac mini, macOS 27.2: four local ways to speak French, files only, nothing played, 8 tutor-style sentences (90 words). Whisper large-v3-turbo scored every engine at 2.2% WER (2 of 90 words), the same one digit-format miss, so intelligibility did not separate them. Warm real-time factor: Kokoro-82M ff_siwis 0.055, Supertonic-3 about 0.04 per process, say 0.13 to 0.23, NeMo-Speech.cpp Magpie 0.89 per process. Nobody listened; naturalness is unjudged. All four tried."
+id: "notes:fea1061a4eb3"
+derived_by: "model"
+sensitivity: internal
 ---
 
 # Trial: four local French voices for a second-language speaking tutor

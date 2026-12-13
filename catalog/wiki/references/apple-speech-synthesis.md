@@ -21,7 +21,7 @@ summary: "macOS speech output: the say command and AVSpeechSynthesizer. say spea
 sensitivity: internal
 id: "wiki:4cc67bb00d41"
 derived_by: "model"
-cites: ["notes:211f5d628840", "repos:defcddf20abc"]
+cites: ["notes:211f5d628840", "notes:fea1061a4eb3", "repos:defcddf20abc"]
 ---
 
 # Apple speech synthesis (`say`, `AVSpeechSynthesizer`)

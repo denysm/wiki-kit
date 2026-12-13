@@ -22,7 +22,7 @@ summary: "NVIDIA's native C++ runtime for its speech models on ggml (Metal on Ap
 sensitivity: internal
 id: "wiki:0af6ab842d72"
 derived_by: "model"
-cites: ["notes:67c655087527", "repos:00cdf11c0097", "repos:939700746889"]
+cites: ["notes:67c655087527", "notes:fea1061a4eb3", "repos:00cdf11c0097", "repos:939700746889"]
 ---
 
 # NVIDIA/NeMo-Speech.cpp

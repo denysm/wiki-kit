@@ -11,6 +11,9 @@ version: "a71e4d3"
 licence: Apache-2.0
 tags: [catalog, desk-check, kind-model, text-to-speech, kokoro, mlx-audio, multilingual, french, local]
 summary: "Kokoro-82M, an 82-million-parameter open text-to-speech model, read from its Hugging Face card, its voice table and the local snapshot of the MLX bf16 conversion (mlx-community/Kokoro-82M-bf16, revision a71e4d3), under Apache-2.0. It ships one French voice, ff_siwis, trained on under 11 hours; run through mlx-audio 0.6.10 with the language code f."
+id: "repos:339aa7136ba4"
+derived_by: "model"
+sensitivity: internal
 ---
 
 # Desk check: hexgrad/Kokoro-82M, MLX bf16 conversion at revision a71e4d3

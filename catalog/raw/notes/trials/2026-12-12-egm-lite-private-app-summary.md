@@ -11,6 +11,9 @@ version: "0.2.0"
 status: in use
 tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, egm-lite, diff-review, swift, python, shell, summary]
 summary: "Totals of 16 egm-lite use records from 2026-12-08 to 2026-12-12, each a fresh-reviewer diff review of changes in the owner's private native macOS app: 27 rounds, 150 findings in the 23 rounds that state a count, at least 21 of them P1, no P0 and no round with no finding."
+id: "notes:fa0c46b4304f"
+derived_by: "model"
+sensitivity: internal
 ---
 
 # Use record summary: egm-lite, 16 more diff reviews on a private native macOS app
