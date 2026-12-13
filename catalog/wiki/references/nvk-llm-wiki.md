@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Claude Code plugin that runs agent-maintained Markdown knowledge bases: 28 commands (ingest, compile, query, lint, research, lessons, sessions, specialists and more), the wiki-manager skill, ports for Codex, OpenCode and DeepSeek Harness, Codex-only session hooks, and a local deterministic CLI. The kit's engine, installed pinned at 1.0.0 and unforked; nine parts and the CLI in use, the rest candidates."
 sensitivity: internal
+id: "wiki:cba584545ae5"
+derived_by: "model"
+cites: ["notes:0625ce258b81", "repos:66bdeb5db8f3"]
 ---
 
 # nvk/llm-wiki

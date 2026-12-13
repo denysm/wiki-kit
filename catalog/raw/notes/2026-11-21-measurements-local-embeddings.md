@@ -8,6 +8,8 @@ summary: "Retold measurements behind the search-and-embeddings cards: recall of 
 authors: [wiki-kit maintainer, Claude Code]
 source_date: 2026-11-14
 sensitivity: internal
+id: "notes:096f4f43cef3"
+derived_by: "model"
 ---
 
 # Measurements: local embedding models and runtimes

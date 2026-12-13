@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-library, pypdf, converting]
 summary: "pypdf runs inside the kit's doc2md.py through uv run --with, with no install, to turn a PDF into Markdown with one section per page. Version read 7.1.1; the version uv resolved on each run was not recorded. Cost not measured."
 sensitivity: internal
+id: "notes:ee40149b2b75"
+derived_by: "model"
 ---
 
 # Use record: pypdf, page text to Markdown

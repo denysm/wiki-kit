@@ -12,6 +12,8 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-library, bionemo, transformer-engine, protein-language-models, genomic-models, fsdp, fp8, sparse-autoencoders]
 summary: "Every part of NVIDIA-BioNeMo/bionemo-recipes v3.0.0 read from a read-only clone: 13 recipe folders, 7 model packages, the sparse-autoencoder library and its 3 recipes; licences of code and weights; the redirect from NVIDIA/bionemo-framework; outbound calls (Weights & Biases, Hugging Face Hub, NGC, an LLM API in one optional step) and how to switch them off; the dev container that mounts host secrets."
 sensitivity: internal
+id: "repos:29a020ef5bf1"
+derived_by: "model"
 ---
 
 # Desk check: NVIDIA-BioNeMo/bionemo-recipes v3.0.0

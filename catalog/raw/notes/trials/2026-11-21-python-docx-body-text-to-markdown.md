@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-library, python-docx, converting]
 summary: "python-docx runs inside the kit's doc2md.py through uv run --with, with no install, to turn a .docx into Markdown: headings, list items, paragraphs and tables in body order. Version read 1.2.0; the version uv resolved on each run was not recorded. Cost not measured."
 sensitivity: internal
+id: "notes:37b0408c5ffa"
+derived_by: "model"
 ---
 
 # Use record: python-docx, document body to Markdown

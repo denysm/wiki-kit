@@ -12,6 +12,7 @@ licence: MIT
 tags: [catalog, desk-check, kind-model, vad, voice-activity-detection, onnx, local]
 summary: "Silero VAD v6.2.3 read through the GitHub API (README, release notes, file tree): a small voice activity detector, MIT, no telemetry, under 1 ms per 30 ms chunk on one CPU thread, 8 and 16 kHz; ONNX and JIT files of about 1.2 to 2.8 MB. The same model is built into whisper.cpp, NeMo-Speech.cpp and FluidAudio. Nothing run."
 sensitivity: internal
+id: "repos:47014295e3d9"
 ---
 
 # Desk check: snakers4/silero-vad v6.2.3

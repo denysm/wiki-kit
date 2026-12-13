@@ -19,6 +19,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Python's array library: the N-dimensional array and its functions, plus linear algebra, FFT, random numbers, masked arrays and polynomials. Read at v2.5.5 (BSD-3-Clause). The core is in use: it scores embedding vectors in the kit's search script, in blocks of 65,536, at 0.123 s for 100,000 synthetic vectors. The other modules are read or listed."
 sensitivity: internal
+id: "wiki:0b49872fee18"
+derived_by: "model"
+cites: ["notes:096f4f43cef3", "notes:7386223a17b1", "repos:a580db796bb4"]
 ---
 
 # numpy/numpy

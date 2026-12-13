@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Protein language models from Facebook AI Research with the Python library that loads them: ESM-2 in six sizes for sequence embeddings and contacts, the five ESM-1v models for variant effects, the MSA Transformer for alignments, and ESM-IF1 for fixed-backbone sequence design. The repository is archived and now sits under another owner; the weights are still served from the publisher's download host. Nineteen parts read or listed, nothing tried yet."
 sensitivity: internal
+id: "wiki:0e46c082fc36"
+derived_by: "model"
+cites: ["repos:a4b14dfdda82"]
 ---
 
 # facebookresearch/esm

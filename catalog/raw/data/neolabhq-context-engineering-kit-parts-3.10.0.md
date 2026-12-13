@@ -10,6 +10,8 @@ source_date: 2026-08-26
 repo: NeoLabHQ/context-engineering-kit
 version: "3.10.0"
 sensitivity: internal
+id: "data:e63e43a5a4bf"
+derived_by: "script:catalog_parts@unknown"
 ---
 
 # Parts list: NeoLabHQ/context-engineering-kit 3.10.0

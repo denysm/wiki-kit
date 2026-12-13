@@ -12,6 +12,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in multi-omics and systems biology, with its status."
 sensitivity: internal
+id: "wiki:03798bd92327"
+derived_by: "model"
+cites: ["data:aa02d090d437", "repos:5788a69dbd6e"]
 ---
 
 # Science: Multi-omics and systems biology

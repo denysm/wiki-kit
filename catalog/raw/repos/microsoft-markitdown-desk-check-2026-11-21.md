@@ -12,6 +12,8 @@ licence: MIT
 tags: [catalog, desk-check, kind-cli, markitdown, markdown, office, pdf, conversion]
 summary: "The command, converters, extras, plugin mechanism, MCP server package and outbound calls of markitdown v0.1.9 read from a read-only clone: one markitdown command and Python API converting Office files, PDF, images, audio, HTML, YouTube links and more to Markdown; speech transcription, YouTube transcripts, two Azure document services and LLM image description call outside services and are off unless used. Freshness from the GitHub API; the kit's script does not call it."
 sensitivity: internal
+id: "repos:25aea4576cfa"
+derived_by: "model"
 ---
 
 # Desk check: microsoft/markitdown v0.1.9

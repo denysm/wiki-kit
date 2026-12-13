@@ -20,6 +20,9 @@ volatility: hot
 verified: 2026-11-23
 summary: "NVIDIA's native C++ runtime for its speech models on ggml (Metal on Apple Silicon): streaming recognition with Nemotron 3.5 and Parakeet v3, diarization, translation and synthesis, as a CLI, a local server and a stable C SDK that a native app can link. Read, not run; models come from Hugging Face under their own licences."
 sensitivity: internal
+id: "wiki:0af6ab842d72"
+derived_by: "model"
+cites: ["notes:67c655087527", "repos:00cdf11c0097", "repos:939700746889"]
 ---
 
 # NVIDIA/NeMo-Speech.cpp

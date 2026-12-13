@@ -12,6 +12,8 @@ licence: MIT
 tags: [catalog, desk-check, kind-library, deepchem, cheminformatics, drug-discovery, moleculenet, graph-neural-networks, rdkit]
 summary: "The main modules of deepchem/deepchem 2.8.0 read from a read-only clone: featurizers, datasets and loaders, MoleculeNet loaders, splitters, transformers, metrics, models by backend (TensorFlow, PyTorch, Hugging Face, scikit-learn, gradient boosting, JAX, Lightning, DFT), hyperparameter search, docking, meta-learning, reinforcement learning, utilities and the tutorials; what downloads data or sends it out; freshness from the GitHub API."
 sensitivity: internal
+id: "repos:ab2c9aec325b"
+derived_by: "model"
 ---
 
 # Desk check: deepchem/deepchem 2.8.0

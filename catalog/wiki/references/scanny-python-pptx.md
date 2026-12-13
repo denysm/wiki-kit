@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Pure-Python library that reads, creates and updates .pptx files. Version 1.0.2 runs in the kit's doc2md.py through uv run --with, with no install, to extract slide text, tables and speaker notes into Markdown; charts and other modules are read or listed. No network code found."
 sensitivity: internal
+id: "wiki:f897e570f6cf"
+derived_by: "model"
+cites: ["notes:57e87dfcfa4b", "repos:e531ce25c791"]
 ---
 
 # scanny/python-pptx

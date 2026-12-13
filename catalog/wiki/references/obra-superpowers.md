@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Claude Code plugin of process skills for coding agents: design by interview, plans, plan execution with ledgers and reviews, TDD, debugging, code review, worktrees, skill testing, plus a SessionStart hook. Its skills are read one by one from a clone; the plugin and its every-session hook are not installed. brainstorming is in use, two techniques are in the kit's own rules, the router and hook are rejected, twelve parts wait for a task."
 sensitivity: internal
+id: "wiki:5702f915b8ff"
+derived_by: "model"
+cites: ["notes:d4d52177c54c", "repos:1d77266c71b8"]
 ---
 
 # obra/superpowers

@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-plugin, llm-wiki, knowledge-base]
 summary: "nvk/llm-wiki 1.0.0 runs as a Claude Code plugin, pinned and unforked, as the engine of agent-maintained Markdown knowledge bases since 2026-11-14; customised only through its extension points, with the kit's scripts and skills on top. Parts in use: init, ingest, compile, query, lessons, session promote, specialists, the wiki-manager skill and the CLI lint. Cost: not measured per part."
 sensitivity: internal
+id: "notes:0625ce258b81"
+derived_by: "model"
 ---
 
 # Use record: llm-wiki as the engine of agent-maintained knowledge bases

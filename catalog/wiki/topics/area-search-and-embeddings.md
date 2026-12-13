@@ -27,6 +27,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve search and embeddings tasks, with their status."
 sensitivity: internal
+id: "wiki:021e58d11a5f"
+derived_by: "model"
+cites: ["notes:096f4f43cef3", "notes:2980a714c783", "notes:5214b372e5dd", "notes:5ed0160c0820", "notes:7386223a17b1", "notes:c386f245bd50", "notes:d3d66676d776", "repos:0858c0076dbf", "repos:12f20797e47a", "repos:1a9f2d244758", "repos:39e80993d703", "repos:62f0821cf5e4", "repos:a14f50b9a3e2", "repos:a580db796bb4", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:ccdfee648b2a"]
 ---
 
 # Search and embeddings

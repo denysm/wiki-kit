@@ -12,6 +12,8 @@ status: tried
 tags: [catalog, trial, kind-model, embeddings, search, llama-cpp]
 summary: "bge-m3 Q8_0 on llama.cpp llama-server 0.7.0 (Metal, Apple M4 Pro 24 GB), indexing 13,090 chunks: recall 0.95/0.95 vectors only, index 587 s, 765 MB, 15.5 ms per query. Retold from the measurement note."
 sensitivity: internal
+id: "notes:c386f245bd50"
+derived_by: "model"
 ---
 
 # Trial record: bge-m3 Q8_0 on llama-server

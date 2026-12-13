@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-library, numpy, search, embeddings]
 summary: "numpy 2.5.4 (Homebrew, for Python 3.14 and 3.15; 2.0.2 from the kit folder for Python 3.9) scores embedding vectors in the kit's search script in blocks of 65,536: 9,221 real vectors 0.156 s to 0.0091 s, 100,000 synthetic 1.72 s to 0.123 s, with the same top 10 as pure Python. In use since 2026-11-13. Retold from the measurement note."
 sensitivity: internal
+id: "notes:7386223a17b1"
+derived_by: "model"
 ---
 
 # Use record: numpy scoring vectors in a local search script

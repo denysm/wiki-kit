@@ -18,6 +18,9 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 sensitivity: internal
+id: "wiki:ec787f9b444b"
+derived_by: "model"
+cites: ["repos:3af09b4b2cc8"]
 ---
 
 # agemagician/ProtTrans

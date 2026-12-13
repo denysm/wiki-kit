@@ -19,6 +19,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "NVIDIA's batch multilingual speech recogniser for 25 European languages including Russian and Ukrainian, with word timestamps, CC-BY-4.0. Runs without PyTorch three ways: NeMo-Speech.cpp (q8_0 GGUF), whisper.cpp parakeet-cli (f16 conversion) and FluidAudio (CoreML, plus the post-trained Parakeet Ultra). Read, not run."
 sensitivity: internal
+id: "wiki:d59b58f97a74"
+derived_by: "model"
+cites: ["notes:67c655087527", "repos:2eddece1c7b7", "repos:d8632fe47692"]
 ---
 
 # nvidia/parakeet-tdt-0.6b-v3

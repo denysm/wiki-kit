@@ -13,6 +13,8 @@ licence: MPL-2.0
 tags: [catalog, desk-check, kind-app, libreoffice, soffice, headless, converting]
 summary: "LibreOffice 26.8.3 desk-checked from the project's download page, its command-line help and the GitHub mirror (no clone): the soffice headless conversion commands the kit uses to turn office files into PDF, the other headless commands, and the licence question (project says MPL-2.0, the mirror shows GPL-3.0). Nothing was installed or run."
 sensitivity: internal
+id: "repos:9880608234b1"
+derived_by: "model"
 ---
 
 # Desk check: LibreOffice 26.8.3 (LibreOffice/core)

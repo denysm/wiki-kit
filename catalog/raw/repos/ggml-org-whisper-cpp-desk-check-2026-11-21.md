@@ -12,6 +12,8 @@ licence: MIT
 tags: [catalog, desk-check, kind-cli, whisper-cpp, speech-to-text, transcription, local]
 summary: "The command-line tools, model sizes and outbound calls of whisper.cpp v1.9.5 read from a read-only clone: whisper-cli, whisper-server, whisper-stream, whisper-quantize, whisper-bench, VAD tools and the example programs; models are downloaded from a model hub by a script; the tools themselves make no network call. Freshness from the GitHub API; how the kit's meeting-recording script calls it."
 sensitivity: internal
+id: "repos:0bdd00cd4035"
+derived_by: "model"
 ---
 
 # Desk check: ggml-org/whisper.cpp v1.9.5

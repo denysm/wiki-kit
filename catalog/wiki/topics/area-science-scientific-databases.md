@@ -15,6 +15,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in scientific databases and data access, with its status."
 sensitivity: internal
+id: "wiki:bbcea11491ad"
+derived_by: "model"
+cites: ["data:aa02d090d437", "notes:096f4f43cef3", "repos:39e80993d703", "repos:5788a69dbd6e", "repos:62c68578ef50"]
 ---
 
 # Science: Scientific databases and data access

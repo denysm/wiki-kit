@@ -12,6 +12,8 @@ licence: BSD-3-Clause
 tags: [catalog, desk-check, kind-library, pypdf, pdf, converting]
 summary: "pypdf 7.1.1 read from a read-only clone at the tag 7.1.1: PdfReader and page text extraction that the kit's doc2md.py uses to turn a PDF into Markdown, plus the writer, merging, encryption, images, forms and optional dependencies it does not use. Licence BSD-3-Clause read from the file, which GitHub does not detect. Pure Python; one optional external binary."
 sensitivity: internal
+id: "repos:bd05681a826a"
+derived_by: "model"
 ---
 
 # Desk check: py-pdf/pypdf 7.1.1

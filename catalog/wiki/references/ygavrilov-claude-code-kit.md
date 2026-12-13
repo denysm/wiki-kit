@@ -17,6 +17,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Small Claude Code plugin with five skills: assistants for writing skills, subagents and plugins, an LLM wiki skill close to the Karpathy pattern, and a wiki init/ingest skill for code repositories. No licence file, so it is read only, never copied; every part is a reference for conventions."
 sensitivity: internal
+id: "wiki:b43878e680f8"
+derived_by: "model"
+cites: ["repos:748fe071202d"]
 ---
 
 # ygavrilov/claude-code-kit

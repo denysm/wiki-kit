@@ -13,6 +13,8 @@ licence: "LGPL-2.1-or-later, optional parts GPL-2.0-or-later"
 tags: [catalog, desk-check, kind-cli, ffmpeg, audio, video, conversion, frames]
 summary: "The command-line tools, libraries, licence and filters of FFmpeg release n9.1 read from a read-only clone of the GitHub mirror: ffmpeg, ffprobe, ffplay, the select and showinfo filters the kit uses, the fps_mode option that replaces vsync, and the licence split between LGPL and GPL parts. Freshness from the GitHub API; how the kit's meeting-recording script calls it."
 sensitivity: internal
+id: "repos:c4ba10d6c085"
+derived_by: "model"
 ---
 
 # Desk check: FFmpeg/FFmpeg n9.1

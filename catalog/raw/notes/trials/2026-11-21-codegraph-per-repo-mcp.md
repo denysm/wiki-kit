@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-cli, codegraph, mcp]
 summary: "colbymchenry/codegraph 1.6.2, installed from npm, is in real use: its MCP server is connected per repository only, through a local MCP config in one tooling repository, never globally, and telemetry is switched off with `codegraph telemetry off`. Reason for never connecting it globally: its MCP server and hook cost about 2.5k tokens per message. Recorded 2026-11-21; start date and per-task cost not recorded."
 sensitivity: internal
+id: "notes:84bf36c1d71e"
+derived_by: "model"
 ---
 
 # Use record: codegraph MCP server, per-repository code navigation

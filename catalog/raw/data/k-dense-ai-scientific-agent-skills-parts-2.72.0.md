@@ -10,6 +10,8 @@ source_date: 2026-10-01
 repo: K-Dense-AI/scientific-agent-skills
 version: "2.72.0"
 sensitivity: internal
+id: "data:aa02d090d437"
+derived_by: "script:catalog_parts@unknown"
 ---
 
 # Parts list: K-Dense-AI/scientific-agent-skills 2.72.0

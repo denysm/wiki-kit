@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-12-12
 summary: "English phone-CTC encoder fine-tuned on a Mandarin-L1 learner corpus for pronunciation assessment, 42-token IPA set, Apache-2.0. Tried for confusable word pairs: 81 of 100 synthetic clips right, behind the multilingual espeak model, and blind to distraction/destruction. Not taken."
 sensitivity: internal
+id: "wiki:eba20245b534"
+derived_by: "model"
+cites: ["notes:5836b467b292", "repos:729d7e584c31"]
 ---
 
 # Pransfrance/cmubye-phoneme-encoder

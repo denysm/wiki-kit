@@ -12,6 +12,7 @@ status: in use
 tags: [catalog, trial, use-record, kind-plugin, elephant-goldfish-model, egm, egm-lite, diff-review, swift, python, shell, summary]
 summary: "Totals of 17 egm-lite use records from 2026-11-22 to 2026-11-25, each a fresh-reviewer diff review of a small change in the owner's private native macOS app (Swift, with Python and shell scripts): 35 rounds, 185 findings, 3 rounds with no finding, about 42.5 USD for the 16 records that priced their rounds. The per-change records are kept in the owner's private repository."
 sensitivity: internal
+id: "notes:33f6e8b01384"
 ---
 
 # Use record summary: egm-lite, 17 diff reviews on a private native macOS app

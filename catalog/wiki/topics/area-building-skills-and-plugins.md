@@ -19,6 +19,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve building skills and plugins tasks, with their status."
 sensitivity: internal
+id: "wiki:9235e3def638"
+derived_by: "model"
+cites: ["data:aa02d090d437", "data:e63e43a5a4bf", "notes:0625ce258b81", "notes:d4d52177c54c", "repos:13c3cd266d02", "repos:1d77266c71b8", "repos:5788a69dbd6e", "repos:66bdeb5db8f3", "repos:748fe071202d"]
 ---
 
 # Building skills and plugins

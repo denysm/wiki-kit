@@ -19,6 +19,9 @@ volatility: warm
 verified: 2026-11-21
 summary: "macOS speech output: the say command and AVSpeechSynthesizer. say speaks a sentence in 0.6–1.0 s; installed voices cover ru, uk, kk, en, fr, de, es, nl and Flemish; say can target one audio device. Personal Voice was denied to an unsigned command-line program. Tried in a sandbox."
 sensitivity: internal
+id: "wiki:4cc67bb00d41"
+derived_by: "model"
+cites: ["notes:211f5d628840", "repos:defcddf20abc"]
 ---
 
 # Apple speech synthesis (`say`, `AVSpeechSynthesizer`)

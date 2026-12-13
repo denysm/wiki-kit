@@ -12,6 +12,8 @@ licence: BSD
 tags: [catalog, desk-check, kind-app, rfdiffusion, protein-design, diffusion, science, protein-engineering-and-design]
 summary: "Every part of RFdiffusion v1.1.0 read from a read-only clone: the one inference command, the two hydra configs, the thirteen example design modes (unconditional, motif scaffolding, inpaint_seq, enzyme active site, partial diffusion with and without sequence, binder design, fold-conditioned binder and TIM barrel, cyclic, dihedral and tetrahedral oligomers, symmetric motif scaffolding), the secondary-structure helper, the importable package with its twelve guiding potentials and symmetry generator, the bundled NVIDIA SE(3)-Transformer with its own licence, the seven checkpoints that are not in the repository, and the bundled example inputs. Licence read from the file (BSD) against what GitHub reports (NOASSERTION); freshness from the GitHub API; no telemetry or outbound call found in the inference code."
 sensitivity: internal
+id: "repos:a5392a9f15f6"
+derived_by: "model"
 ---
 
 # Desk check: RosettaCommons/RFdiffusion v1.1.0

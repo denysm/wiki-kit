@@ -19,6 +19,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "NVIDIA's multilingual streaming speech recogniser (600M, cache-aware, punctuation, chunks from 80 ms to 1.12 s) with Russian and Ukrainian among 19 transcription-ready locales; no Kazakh. Its q8_0 GGUF runs in NeMo-Speech.cpp without PyTorch. Read from the card, not run."
 sensitivity: internal
+id: "wiki:10f09a08a772"
+derived_by: "model"
+cites: ["notes:67c655087527", "repos:52813b8affaa", "repos:d8632fe47692"]
 ---
 
 # nvidia/nemotron-3.5-asr-streaming-0.6b

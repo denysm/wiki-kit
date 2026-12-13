@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "C/C++ inference engine for open models in GGUF files, with backends for CPU, Apple Metal, CUDA, Vulkan and more, and tools including llama-server (an HTTP server with OpenAI-style embeddings routes). Read at v1.0.0. llama-server is the reference: the runtime on which three embedding models were benchmarked, while the kit's search runs on Ollama. Other backends and tools are read or listed."
 sensitivity: internal
+id: "wiki:af7754af5d54"
+derived_by: "model"
+cites: ["notes:096f4f43cef3", "repos:62f0821cf5e4"]
 ---
 
 # ggml-org/llama.cpp

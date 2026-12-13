@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Pure-Python library that reads, creates and updates .docx files. Version 1.2.0 runs in the kit's doc2md.py through uv run --with, with no install, to turn a Word document into Markdown with headings, lists and tables; comments and other modules are read or listed. No network code found."
 sensitivity: internal
+id: "wiki:93ddec20d7b6"
+derived_by: "model"
+cites: ["notes:37b0408c5ffa", "repos:a5b87cfabb7f"]
 ---
 
 # python-openxml/python-docx

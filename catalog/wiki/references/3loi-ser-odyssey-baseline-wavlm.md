@@ -17,6 +17,9 @@ volatility: warm
 verified: 2026-11-23
 summary: "The Odyssey 2024 competition baselines trained on MSP-Podcast: WavLM-large with attentive pooling, one model for eight emotion categories and one for arousal, dominance and valence (MIT, 1.27 GB each). Read from the cards and API metadata; not run here."
 sensitivity: internal
+id: "wiki:e7c9765435a5"
+derived_by: "model"
+cites: ["repos:0f4acb4bfaeb"]
 ---
 
 # 3loi Odyssey 2024 WavLM baselines

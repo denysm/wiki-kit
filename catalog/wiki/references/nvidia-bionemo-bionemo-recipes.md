@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "NVIDIA's reference training recipes and TransformerEngine model classes for biological foundation models (ESM-2, AMPLIFY, CodonFM, Geneformer, Evo2, Eden, Llama-style DNA models), plus sparse autoencoders for interpretability. The old NVIDIA/bionemo-framework repository now redirects here. Read at v3.0.0: every part needs an NVIDIA GPU and its container except the FP8 log analyser; all 24 parts are candidates."
 sensitivity: internal
+id: "wiki:a1e534bf46ce"
+derived_by: "model"
+cites: ["repos:29a020ef5bf1"]
 ---
 
 # NVIDIA-BioNeMo/bionemo-recipes

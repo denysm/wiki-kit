@@ -32,6 +32,9 @@ volatility: hot
 verified: 2026-12-07
 summary: "Generated area page: cards and parts that serve writing code with agents tasks, with their status."
 sensitivity: internal
+id: "wiki:76164ea57058"
+derived_by: "model"
+cites: ["data:4b72e5d68515", "data:e166a91b3dd7", "data:e63e43a5a4bf", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:84bf36c1d71e", "notes:c84c99fdb30c", "notes:d4d52177c54c", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "repos:0c1702096504", "repos:13c3cd266d02", "repos:1b2ea1416ee4", "repos:1d77266c71b8", "repos:4c464fbb4897", "repos:53dbd869cac5", "repos:e6655163318b", "repos:eac5b817e0e3", "repos:fdc175619925"]
 ---
 
 # Writing code with agents

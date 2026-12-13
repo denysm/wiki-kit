@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "CLI that indexes a code repository into a local SQLite graph and serves it to coding agents over MCP (one tool, codegraph_explore), with shell commands for callers, impact, affected tests and cycles, and an optional Claude Code prompt hook. The MCP server is in use per repository at 1.6.2 with telemetry off; the user-wide install is rejected for its per-message token cost; the other commands wait for a task."
 sensitivity: internal
+id: "wiki:4e9008685e48"
+derived_by: "model"
+cites: ["notes:84bf36c1d71e", "repos:fdc175619925"]
 ---
 
 # colbymchenry/codegraph

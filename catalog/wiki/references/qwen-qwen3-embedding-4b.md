@@ -19,6 +19,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Qwen's 4B text embedding model (up to 2560 numbers, 32k context) in a 0.6B, 4B and 8B series. Its Q8_0 GGUF was measured on the kit's question set: nothing measurable gained over the 270M model, far slower and larger, so it is rejected; the other sizes and quantizations are listed."
 sensitivity: internal
+id: "wiki:cb7db879c974"
+derived_by: "model"
+cites: ["notes:096f4f43cef3", "notes:5ed0160c0820", "repos:1a9f2d244758"]
 ---
 
 # Qwen/Qwen3-Embedding-4B

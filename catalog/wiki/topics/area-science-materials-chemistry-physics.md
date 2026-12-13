@@ -12,6 +12,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in materials science, chemistry and physics, with its status."
 sensitivity: internal
+id: "wiki:be08e3ec63e0"
+derived_by: "model"
+cites: ["data:aa02d090d437", "repos:5788a69dbd6e"]
 ---
 
 # Science: Materials science, chemistry and physics

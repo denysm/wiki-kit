@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-plugin, superpowers, brainstorming]
 summary: "The brainstorming skill of obra/superpowers 7.0.2, read from a read-only clone and not installed, was used in real work to design a catalog of tools for an agent-maintained knowledge base, from 2026-11-19 to 2026-11-21. Result: 30 design decisions, a design doc and a sample card. Cost: not measured per skill."
 sensitivity: internal
+id: "notes:d4d52177c54c"
+derived_by: "model"
 ---
 
 # Use record: superpowers brainstorming, designing a tool catalog

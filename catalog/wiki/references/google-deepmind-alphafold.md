@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "The AlphaFold v2 inference pipeline (monomer and multimer): a Docker launcher and image, the pipeline script, database download scripts, a Colab notebook, and a guide to the AlphaFold Protein Structure Database. Code Apache 2.0, model parameters CC BY 4.0. Needs Linux, an NVIDIA GPU, Docker and 2.62 TB of genetic databases (600 GB reduced); no network call at prediction time. Desk-checked at v2.3.2, nothing tried."
 sensitivity: internal
+id: "wiki:5db2277a63b8"
+derived_by: "model"
+cites: ["repos:62c68578ef50"]
 ---
 
 # google-deepmind/alphafold

@@ -11,6 +11,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve verifying code tasks, with their status."
 sensitivity: internal
+id: "wiki:01be2fcb64e2"
+derived_by: "model"
+cites: ["repos:9cfb6701e4fb"]
 ---
 
 # Verifying code

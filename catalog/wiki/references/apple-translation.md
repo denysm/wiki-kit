@@ -18,6 +18,9 @@ volatility: warm
 verified: 2026-11-21
 summary: "macOS's on-device translation framework: TranslationSession(installedSource:target:) works from a plain swiftc program, 0.3–0.5 s per sentence; ru, uk, en, fr, de, es, nl and Flemish (nl-BE) are supported, Kazakh is not. Tried in a sandbox, not yet in real use."
 sensitivity: internal
+id: "wiki:0e01f04784b0"
+derived_by: "model"
+cites: ["notes:47ec7b7ba130", "repos:b42c06d46d85"]
 ---
 
 # Apple Translation

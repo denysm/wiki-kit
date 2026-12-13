@@ -17,6 +17,9 @@ volatility: warm
 verified: 2026-11-23
 summary: "A multilingual speech-emotion foundation model (~300M, nine categories, fine-tuned on 42526 h of pseudo-labelled speech) run through FunASR. Read from the card and API metadata; not run here."
 sensitivity: internal
+id: "wiki:ab08104732e5"
+derived_by: "model"
+cites: ["repos:0f4acb4bfaeb"]
 ---
 
 # emotion2vec/emotion2vec_plus_large

@@ -12,6 +12,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in preclinical research and animal welfare, with its status."
 sensitivity: internal
+id: "wiki:f98af1cc4a78"
+derived_by: "model"
+cites: ["data:aa02d090d437", "repos:5788a69dbd6e"]
 ---
 
 # Science: Preclinical research and animal welfare

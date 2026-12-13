@@ -17,6 +17,9 @@ volatility: warm
 verified: 2026-11-21
 summary: "Swift command-line tool that streams system or per-process audio as raw PCM through Core Audio taps (macOS 14.2+), with exclude lists and 16 kHz output. No licence, so it is reading only; its exclude-mode tap is the idea the kit's helper uses to keep its own voice out of the capture."
 sensitivity: internal
+id: "wiki:fb8a374bb5e6"
+derived_by: "model"
+cites: ["repos:c48a3f572980"]
 ---
 
 # makeusabrew/audiotee

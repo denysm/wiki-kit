@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-library, python-pptx, converting]
 summary: "python-pptx runs inside the kit's doc2md.py through uv run --with, with no install, to turn a .pptx into Markdown: slide text, tables and speaker notes. Version read 1.0.2; the version uv resolved on each run was not recorded. Cost not measured."
 sensitivity: internal
+id: "notes:57e87dfcfa4b"
+derived_by: "model"
 ---
 
 # Use record: python-pptx, slide text and notes to Markdown

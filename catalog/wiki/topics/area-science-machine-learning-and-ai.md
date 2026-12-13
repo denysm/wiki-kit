@@ -15,6 +15,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in machine learning and ai, with its status."
 sensitivity: internal
+id: "wiki:7b5d7ad94dfe"
+derived_by: "model"
+cites: ["data:aa02d090d437", "repos:29a020ef5bf1", "repos:3af09b4b2cc8", "repos:5788a69dbd6e", "repos:a4b14dfdda82"]
 ---
 
 # Science: Machine learning and AI

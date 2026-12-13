@@ -17,6 +17,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Idea file describing an agent-maintained Markdown wiki: compile knowledge once and keep it current, three layers (raw, wiki, schema), ingest, query and lint, an index and a log, optional search, Obsidian as the viewer. The pattern behind the kit's knowledge bases; read for ideas, run through nvk/llm-wiki."
 sensitivity: internal
+id: "wiki:471e1470f6fa"
+derived_by: "model"
+cites: ["repos:fbdca951f54e"]
 ---
 
 # karpathy LLM Wiki gist

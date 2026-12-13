@@ -12,6 +12,7 @@ licence: GPL-3.0-or-later
 tags: [catalog, desk-check, kind-cli, phonemizer, text-to-speech, ipa, espeak-ng]
 summary: "espeak-ng 1.52.0 read from the Homebrew formula, the installed command and the GitHub API on 2026-12-12: an open source speech synthesizer for more than a hundred languages and accents whose -q --ipa options print the phones of a text; GPL-3.0-or-later per Homebrew, 26.1MB installed."
 sensitivity: internal
+id: "repos:1afbea0502c3"
 ---
 
 # Desk check: espeak-ng/espeak-ng 1.52.0

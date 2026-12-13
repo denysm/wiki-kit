@@ -12,6 +12,8 @@ licence: AFL-3.0
 tags: [catalog, desk-check, kind-model, protein-language-models, embeddings, huggingface, fine-tuning]
 summary: "ProtTrans read from a read-only clone of tag 1.0: six published protein language models (ProtT5-XL-UniRef50 and -BFD, ProtBert-BFD, ProtBert, ProtAlbert, ProtXLNet) and four announced as coming soon, their Hugging Face weights and measured file sizes, the 34 notebooks that are the only entry points, and the licence question — the file at this tag is the Academic Free License v3.0 while GitHub reports MIT for the current default branch. Nothing was installed, no weights were downloaded."
 sensitivity: internal
+id: "repos:3af09b4b2cc8"
+derived_by: "model"
 ---
 
 # Desk check: agemagician/ProtTrans 1.0

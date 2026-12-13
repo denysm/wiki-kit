@@ -28,6 +28,9 @@ volatility: hot
 verified: 2026-12-12
 summary: "Generated area page: cards and parts that serve live speech and calls tasks, with their status."
 sensitivity: internal
+id: "wiki:10fc83afcda7"
+derived_by: "model"
+cites: ["notes:211f5d628840", "notes:47ec7b7ba130", "notes:5836b467b292", "notes:67c655087527", "repos:00cdf11c0097", "repos:0f4acb4bfaeb", "repos:2eddece1c7b7", "repos:47014295e3d9", "repos:5202afe1b786", "repos:52813b8affaa", "repos:84a028fdf553", "repos:939700746889", "repos:b42c06d46d85", "repos:c48a3f572980", "repos:d8632fe47692", "repos:defcddf20abc"]
 ---
 
 # Live speech and calls

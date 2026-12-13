@@ -12,6 +12,8 @@ status: in use
 tags: [catalog, trial, use-record, kind-app, libreoffice, soffice, converting]
 summary: "The kit's ingest instructions use soffice --headless --convert-to pdf --outdir to turn image-heavy slide decks into PDF before reading them. The installed version is 26.8.3.1 (checked 2026-11-21); run dates were not recorded. Cost not measured."
 sensitivity: internal
+id: "notes:f4adc04e99e9"
+derived_by: "model"
 ---
 
 # Use record: LibreOffice headless, image-heavy deck to PDF

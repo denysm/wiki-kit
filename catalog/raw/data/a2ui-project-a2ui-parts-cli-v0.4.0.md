@@ -10,6 +10,8 @@ source_date: 2026-11-17
 repo: a2ui-project/a2ui
 version: "cli-v0.4.0"
 sensitivity: internal
+id: "data:e166a91b3dd7"
+derived_by: "script:catalog_parts@unknown"
 ---
 
 # Parts list: a2ui-project/a2ui cli-v0.4.0

@@ -22,6 +22,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve knowledge bases tasks, with their status."
 sensitivity: internal
+id: "wiki:31d00c5c152f"
+derived_by: "model"
+cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:2980a714c783", "notes:5214b372e5dd", "notes:d3d66676d776", "repos:12f20797e47a", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
 ---
 
 # Knowledge bases

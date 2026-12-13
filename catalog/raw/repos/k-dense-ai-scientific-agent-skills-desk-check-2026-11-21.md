@@ -12,6 +12,8 @@ licence: MIT
 tags: [catalog, desk-check, kind-skill-collection, scientific-agent-skills, agent-skills, science, skill-ci]
 summary: "K-Dense-AI/scientific-agent-skills v2.72.0 read from a read-only clone: README, repository tooling (spec validation, contract tests, weekly LLM security scan and its report, PR scan, release), how skills declare dependencies and what they send outward, and the SKILL.md bodies of a sample of 23 skills (the Protein Engineering & Design and Scientific Databases & Data Access categories, the three multi-database packages, deepchem, markitdown). The other skills stay listed in the generated parts list. What the kit took from its CI patterns."
 sensitivity: internal
+id: "repos:5788a69dbd6e"
+derived_by: "model"
 ---
 
 # Desk check: K-Dense-AI/scientific-agent-skills v2.72.0

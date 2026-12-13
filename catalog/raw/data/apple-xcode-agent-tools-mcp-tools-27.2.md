@@ -10,6 +10,7 @@ source_date: 2026-11-25
 url: https://developer.apple.com/xcode/
 version: "27.2"
 sensitivity: internal
+id: "data:4b72e5d68515"
 ---
 
 # Parts list: Xcode 27.2 MCP tools

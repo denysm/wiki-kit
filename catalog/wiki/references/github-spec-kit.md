@@ -17,6 +17,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Python CLI (specify) that sets a project up for spec-driven development: constitution, spec, plan, tasks, implement, converge as agent commands for many coding agents, plus bundled extensions, presets, workflows and bundles. No telemetry found. Rejected here: the kit's own flow already yields a spec and a plan, and it was judged weaker than OpenSpec on existing systems. Revisit when a team needs one spec-driven flow across several agent hosts."
 sensitivity: internal
+id: "wiki:8c4d2bd891b8"
+derived_by: "model"
+cites: ["repos:e6655163318b"]
 ---
 
 # github/spec-kit

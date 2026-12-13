@@ -18,6 +18,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Python command and library that converts Office files, PDF, images, audio, HTML and more to Markdown. The markitdown command, as a uv tool, is in use for quick one-off Office and PDF conversion; the kit's own script does not call it. Read at v0.1.9: speech transcription, YouTube transcripts, two Azure services and LLM image description call outside services, off unless their extra, flag or client is given."
 sensitivity: internal
+id: "wiki:d914e19e5cb1"
+derived_by: "model"
+cites: ["notes:32c764f26c00", "repos:25aea4576cfa"]
 ---
 
 # microsoft/markitdown

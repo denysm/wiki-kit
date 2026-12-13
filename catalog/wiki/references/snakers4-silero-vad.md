@@ -17,6 +17,9 @@ volatility: warm
 verified: 2026-11-21
 summary: "Small voice activity detector (MIT, no telemetry, under 1 ms per 30 ms chunk on one CPU thread, 8 and 16 kHz). Already built into whisper.cpp, NeMo-Speech.cpp and FluidAudio, so the kit uses it through the recogniser rather than its Python package. Read, not run."
 sensitivity: internal
+id: "wiki:70c0a63e6666"
+derived_by: "model"
+cites: ["repos:47014295e3d9"]
 ---
 
 # snakers4/silero-vad

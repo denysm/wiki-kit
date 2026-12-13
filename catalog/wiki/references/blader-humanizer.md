@@ -17,6 +17,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "One-skill plugin that rewrites machine-sounding prose by 26 numbered patterns (not-X-but-Y, one-line closers, forced triads, dashes, inflated claims, bold labels), keeping every claim; file mode edits prose only. The kit took its pattern categories into its own reviewer list, not the skill itself, which stays an optional upstream skill. No hooks, no outbound calls; read at v4.0.0."
 sensitivity: internal
+id: "wiki:bae0ec343da1"
+derived_by: "model"
+cites: ["repos:5aac181cf8f8"]
 ---
 
 # blader/humanizer

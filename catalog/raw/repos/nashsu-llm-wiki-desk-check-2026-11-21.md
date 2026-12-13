@@ -12,6 +12,8 @@ licence: GPL-3.0
 tags: [catalog, desk-check, kind-app, llm-wiki, knowledge-base, desktop-app, tauri, rejected]
 summary: "nashsu/llm_wiki v0.6.13 read from a read-only clone: a Tauri desktop app that builds a knowledge base from documents with an LLM (ingest, parsing, chat, vector search, graph, deep research, review, lint, web clipper, local HTTP API and MCP server). GPL-3.0 from the licence file (GitHub reports NOASSERTION). Rejected for work data: its own API keys send data to the model provider past the organisation's own model account. The source already has a Claude Code CLI provider and an Ollama provider, which bears on the revisit condition."
 sensitivity: internal
+id: "repos:b1ea95ff71fe"
+derived_by: "model"
 ---
 
 # Desk check: nashsu/llm_wiki v0.6.13

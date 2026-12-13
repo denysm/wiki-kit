@@ -12,6 +12,8 @@ licence: MIT
 tags: [catalog, desk-check, kind-cli, colabfold, protein-structure, alphafold2, mmseqs2, msa, science]
 summary: "ColabFold v1.6.3 read from a read-only clone: four commands (colabfold_batch, colabfold_search, colabfold_split_msas, colabfold_relax), the weight downloader, the database setup script, the self-hosted MSA server, the Dockerfile and the Colab notebooks. Re-reads the decided case: FASTA or CSV input to colabfold_batch sends the sequences to the public MSA server at api.colabfold.com; local databases (940GB) and colabfold_search keep them on the machine."
 sensitivity: internal
+id: "repos:2511dbae2674"
+derived_by: "model"
 ---
 
 # Desk check: sokrypton/ColabFold v1.6.3

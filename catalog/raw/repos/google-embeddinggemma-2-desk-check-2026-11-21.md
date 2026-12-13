@@ -12,6 +12,8 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-model, embeddings, search, huggingface, ollama]
 summary: "EmbeddingGemma 2 read from its Hugging Face model card and API metadata at revision f9972ac: a multimodal embedding model with a 270M-parameter text backbone, 768 numbers per vector; its GGUF quantizations, its Ollama library tags, the Ollama tag the kit uses for search by meaning and why it was chosen. No weights downloaded."
 sensitivity: internal
+id: "repos:a14f50b9a3e2"
+derived_by: "model"
 ---
 
 # Desk check: google/embeddinggemma-2 revision f9972ac

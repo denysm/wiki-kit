@@ -12,6 +12,7 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-library, swift, coreml, neural-engine, speech-to-text, streaming, diarization, vad, text-to-speech, echo-cancellation]
 summary: "FluidAudio v0.18.4 read from a read-only clone: a Swift package with no package dependencies (macOS 14, iOS 17) that runs CoreML conversions of open speech models on the Neural Engine: Parakeet v3 and Ultra, streaming Nemotron and Parakeet EOU, Sortformer, LS-EEND and pyannote diarization, Silero VAD, LocalVQE echo cancellation, Supertonic-3 and other TTS. Models download from Hugging Face. Open-source apps built on it include a dual-track meeting transcriber and a live-caption overlay. Nothing built or run."
 sensitivity: internal
+id: "repos:d8632fe47692"
 ---
 
 # Desk check: FluidInference/FluidAudio v0.18.4

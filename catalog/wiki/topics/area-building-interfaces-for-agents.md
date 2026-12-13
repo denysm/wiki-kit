@@ -12,6 +12,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: cards and parts that serve building interfaces for agents tasks, with their status."
 sensitivity: internal
+id: "wiki:83a9c244f0cf"
+derived_by: "model"
+cites: ["data:e166a91b3dd7", "repos:4c464fbb4897"]
 ---
 
 # Building interfaces for agents

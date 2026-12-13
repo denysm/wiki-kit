@@ -12,6 +12,7 @@ status: tried
 tags: [catalog, trial, kind-library, translation, apple, on-device]
 summary: "Two sandbox checks of Apple Translation for live call subtitles, 2026-11-21: in the planning session, TranslationSession(installedSource:target:) from a swiftc program translated a sentence in 0.3–0.5 s (1.5 s first call) across all 20 pairs of ru/uk/en/de/fr, with one wrong term; on an Apple M4 Mac mini with macOS 27.2.1, LanguageAvailability listed ru, uk, en, fr, de, es, nl and nl-BE as supported and Kazakh as unsupported. No cost."
 sensitivity: internal
+id: "notes:47ec7b7ba130"
 ---
 
 # Trial: Apple Translation from a command-line Swift program

@@ -12,6 +12,7 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-model, phone-recognition, ctc, wav2vec2, pronunciation-assessment, speechocean762]
 summary: "cmubye-phoneme-encoder read from its Hugging Face card and API metadata at revision 454fa24: a wav2vec2-XLS-R-300M phone-CTC encoder fine-tuned on speechocean762 for pronunciation assessment, 42-token IPA vocabulary, Apache-2.0, one 1261987832-byte safetensors checkpoint; scoring lives in a separate project."
 sensitivity: internal
+id: "repos:729d7e584c31"
 ---
 
 # Desk check: Pransfrance/cmubye-phoneme-encoder revision 454fa24

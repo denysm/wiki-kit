@@ -12,6 +12,7 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-model, phone-recognition, ctc, wav2vec2, multilingual, pronunciation]
 summary: "wav2vec2-xlsr-53-espeak-cv-ft read from its Hugging Face card and API metadata at revision 2c73378: a multilingual wav2vec2 phone recogniser fine-tuned on Common Voice that outputs a string of espeak-style phonetic labels, Apache-2.0, 16 kHz input, one 1263535127-byte PyTorch checkpoint."
 sensitivity: internal
+id: "repos:5202afe1b786"
 ---
 
 # Desk check: facebook/wav2vec2-xlsr-53-espeak-cv-ft revision 2c73378

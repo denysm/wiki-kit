@@ -13,6 +13,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated science section page: every part of every catalog tool in infrastructure and platforms, with its status."
 sensitivity: internal
+id: "wiki:712912b4b30d"
+derived_by: "model"
+cites: ["data:aa02d090d437", "repos:29a020ef5bf1", "repos:5788a69dbd6e"]
 ---
 
 # Science: Infrastructure and platforms

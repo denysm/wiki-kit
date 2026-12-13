@@ -12,6 +12,8 @@ licence: "Apache-2.0 code, third-party files AGPL-3.0-only or MIT"
 tags: [catalog, desk-check, kind-library, lean, formal-verification, machine-code, aarch64, ai-generated-proofs, trusted-base]
 summary: "google-deepmind/code-verification read at commit 8c8d371 (default branch, no releases) from a read-only clone: a Lean project of AI-generated proofs about the compiled AArch64 machine code of libsignal under a symbolic and a computational model, the shared binary proofs, the arm64-semantics verification engine, the comparator check, the trusted-base and axiom audit, the scripts and the reviewers' site; the licence as the files state it; the toolchains, memory, hours and downloads a full check needs. Every part is a reference, except the engine, which is a candidate."
 sensitivity: internal
+id: "repos:9cfb6701e4fb"
+derived_by: "model"
 ---
 
 # Desk check: google-deepmind/code-verification 8c8d371

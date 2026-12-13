@@ -12,6 +12,8 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-library, a2ui, generative-ui, agent-ui, renderers, protocol, agent-sdk]
 summary: "a2ui-project/a2ui read at tag cli-v0.4.0 from a read-only clone: the A2UI protocol specification (v1.0 current, v0.9.1, v0.9, v0.8 deprecated), inference formats, catalogs, the web, Flutter and SwiftUI renderers, the Python, TypeScript, Dart and legacy Kotlin agent SDKs, the CLI (codegen, lint), the conformance suite, the eval, samples, tools, blueprints, AGENTS.md and the 23 skills; separate version lines per package family; what calls hosted models and needs an API key."
 sensitivity: internal
+id: "repos:4c464fbb4897"
+derived_by: "model"
 ---
 
 # Desk check: a2ui-project/a2ui cli-v0.4.0

@@ -18,6 +18,9 @@ confidence: high
 volatility: hot
 verified: 2026-11-21
 sensitivity: internal
+id: "wiki:783ea362ec46"
+derived_by: "model"
+cites: ["repos:fb12a2bcdd30"]
 ---
 
 # dauparas/ProteinMPNN

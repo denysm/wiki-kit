@@ -12,6 +12,7 @@ licence: CC-BY-4.0
 tags: [catalog, desk-check, kind-model, speech-to-text, multilingual, nvidia, gguf, timestamps]
 summary: "Parakeet TDT 0.6B v3 read from its Hugging Face card and API metadata at revision 541d1f9: a batch multilingual recogniser for 25 European languages including Russian and Ukrainian, with word and segment timestamps, under CC-BY-4.0; a q8_0 GGUF for NeMo-Speech.cpp, a separate f16 conversion for whisper.cpp's parakeet-cli, a .nemo for NeMo. No weights downloaded."
 sensitivity: internal
+id: "repos:2eddece1c7b7"
 ---
 
 # Desk check: nvidia/parakeet-tdt-0.6b-v3 revision 541d1f9

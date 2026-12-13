@@ -17,6 +17,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Node.js CLI for spec-driven development: living, versioned specs in an openspec/ folder that grow one change at a time through delta specs, driven by 12 workflow skills it installs into agent tools. Telemetry on by default. Every part read is a candidate: worth it when a prototype becomes a product or an existing system needs a live spec, overkill for throwaway code."
 sensitivity: internal
+id: "wiki:bab1e68382e2"
+derived_by: "model"
+cites: ["repos:eac5b817e0e3"]
 ---
 
 # Fission-AI/OpenSpec

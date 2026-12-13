@@ -21,6 +21,9 @@ volatility: hot
 verified: 2026-11-21
 summary: "Generated area page: the science sections, each a page of parts across tools."
 sensitivity: internal
+id: "wiki:7b8a973345bf"
+derived_by: "model"
+cites: ["data:aa02d090d437", "notes:096f4f43cef3", "repos:2511dbae2674", "repos:29a020ef5bf1", "repos:39e80993d703", "repos:3af09b4b2cc8", "repos:5788a69dbd6e", "repos:62c68578ef50", "repos:a4b14dfdda82", "repos:a5392a9f15f6", "repos:fb12a2bcdd30"]
 ---
 
 # Science

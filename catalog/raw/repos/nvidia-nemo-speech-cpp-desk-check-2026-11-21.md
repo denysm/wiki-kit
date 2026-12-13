@@ -12,6 +12,7 @@ licence: Apache-2.0
 tags: [catalog, desk-check, kind-cli, nemo-speech-cpp, speech-to-text, streaming, diarization, translation, text-to-speech, ggml, metal, local]
 summary: "NVIDIA's native C++ runtime for its speech models, read from a read-only clone of v0.3.0: a CLI (transcribe, live microphone, diarize, translate, synthesize, serve, bench), a local HTTP and WebSocket server, and a stable C SDK with streaming recognition. Runs GGUF files on ggml with Metal on Apple Silicon; models are pulled from Hugging Face. Licences of the models it runs read from Hugging Face. Nothing installed or run."
 sensitivity: internal
+id: "repos:00cdf11c0097"
 ---
 
 # Desk check: NVIDIA/NeMo-Speech.cpp v0.3.0
