@@ -7,6 +7,7 @@ How to put the FAIR layer (`docs/fair-layer.md`) on a wiki root that already has
 ## Before you start
 
 - Pull the kit and run `bash $K/test_fair.sh` (it must say `all passed`).
+- Fetch and pull the wiki's repository before you measure a root's state: it may already be rolled out from another machine.
 - Run `python3 -I $K/fair_stamp.py ROOT --dry-run | tail -3`. The last line counts the files, how many `derived_by` values the stamp can set by itself, and how many are undecided. The undecided count tells you how much work the root is.
 - Decide for each root: its default sensitivity, whether it gets a product card, and whether it gets a trial export (the table below).
 
@@ -25,6 +26,8 @@ There are two levels only: `internal` < `confidential`. Unknown values (for exam
 - Do not push. The main session pushes after review, so the pre-push leak check runs once.
 - Keep tool output small (`head`, `tail`, `grep`).
 - Never edit secrets in `raw/` yourself: report `path:line` and the kind.
+- Create no new files in `raw/`.
+- When files are added to an already stamped root (by a later step or another session), run `fair_stamp.py ROOT` again, then `fair_stamp.py ROOT --check`.
 
 ## Step 1. Explicit sensitivity
 
@@ -76,7 +79,11 @@ Run `fair_export.py ROOT --init-product`, then fill in `ROOT/.audit/fair/product
 - 3–6 lowercase keywords;
 - `terms_status: draft`.
 
+Use role labels (for example `wiki owner`), never personal names or handles, in every field, `id`, `license` and `contact_point` included.
+
 Only the owner sets `confirmed`, and only before a real export leaves.
+
+Run `leak_check.py` before you commit the card. It reads a committed tree, not the working copy, so stage the card and pass it the staged tree: `leak_check.py --repo REPO --rev "$(git -C REPO write-tree)"` (add `--private-repo` for a private repository with `raw/`). Keep names out of the commit message too: `.leak-allow` cannot allow a private name, in a message or in a diff.
 
 Commit: `fair: product card <id> (terms_status draft)`.
 
@@ -90,7 +97,7 @@ Fix errors only from the raw files:
 - Add a missing source to `sources:`. Generated output files often have no `sources:` at all; give them the raw files they were built from.
 - Raise an article to `confidential` when the check says its level is weaker than a source's, then rerun `fair_stamp.py`, because `ids.csv` keeps the level.
 - A translated quote is not a quote. Use the original wording, or rephrase it without quote marks.
-- If a value cannot be grounded, rephrase without it. Never invent one.
+- If a figure or other value is grounded by no raw file, rephrase without it or list it in the report. Never invent one, and never add a raw file to ground it.
 
 Some lines hold estimates that are the document's own: effort guesses or budgets derived in an `output/` document. Mark such a line `<!-- own-figures -->` and its numbers become a warning. This works only in `output/`, never in `wiki/`.
 

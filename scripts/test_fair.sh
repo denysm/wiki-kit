@@ -793,4 +793,44 @@ PY
 ok "catalog_index: keeps id, derived_by, cites" "$t/keep.py" "$(cd "$(dirname "$0")" && pwd)"
 says "catalog_index: keep checked" "keep ok"
 
+# check_evidence: a decimal comma is not a thousands mark
+cat > "$t/num.py" <<'PY'
+import sys; sys.path.insert(0, sys.argv[1])
+from check_evidence import norm_numbers, num_in
+def found(token, source):
+    return num_in(norm_numbers(source), token)
+for token, source in [("0,061", "p = 0.061"), ("0.061", "p = 0,061"), ("0,061", "p = 0,061."),
+                      ("1234,567", "v 1234.567"), ("1,419", "n 1419"), ("1,419", "n 1,419"),
+                      ("1,419", "n 1 419"), ("1419", "n 1,419"), ("10,000", "n 10000"),
+                      ("1,000,500", "n 1000500"), ("24709818", "id,24709818,x")]:
+    assert found(token, source), (token, source)
+for token, source in [("0,061", "n 61"), ("0,061", "n 0061"), ("1,419", "n 1.42"),
+                      ("1234,567", "n 1234567"), ("12345678", "id,12345,678,x")]:
+    assert not found(token, source), (token, source)
+print("numbers ok")
+PY
+ok "check_evidence: decimal comma and thousands" "$t/num.py" "$(cd "$(dirname "$0")" && pwd)"
+says "check_evidence: numbers checked" "numbers ok"
+
+# a repository folder called wiki/ above a root does not make the folder above it a root
+n="$t/projects/wiki/repo/root"; mkdir -p "$n/raw/notes"
+printf '# Index\n' > "$n/_index.md"
+printf -- '---\ntitle: "Config"\n---\n' > "$n/config.md"; cp "$n/config.md" "$n/log.md"
+cp "$n/config.md" "$t/projects/wiki/repo/README.md"
+ok "root below a folder called wiki" "$here/raw_check.py" --wiki "$t/projects/wiki/repo"
+silent "files outside raw/, wiki/, output/ are not counted" "fair-not-stamped"
+
+# an unmarked root that has raw/ is still found from its wiki/ folder
+mkdir -p "$t/bare/raw" "$t/bare/wiki"
+cat > "$t/root.py" <<'PY'
+import sys; sys.path.insert(0, sys.argv[1])
+from pathlib import Path
+from fair_schema import root_of
+bare = Path(sys.argv[2]).resolve()
+assert root_of(bare / "wiki" / "a.md") == bare
+print("root ok")
+PY
+ok "root_of: unmarked root with raw/" "$t/root.py" "$here" "$t/bare"
+says "root_of: the bare root is found" "root ok"
+
 [ "$fail" = 0 ] && echo "test_fair: all passed" || { echo "test_fair: failures above"; exit 1; }

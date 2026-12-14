@@ -269,8 +269,14 @@ def norm_text(s):
     return re.sub(r"\s+", " ", s).lower()
 
 
+# A comma before three digits is a thousands mark, except where no thousands number looks like
+# that and it can only be a decimal comma: after a lone 0 ("0,061") or four or more digits
+# ("1234,567"). That also keeps fields of a CSV row apart. "1,419" stays thousands.
+THOUSANDS = re.compile(r"(?<!\d)((?:0|\d{4,}),\d{3}(?!\d))|(?<=\d),(?=\d{3}(?!\d))")
+
+
 def norm_numbers(s):
-    return re.sub(r"(?<=\d),(?=\d{3}(?!\d))", "", s)  # "~1,950h": a unit may follow the digits
+    return THOUSANDS.sub(lambda m: m.group(1) or "", s)  # "~1,950h": a unit may follow the digits
 
 
 def num_in(raw_numbers_text, token):

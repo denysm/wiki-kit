@@ -229,7 +229,8 @@ def in_scope(rel: Path) -> bool:
 def root_of(path: Path) -> Path | None:
     """The wiki root a file belongs to: the parent of its nearest raw/, wiki/ or output/
     folder that looks like a root (has _index.md, config.md or .audit/), else the parent
-    of the nearest such folder."""
+    of the nearest such folder that has raw/. So a repository folder that happens to be
+    called wiki/ does not make the folder above it a root."""
     path = path.resolve()
     fallback = None
     for d in path.parents:
@@ -237,7 +238,8 @@ def root_of(path: Path) -> Path | None:
             r = d.parent
             if (r / "_index.md").exists() or (r / "config.md").exists() or (r / ".audit").is_dir():
                 return r
-            fallback = fallback or r
+            if (r / "raw").is_dir():
+                fallback = fallback or r
     return fallback
 
 
