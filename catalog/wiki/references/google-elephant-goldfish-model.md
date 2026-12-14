@@ -8,6 +8,7 @@ version: "0.2.0"
 licence: Apache-2.0
 desk_checked: 2026-12-07
 sources:
+  - raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
@@ -27,7 +28,7 @@ summary: "Agent plugin for designing with full context and reviewing with fresh,
 sensitivity: internal
 id: "wiki:e3a1cc956675"
 derived_by: "model"
-cites: ["notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "repos:0c1702096504", "repos:53dbd869cac5"]
+cites: ["notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "repos:0c1702096504", "repos:53dbd869cac5"]
 ---
 
 # google/elephant-goldfish-model
@@ -104,6 +105,7 @@ Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/ag
 | 2026-11-25 | Four diff-review rounds on a leak-check rule that keeps a rewritten history's dropped files, lines and old commits out | `egm-lite` | Real use: 7, 6, 5, then 1 findings; P1s in rounds 1 to 3 (a new branch, re-authored content, paths with a space or quotes); round 4 passed at the P1 bar. One P1 lies outside any in-repository check and was covered by host rules and resetting old clones. | 407923 tokens, about 5.5 USD | [use record](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-retired-history-guard.md) |
 | 2026-11-26 to 2026-12-07 | 29 more diff reviews of changes in the same private native macOS app (Swift, with Python, shell and a web page) | `egm-lite` | Real use: 62 rounds, 491 findings, no round with no finding; 5 records with a P0 (among them a privacy leak in a test report and a cloud model passing a local-only allowlist). With the first summary: 46 records, 97 rounds, 676 findings. Reviews at `ef27af6` hold for `v0.2.0` (same rubric and contract). | about 2.26 million subagent tokens in the 11 records that counted them | [summary record](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md) |
 | 2026-12-08 to 2026-12-12 | 16 more diff reviews of changes in the same private native macOS app (Swift, with Python and shell) | `egm-lite` | Real use: 27 rounds, 150 findings in the 23 rounds that state a count, at least 21 P1, no P0, no round with no finding; all 7 rounds on earlier fixes found something again. | about 50,000 to 172,000 subagent tokens a round where counted | [summary record](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md) |
+| 2026-12-14 | One diff-review round on a number normaliser, a wiki root finder and four runbook rules | `egm-lite` | Real use: 2 findings, both P2, both fixed with tests |
 | 2026-11-25 | One diff-review round on a skill router turned from a flat list of method packages into a tree with a map script and a CI check | `egm-lite` | Real use: 9 findings (2 P1: a crash on a Windows code page, a package that vanished from routing when its division had no parent row), all fixed after the owner's triage; no second round. | 130736 tokens, about 2.1 USD | [use record](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md) |
 
 ## Verdict
@@ -123,6 +125,7 @@ No verdict for the repository as a whole: its parts are read from the clone one 
 - [Desk check: google/elephant-goldfish-model 0.2.0](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md): delta from the parts read before to `v0.2.0`; personas and standards unchanged, `egm-lite` preamble only, new `egm-in-chat`, no new network call.
 - [Desk check: google/elephant-goldfish-model 0.1.1](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md): every part read from the clone, freshness through the GitHub API, the kit's use of it.
 - [Use record: comprehension persona, reviewing a catalog design document](../../raw/notes/trials/2026-11-21-egm-comprehension-catalog-design-review.md): the real use behind `comprehension` being in use and the Tried row.
+- [Use record: egm-lite, one diff-review round on a number normaliser and a root finder](../../raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md): 2 P2 findings, both fixed.
 - [Use record summary: egm-lite, 16 more diff reviews on the same private app](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md): totals for 2026-12-08 to 2026-12-12 (27 rounds, 150 findings counted, at least 21 P1).
 - [Use record summary: egm-lite, 29 more diff reviews on the same private app](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md): totals for 2026-11-26 to 2026-12-07 (62 rounds, 491 findings) and with the first summary (46 records, 97 rounds, 676 findings).
 - [Use record summary: egm-lite, 17 diff reviews on a private native macOS app](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md): totals of the per-change records kept in the owner's private repository; the source of `egm-lite` being in use and of its re-read at `ef27af6`.

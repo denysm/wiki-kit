@@ -11,6 +11,7 @@ sources:
   - raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
   - raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md
+  - raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md
   - raw/repos/blader-humanizer-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
@@ -26,7 +27,7 @@ summary: "Generated area page: cards and parts that serve writing documents and 
 sensitivity: internal
 id: "wiki:1c9767181656"
 derived_by: "model"
-cites: ["data:e63e43a5a4bf", "notes:0625ce258b81", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "repos:0c1702096504", "repos:13c3cd266d02", "repos:53dbd869cac5", "repos:5aac181cf8f8", "repos:66bdeb5db8f3"]
+cites: ["data:e63e43a5a4bf", "notes:0625ce258b81", "notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "repos:0c1702096504", "repos:13c3cd266d02", "repos:53dbd869cac5", "repos:5aac181cf8f8", "repos:66bdeb5db8f3"]
 ---
 
 # Writing documents and articles
@@ -68,6 +69,7 @@ Neighbouring areas: [Converting documents and recordings](area-converting-docume
 - [raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-11-25-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md)
 - [raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md)
+- [raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md](../../raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md)
 - [raw/repos/blader-humanizer-desk-check-2026-11-21.md](../../raw/repos/blader-humanizer-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
