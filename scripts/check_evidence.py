@@ -74,7 +74,7 @@ import fair_schema as fs  # noqa: E402
 SKIP_SECTIONS = {"sources", "see also"}
 # a dotted version of three or more parts ("0.2.1") is one token, searched word for word;
 # split at the first dot it would ask the sources for a standalone "0.2"
-NUM = re.compile(r"(?<![\w./:#-])(\d{1,3}(?:,\d{3})+|\d+(?:\.\d+){2,}|\d+(?:[.,]\d+)?)(?![.,]\d)(?![\w-]*[/\\])")  # no cut-off piece of "198.51.100.0/24"
+NUM = re.compile(r"(?<![\w./:#-])([1-9]\d{0,2}(?:,\d{3})+(?!\d)|\d+(?:\.\d+){2,}|\d+(?:[.,]\d+)?)(?![.,]\d)(?![\w-]*[/\\])")  # no cut-off piece of "198.51.100.0/24"
 ISO = re.compile(r"\b(20\d\d-\d\d-\d\d)\b")
 QUOTE = re.compile(r"“([^“”\n]{20,}?)”|(?<![\w*])\"([^\"\n]{20,}?)\"(?![\w])")
 MDLINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")

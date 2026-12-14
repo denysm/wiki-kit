@@ -807,6 +807,10 @@ for token, source in [("0,061", "p = 0.061"), ("0.061", "p = 0,061"), ("0,061", 
 for token, source in [("0,061", "n 61"), ("0,061", "n 0061"), ("1,419", "n 1.42"),
                       ("1234,567", "n 1234567"), ("12345678", "id,12345,678,x")]:
     assert not found(token, source), (token, source)
+from check_evidence import NUM
+for text, tokens in [("p = 0,0136.", ["0,0136"]), ("$0,0001988", ["0,0001988"]), ("n 1,4190", ["1,4190"]),
+                     ("n 1,419 and 1,000,500", ["1,419", "1,000,500"])]:
+    assert NUM.findall(text) == tokens, (text, NUM.findall(text))
 print("numbers ok")
 PY
 ok "check_evidence: decimal comma and thousands" "$t/num.py" "$(cd "$(dirname "$0")" && pwd)"
