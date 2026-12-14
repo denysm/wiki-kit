@@ -1,6 +1,6 @@
 """Transcribe a meeting recording locally with whisper.cpp and attach speakers from a Teams transcript.
 
-Usage: meeting2md.py <recording.mp4|.wav> <out.md> [--teams teams_transcript.md] [--lang ru]
+Usage: meeting2md.py <recording.mp4|.wav> <out.md> [--teams teams_transcript.md|.vtt] [--lang ru]
                      [--model ~/.cache/whisper-cpp/ggml-large-v3-turbo.bin] [--prompt "names, terms"]
                      [--frames DIR] [--scene 0.25]
 
@@ -9,7 +9,8 @@ Keep DIR next to the recording, wherever the recording is archived, named "<reco
 
 Steps: ffmpeg extracts 16 kHz mono audio to a temp dir; whisper-cli (Metal) transcribes it to JSON;
 segments are grouped into speaker blocks using the "Name   m:ss" turn lines of the Teams transcript
-(a label can be off at a turn boundary); without --teams every block is "Speaker".
+or the cues of its .vtt download (a label can be off at a turn boundary); without --teams every
+block is "Speaker".
 Writes the body only: "**Speaker** [m:ss]" + text.
 Add frontmatter yourself (or with doc2md conventions). No model tokens are spent.
 58 minutes of audio took about 2.5 minutes on an M4 Pro with large-v3-turbo.
@@ -20,9 +21,21 @@ import argparse, json, os, re, shutil, subprocess, tempfile
 
 
 def turns_from_teams(path):
-    turns = []
-    for line in open(path, encoding="utf-8"):
-        m = re.match(r"^(.+?)\s{2,}(?:(\d+):)?(\d+):(\d{2})\s*$", line.rstrip("\n"))
+    """(second, name) turns from a Teams transcript: the .docx export as text ("Name   m:ss" lines)
+    or the .vtt download (a "hh:mm:ss.mmm --> ..." cue line, then "<v Name>text</v>")."""
+    turns, cue = [], None
+    for line in open(path, encoding="utf-8-sig"):
+        line = line.rstrip("\n")
+        m = re.match(r"^(?:(\d+):)?(\d{1,2}):(\d{2})[.,]\d+\s+-->", line)
+        if m:
+            cue = int(m.group(1) or 0) * 3600 + int(m.group(2)) * 60 + int(m.group(3))
+            continue
+        m = re.match(r"^<v\s+([^>]+)>", line)
+        if m and cue is not None:
+            turns.append((cue, m.group(1).strip()))
+            cue = None
+            continue
+        m = re.match(r"^(.+?)\s{2,}(?:(\d+):)?(\d+):(\d{2})\s*$", line)
         if m:
             s = int(m.group(2) or 0) * 3600 + int(m.group(3)) * 60 + int(m.group(4))
             turns.append((s, m.group(1).strip()))

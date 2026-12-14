@@ -31,7 +31,7 @@ Transcribe before any compile. Run `meeting2md.py` once, compile once from the W
      https://huggingface.co/ggerganov/whisper.cpp/resolve/main/ggml-large-v3-turbo.bin
    ```
 
-3. Download the Teams transcript of the meeting and convert it to text (for example `doc2md.py` for the `.docx`). The script reads only its turn lines: a speaker name, two or more spaces, a time (`Name   13:57`).
+3. Download the Teams transcript of the meeting and convert it to text (for example `doc2md.py` for the `.docx`). The script reads only its turn lines: a speaker name, two or more spaces, a time (`Name   13:57`). A `.vtt` download works as it is: the script takes the speaker of each cue.
 
 ## Run
 
