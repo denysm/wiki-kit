@@ -2,7 +2,12 @@
 
 Usage: meeting2md.py <recording.mp4|.wav> <out.md> [--teams teams_transcript.md|.vtt] [--lang ru]
                      [--model ~/.cache/whisper-cpp/ggml-large-v3-turbo.bin] [--prompt "names, terms"]
-                     [--frames DIR] [--scene 0.25]
+                     [--frames DIR] [--scene 0.25] [--max-context 0] [--entropy 2.8]
+
+--max-context 0 and --entropy 2.8 (whisper-cli -mc / -et) are the defaults: with whisper.cpp's own
+defaults (-mc -1, -et 2.40) a long call can start repeating one phrase in a loop from some minute on,
+because each window is decoded with the previous text as context. Pass --max-context -1 --entropy 2.4
+to get whisper.cpp's behaviour back.
 
 --frames DIR also saves scene-change frames (screen share) as f_NNN_MMmSSs.jpg plus timestamps.tsv.
 Keep DIR next to the recording, wherever the recording is archived, named "<recording stem>-frames".
@@ -69,12 +74,17 @@ def main():
     ap.add_argument("--prompt", default="")
     ap.add_argument("--frames", help="save scene-change frames into this folder")
     ap.add_argument("--scene", type=float, default=0.25)
+    ap.add_argument("--max-context", type=int, default=0,
+                    help="whisper-cli -mc: text context tokens carried between windows (0 stops repetition loops)")
+    ap.add_argument("--entropy", type=float, default=2.8,
+                    help="whisper-cli -et: entropy threshold for decoder fallback (higher re-decodes repetitive text)")
     a = ap.parse_args()
     with tempfile.TemporaryDirectory() as d:
         wav = os.path.join(d, "a.wav")
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", a.recording, "-vn", "-ac", "1", "-ar", "16000",
                         "-c:a", "pcm_s16le", wav], check=True)
-        cmd = ["whisper-cli", "-m", a.model, "-f", wav, "-l", a.lang, "-t", "10", "-oj", "-of", os.path.join(d, "w")]
+        cmd = ["whisper-cli", "-m", a.model, "-f", wav, "-l", a.lang, "-t", "10",
+               "-mc", str(a.max_context), "-et", str(a.entropy), "-oj", "-of", os.path.join(d, "w")]
         if a.prompt:
             cmd += ["--prompt", a.prompt]
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)

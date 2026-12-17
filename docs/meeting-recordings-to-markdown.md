@@ -46,6 +46,7 @@ python3 -I scripts/meeting2md.py "recording.mp4" out.md \
 - `--prompt` is the cheapest accuracy gain: list the participants' names and the product and tool names that will come up.
 - `--frames DIR` saves a JPEG each time the picture changes (`f_NNN_MMmSSs.jpg`) and `timestamps.tsv`. Keep the folder next to the recording, named `<recording stem>-frames`. `--scene` sets the threshold (default `0.25`; lower gives more frames).
 - Without `--teams` every block is labelled `Speaker`.
+- `--max-context 0` and `--entropy 2.8` are on by default (whisper-cli `-mc` / `-et`). With whisper.cpp's own values a 23-minute call started repeating one phrase from minute 3:30 to the end; without context carried between windows the same recording came out clean. Pass `--max-context -1 --entropy 2.4` only to compare.
 
 The output is the body only: one block per speaker turn, `**Name** [m:ss]` and the text. Add the raw source frontmatter yourself (`source`, `authors`, `source_date`, `ingested`), and say in `source` that the text is a local Whisper transcript with speakers taken from the platform transcript.
 
