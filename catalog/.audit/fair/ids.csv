@@ -35,6 +35,7 @@ notes:fa0c46b4304f,raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md,s
 notes:fea1061a4eb3,raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md,session,2026-12-12,internal
 notes:5836b467b292,raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md,session,2026-12-12,internal
 notes:0efb86d5c07b,raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md,session,2026-12-14,internal
+notes:a4006b8afdac,raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md,session,2026-12-22,internal
 repos:4c464fbb4897,raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md,https://github.com/a2ui-project/a2ui/tree/cli-v0.4.0,2026-11-17,internal
 repos:3af09b4b2cc8,raw/repos/agemagician-prottrans-desk-check-2026-11-21.md,https://github.com/agemagician/ProtTrans/tree/1.0,2021-03-24,internal
 repos:defcddf20abc,raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md,https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer,2026-11-21,internal
@@ -45,6 +46,7 @@ repos:5aac181cf8f8,raw/repos/blader-humanizer-desk-check-2026-11-21.md,https://g
 repos:fdc175619925,raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md,https://github.com/colbymchenry/codegraph/tree/v1.6.4,2026-11-20,internal
 repos:fb12a2bcdd30,raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md,https://github.com/dauparas/ProteinMPNN/tree/v1.0.1,2022-08-19,internal
 repos:ab2c9aec325b,raw/repos/deepchem-deepchem-desk-check-2026-11-21.md,https://github.com/deepchem/deepchem/tree/2.8.0,2024-04-03,internal
+repos:3c536cb26d12,raw/repos/duckdb-duckdb-desk-check-2026-12-22.md,https://github.com/duckdb/duckdb/tree/v2.0.1,2026-11-20,internal
 repos:1afbea0502c3,raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md,https://github.com/espeak-ng/espeak-ng,2026-12-10,internal
 repos:5202afe1b786,raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md,https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft,2021-12-10,internal
 repos:a4b14dfdda82,raw/repos/facebookresearch-esm-desk-check-2026-11-21.md,https://github.com/facebookresearch/esm/tree/v1.0.3,2022-10-18,internal
@@ -100,6 +102,7 @@ wiki:00aff48a0748,wiki/references/baai-bge-m3.md,,2026-11-21,internal
 wiki:bae0ec343da1,wiki/references/blader-humanizer.md,,2026-11-21,internal
 wiki:4e9008685e48,wiki/references/colbymchenry-codegraph.md,,2026-11-21,internal
 wiki:783ea362ec46,wiki/references/dauparas-proteinmpnn.md,,2026-11-21,internal
+wiki:7be7b22b0a48,wiki/references/duckdb-duckdb.md,,2026-12-22,internal
 wiki:ab08104732e5,wiki/references/emotion2vec-emotion2vec-plus-large.md,,2026-11-23,internal
 wiki:2646fdb855d4,wiki/references/espeak-ng-espeak-ng.md,,2026-12-12,internal
 wiki:b1387345878e,wiki/references/facebook-wav2vec2-xlsr-53-espeak-cv-ft.md,,2026-12-12,internal

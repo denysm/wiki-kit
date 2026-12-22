@@ -7,6 +7,8 @@ sources:
   - raw/notes/trials/2026-11-21-embeddinggemma-2-q8-0-llama-server-index.md
   - raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md
   - raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md
+  - raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md
+  - raw/repos/duckdb-duckdb-desk-check-2026-12-22.md
   - raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md
   - raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md
   - raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md
@@ -15,11 +17,11 @@ sources:
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-11-21
+updated: 2026-12-22
 tags: [catalog, area, area-knowledge-bases]
-confidence: high
+confidence: medium
 volatility: hot
-verified: 2026-11-21
+verified: 2026-12-22
 summary: "Generated area page: cards and parts that serve knowledge bases tasks, with their status."
 sensitivity: internal
 id: "wiki:31d00c5c152f"
@@ -37,6 +39,12 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 
 | Card | Part | Status |
 |------|------|--------|
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | Access settings | tried |
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | Extensions fetched on demand | listed |
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | Python client `duckdb` | tried |
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | `json` extension | tried |
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | `parquet` extension | tried |
+| [duckdb/duckdb](../references/duckdb-duckdb.md) | `read_csv` | tried |
 | [google/embeddinggemma-2](../references/google-embeddinggemma-2.md) | `embeddinggemma-2:270m-q8_0-text` | in use |
 | [karpathy LLM Wiki gist](../references/karpathy-llm-wiki-gist.md) | Obsidian as viewer | reference |
 | [karpathy LLM Wiki gist](../references/karpathy-llm-wiki-gist.md) | compounding wiki | reference |
@@ -97,6 +105,7 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [[task-index|Task index]] ([Task index](task-index.md))
 - [[area-search-and-embeddings|Search and embeddings]] ([Search and embeddings](area-search-and-embeddings.md))
 - [[area-converting-documents-and-recordings|Converting documents and recordings]] ([Converting documents and recordings](area-converting-documents-and-recordings.md))
+- [[duckdb-duckdb|duckdb/duckdb]] ([duckdb/duckdb](../references/duckdb-duckdb.md))
 - [[google-embeddinggemma-2|google/embeddinggemma-2]] ([google/embeddinggemma-2](../references/google-embeddinggemma-2.md))
 - [[karpathy-llm-wiki-gist|karpathy LLM Wiki gist]] ([karpathy LLM Wiki gist](../references/karpathy-llm-wiki-gist.md))
 - [[nashsu-llm-wiki|nashsu/llm_wiki]] ([nashsu/llm_wiki](../references/nashsu-llm-wiki.md))
@@ -112,6 +121,8 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [raw/notes/trials/2026-11-21-embeddinggemma-2-q8-0-llama-server-index.md](../../raw/notes/trials/2026-11-21-embeddinggemma-2-q8-0-llama-server-index.md)
 - [raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md](../../raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md)
 - [raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md](../../raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md)
+- [raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md](../../raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md)
+- [raw/repos/duckdb-duckdb-desk-check-2026-12-22.md](../../raw/repos/duckdb-duckdb-desk-check-2026-12-22.md)
 - [raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md](../../raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md)
 - [raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md](../../raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md)
 - [raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md](../../raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md)

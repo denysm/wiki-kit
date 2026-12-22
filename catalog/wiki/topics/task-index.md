@@ -38,6 +38,7 @@ sources:
   - raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md
   - raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md
   - raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md
+  - raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md
   - raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md
   - raw/repos/agemagician-prottrans-desk-check-2026-11-21.md
   - raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md
@@ -47,6 +48,7 @@ sources:
   - raw/repos/blader-humanizer-desk-check-2026-11-21.md
   - raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md
   - raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md
+  - raw/repos/duckdb-duckdb-desk-check-2026-12-22.md
   - raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md
   - raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md
   - raw/repos/facebookresearch-esm-desk-check-2026-11-21.md
@@ -93,11 +95,11 @@ sources:
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-12-12
+updated: 2026-12-22
 tags: [catalog, area, task-index]
 confidence: low
 volatility: hot
-verified: 2026-12-12
+verified: 2026-12-22
 summary: "Generated entry to the catalog: one table per area, each task in the words an agent arrives with, the part to open, its status, and why a rejected part is not the answer."
 sensitivity: internal
 id: "wiki:217651ae8ee1"
@@ -238,6 +240,10 @@ Area page: [Knowledge bases](area-knowledge-bases.md).
 
 | Task | Go to | Status | Not this, because |
 |------|-------|--------|-------------------|
+| Query a knowledge base's frontmatter and identifier tables with SQL: counts, joins, drift between files and tables | [duckdb/duckdb: Python client `duckdb`, `read_csv`, `json` extension](../references/duckdb-duckdb.md) | tried |  |
+| Hand a knowledge base's metadata to a data warehouse as Parquet files | [duckdb/duckdb: `parquet` extension](../references/duckdb-duckdb.md) | tried |  |
+| Run SQL over local files with no network and no file access outside named folders | [duckdb/duckdb: Access settings](../references/duckdb-duckdb.md) | tried |  |
+| Read remote files, Delta or Iceberg tables from SQL | [duckdb/duckdb: Extensions fetched on demand](../references/duckdb-duckdb.md) | listed |  |
 | Add search by meaning to an agent-maintained knowledge base, with words as the fallback when the server is off | [google/embeddinggemma-2: `embeddinggemma-2:270m-q8_0-text`](../references/google-embeddinggemma-2.md) | in use |  |
 | Understand why an agent-maintained wiki beats retrieval on every question | [karpathy LLM Wiki gist: compounding wiki](../references/karpathy-llm-wiki-gist.md) | reference |  |
 | Decide what the agent may change and what stays immutable | [karpathy LLM Wiki gist: three layers](../references/karpathy-llm-wiki-gist.md) | reference |  |
@@ -682,6 +688,7 @@ Area page: [Science](area-science.md).
 - [raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md](../../raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-tutor.md)
 - [raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md](../../raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md)
 - [raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md](../../raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md)
+- [raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md](../../raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md)
 - [raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md](../../raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md)
 - [raw/repos/agemagician-prottrans-desk-check-2026-11-21.md](../../raw/repos/agemagician-prottrans-desk-check-2026-11-21.md)
 - [raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md](../../raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md)
@@ -691,6 +698,7 @@ Area page: [Science](area-science.md).
 - [raw/repos/blader-humanizer-desk-check-2026-11-21.md](../../raw/repos/blader-humanizer-desk-check-2026-11-21.md)
 - [raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md](../../raw/repos/colbymchenry-codegraph-desk-check-2026-11-21.md)
 - [raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md](../../raw/repos/dauparas-proteinmpnn-desk-check-2026-11-21.md)
+- [raw/repos/duckdb-duckdb-desk-check-2026-12-22.md](../../raw/repos/duckdb-duckdb-desk-check-2026-12-22.md)
 - [raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md](../../raw/repos/espeak-ng-espeak-ng-desk-check-2026-12-12.md)
 - [raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md](../../raw/repos/facebook-wav2vec2-xlsr-53-espeak-cv-ft-desk-check-2026-12-12.md)
 - [raw/repos/facebookresearch-esm-desk-check-2026-11-21.md](../../raw/repos/facebookresearch-esm-desk-check-2026-11-21.md)
