@@ -14,6 +14,7 @@ sources:
   - raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md
   - raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md
   - raw/repos/ollama-ollama-desk-check-2026-11-21.md
+  - raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
@@ -26,7 +27,7 @@ summary: "Generated area page: cards and parts that serve knowledge bases tasks,
 sensitivity: internal
 id: "wiki:31d00c5c152f"
 derived_by: "model"
-cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:2980a714c783", "notes:5214b372e5dd", "notes:d3d66676d776", "repos:12f20797e47a", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
+cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:2980a714c783", "notes:5214b372e5dd", "notes:a4006b8afdac", "notes:d3d66676d776", "repos:12f20797e47a", "repos:3c536cb26d12", "repos:456dd15c34b9", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
 ---
 
 # Knowledge bases
@@ -91,6 +92,19 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 | [nvk/llm-wiki](../references/nvk-llm-wiki.md) | `wiki` | in use |
 | [nvk/llm-wiki](../references/nvk-llm-wiki.md) | query-lite skill `wiki-query` | candidate |
 | [ollama/ollama](../references/ollama-ollama.md) | `/v1/embeddings` | in use |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `okf-consume` skill | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `scan.py` | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `validate.py` | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | actors | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | attested computations | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | bundle and concepts | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | conformance | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | extension keys | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | index files and bundle metadata | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | lifecycle | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | provenance | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | reference agent | listed |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | trust | candidate |
 | [tobi/qmd](../references/tobi-qmd.md) | `collection` | candidate |
 | [tobi/qmd](../references/tobi-qmd.md) | `context` | candidate |
 | [tobi/qmd](../references/tobi-qmd.md) | `get` | candidate |
@@ -111,6 +125,7 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [[nashsu-llm-wiki|nashsu/llm_wiki]] ([nashsu/llm_wiki](../references/nashsu-llm-wiki.md))
 - [[nvk-llm-wiki|nvk/llm-wiki]] ([nvk/llm-wiki](../references/nvk-llm-wiki.md))
 - [[ollama-ollama|ollama/ollama]] ([ollama/ollama](../references/ollama-ollama.md))
+- [[open-knowledge-format-open-knowledge-format|open-knowledge-format/open-knowledge-format (OKF)]] ([open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md))
 - [[tobi-qmd|tobi/qmd]] ([tobi/qmd](../references/tobi-qmd.md))
 - [[ygavrilov-claude-code-kit|ygavrilov/claude-code-kit]] ([ygavrilov/claude-code-kit](../references/ygavrilov-claude-code-kit.md))
 
@@ -128,5 +143,6 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md](../../raw/repos/nashsu-llm-wiki-desk-check-2026-11-21.md)
 - [raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md](../../raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md)
 - [raw/repos/ollama-ollama-desk-check-2026-11-21.md](../../raw/repos/ollama-ollama-desk-check-2026-11-21.md)
+- [raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md](../../raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md)
 - [raw/repos/tobi-qmd-desk-check-2026-11-21.md](../../raw/repos/tobi-qmd-desk-check-2026-11-21.md)
 - [raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md](../../raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md)

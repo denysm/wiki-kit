@@ -31,3 +31,5 @@
 ## [2026-12-12] ingest | Learning languages: new area; 3 desk checks (wav2vec2-xlsr-53-espeak-cv-ft, cmubye-phoneme-encoder, espeak-ng), 3 cards, 1 trial record (confusable word pairs; xlsr-53-espeak and espeak-ng in use, cmubye tried)
 
 ## [2026-12-12] trial | egm-lite summary 2026-12-08 to 2026-12-12: 16 more private-app use records, 27 rounds, 150 findings in the 23 rounds that state a count → raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md; egm card Tried row
+
+## [2026-12-22] desk check | open-knowledge-format/open-knowledge-format OKF v0.3 at 527e81aff559 → raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md; card wiki/references/open-knowledge-format-open-knowledge-format.md (kind pattern, parts candidate or listed); task index and area page regenerated

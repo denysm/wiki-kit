@@ -81,6 +81,7 @@ repos:66bdeb5db8f3,raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md,https://githu
 repos:1d77266c71b8,raw/repos/obra-superpowers-desk-check-2026-11-21.md,https://github.com/obra/superpowers/tree/v7.0.2,2026-11-03,internal
 repos:c5356c4ce5ae,raw/repos/ollama-ollama-desk-check-2026-11-21.md,https://github.com/ollama/ollama/tree/v0.40.17,2026-11-10,internal
 repos:ccdfee648b2a,raw/repos/onnxruntime-onnxruntime-desk-check-2026-11-21.md,https://pypi.org/project/onnxruntime/1.32.0/,2026-11-13,internal
+repos:456dd15c34b9,raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md,https://github.com/open-knowledge-format/open-knowledge-format/blob/527e81aff559/SPEC.md,2026-11-18,internal
 repos:729d7e584c31,raw/repos/pransfrance-cmubye-phoneme-encoder-desk-check-2026-12-12.md,https://huggingface.co/Pransfrance/cmubye-phoneme-encoder,2026-08-04,internal
 repos:bd05681a826a,raw/repos/py-pdf-pypdf-desk-check-2026-11-21.md,https://github.com/py-pdf/pypdf/tree/7.1.1,2026-11-18,internal
 repos:a5b87cfabb7f,raw/repos/python-openxml-python-docx-desk-check-2026-11-21.md,https://github.com/python-openxml/python-docx/tree/e454546,2025-06-16,internal
@@ -136,6 +137,7 @@ wiki:cba584545ae5,wiki/references/nvk-llm-wiki.md,,2026-11-21,internal
 wiki:5702f915b8ff,wiki/references/obra-superpowers.md,,2026-11-21,internal
 wiki:cfaedc2c0338,wiki/references/ollama-ollama.md,,2026-11-21,internal
 wiki:bc0e91989f37,wiki/references/onnxruntime-onnxruntime.md,,2026-11-21,internal
+wiki:f3f470c6e208,wiki/references/open-knowledge-format-open-knowledge-format.md,,2026-12-22,internal
 wiki:eba20245b534,wiki/references/pransfrance-cmubye-phoneme-encoder.md,,2026-12-12,internal
 wiki:2c25b14d0c17,wiki/references/py-pdf-pypdf.md,,2026-11-21,internal
 wiki:93ddec20d7b6,wiki/references/python-openxml-python-docx.md,,2026-11-21,internal
@@ -151,7 +153,7 @@ wiki:83a9c244f0cf,wiki/topics/area-building-interfaces-for-agents.md,,2026-11-21
 wiki:9235e3def638,wiki/topics/area-building-skills-and-plugins.md,,2026-11-21,internal
 wiki:7783948501b5,wiki/topics/area-converting-documents-and-recordings.md,,2026-12-12,internal
 wiki:4e1d08f7b65e,wiki/topics/area-designing-something-new.md,,2026-12-12,internal
-wiki:31d00c5c152f,wiki/topics/area-knowledge-bases.md,,2026-11-21,internal
+wiki:31d00c5c152f,wiki/topics/area-knowledge-bases.md,,2026-12-22,internal
 wiki:d1db6a07041d,wiki/topics/area-learning-languages.md,,2026-12-12,internal
 wiki:10fc83afcda7,wiki/topics/area-live-speech-and-calls.md,,2026-12-12,internal
 wiki:490e9a148fae,wiki/topics/area-science-bioinformatics-and-genomics.md,,2026-11-21,internal
@@ -179,4 +181,4 @@ wiki:021e58d11a5f,wiki/topics/area-search-and-embeddings.md,,2026-11-21,internal
 wiki:01be2fcb64e2,wiki/topics/area-verifying-code.md,,2026-11-21,internal
 wiki:76164ea57058,wiki/topics/area-writing-code-with-agents.md,,2026-12-12,internal
 wiki:1c9767181656,wiki/topics/area-writing-documents-and-articles.md,,2026-12-12,internal
-wiki:217651ae8ee1,wiki/topics/task-index.md,,2026-12-12,internal
+wiki:217651ae8ee1,wiki/topics/task-index.md,,2026-12-22,internal
