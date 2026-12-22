@@ -500,6 +500,35 @@ def apply_fixes(path, todo):
     return changed
 
 
+def uncompiled_raws(root):
+    """Raw files of a wiki root that no article cites in `sources:` and that
+    wiki/references/uncompiled-source-coverage.md does not name: the coverage rule,
+    also used by ll_file.py to suggest a compile."""
+    root = os.path.abspath(root)
+    wiki = os.path.join(root, "wiki")
+    cited = set()
+    for dp, _, fns in os.walk(wiki):
+        for fn in fns:
+            if fn.endswith(".md") and not fn.startswith("_"):
+                with open(os.path.join(dp, fn), encoding="utf-8", errors="replace") as fh:
+                    fm, _, _ = split_frontmatter(fh.read())
+                for s in fm.get("sources") or []:
+                    cited.add(os.path.normpath(os.path.join(root, s)))
+    cov = os.path.join(wiki, "references", "uncompiled-source-coverage.md")
+    cov_text = ""
+    if os.path.isfile(cov):
+        with open(cov, encoding="utf-8", errors="replace") as fh:
+            cov_text = fh.read()
+    out = []
+    for dp, _, fns in os.walk(os.path.join(root, "raw")):
+        for fn in fns:
+            if fn.endswith(".md") and not fn.startswith("_"):
+                r = os.path.join(dp, fn)
+                if os.path.normpath(r) not in cited and fn not in cov_text:
+                    out.append(r)
+    return sorted(out)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("roots", nargs="+")
@@ -543,20 +572,14 @@ def main():
                     arts.append(os.path.join(dp, fn))
         slugs = {os.path.splitext(os.path.basename(p))[0] for p in arts}
         raw_dir = os.path.join(root, "raw")
-        raws = []
         for dp, _, fns in os.walk(raw_dir):
             for fn in fns:
                 if fn.endswith(".md") and not fn.startswith("_"):
-                    raws.append(os.path.join(dp, fn))
                     slugs.add(os.path.splitext(fn)[0])
-        cited = set()
         fair = Fair(root)
         for p in sorted(arts):
             n_articles += 1
             check(root, p, slugs, fair)
-            fm, _, _ = split_frontmatter(open(p, encoding="utf-8", errors="replace").read())
-            for s in fm.get("sources") or []:
-                cited.add(os.path.normpath(os.path.join(root, s)))
         if a.output:
             # output/ artifacts get the same evidence checks; they do not count for raw coverage
             for dp, _, fns in os.walk(os.path.join(root, "output")):
@@ -565,12 +588,9 @@ def main():
                         n_articles += 1
                         check(root, os.path.join(dp, fn), slugs, fair)
         if not a.no_coverage:
-            cov = os.path.join(wiki, "references", "uncompiled-source-coverage.md")
-            cov_text = open(cov, encoding="utf-8", errors="replace").read() if os.path.isfile(cov) else ""
-            for r in sorted(raws):
-                if os.path.normpath(r) not in cited and os.path.basename(r) not in cov_text:
-                    findings.append({"file": os.path.relpath(r, root), "line": 1, "severity": "warn",
-                                     "rule": "raw-not-cited", "msg": "cited by no article and not in uncompiled-source-coverage.md"})
+            for r in uncompiled_raws(root):
+                findings.append({"file": os.path.relpath(r, root), "line": 1, "severity": "warn",
+                                 "rule": "raw-not-cited", "msg": "cited by no article and not in uncompiled-source-coverage.md"})
 
     findings.sort(key=lambda f: (f["severity"] != "error", f["file"], f["line"]))
     errors = sum(f["severity"] == "error" for f in findings)

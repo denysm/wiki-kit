@@ -22,6 +22,9 @@ From its frontmatter (title, summary, tags, ingested/updated, source_date, lesso
   `ll: <topic> — N lessons: <theme>` (+ `; docs: README state`) with a Co-Authored-By
   line (--co-author, else $WIKI_KIT_CO_AUTHOR, else "Claude <noreply@anthropic.com>";
   "" for none); --push pushes after it. Other staged changes stay out of the commit.
+- a last line `compile:` counts the wiki's raw files that no article cites (the
+  check_evidence.py coverage rule, NOTE included) and suggests /wiki:compile when there
+  are at least --compile-threshold of them (default 10; 0 drops the line).
 
 A row whose link already points to NOTE, a log line naming it and a bullet already in
 the section are left alone, so a second run adds nothing.
@@ -251,6 +254,8 @@ def main() -> int:
     ap.add_argument("--co-author", help="Co-Authored-By value; empty string for none")
     ap.add_argument("--message", help="first line of the commit message instead of the generated one")
     ap.add_argument("--apply", action="store_true", help="write and commit; without it only print the plan")
+    ap.add_argument("--compile-threshold", type=int, default=10,
+                    help="suggest /wiki:compile from this many raw files cited by no article (0: no line)")
     a = ap.parse_args()
 
     note = Path(os.path.abspath(a.note))
@@ -362,7 +367,25 @@ def main() -> int:
         print("dry run: nothing written" + ("" if changes else ", nothing to change") + "; add --apply to write")
     else:
         print(f"applied: {len(changes)} file(s) changed")
+    if a.compile_threshold > 0:
+        compile_line(wiki, a.compile_threshold)
     return 0
+
+
+def compile_line(wiki: Path, threshold: int) -> None:
+    """Print how many raw files no article cites yet, and suggest a compile at the threshold."""
+    try:
+        from check_evidence import uncompiled_raws
+        n = len(uncompiled_raws(wiki))
+    except Exception as e:  # the filing is done; a failed count must not fail the run
+        print(f"compile: count failed ({type(e).__name__}: {e})")
+        return
+    topic = wiki.name
+    if n >= threshold:
+        print(f"compile: {plural(n, 'raw file')} in {topic} cited by no article (threshold {threshold}): "
+              f"run /wiki:compile on {topic} in a new session")
+    else:
+        print(f"compile: {plural(n, 'raw file')} in {topic} cited by no article (below {threshold}): not yet")
 
 
 if __name__ == "__main__":

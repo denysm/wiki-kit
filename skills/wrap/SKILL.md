@@ -2,7 +2,7 @@
 name: wrap
 description: "Close the session in one word: writes the lessons note in the /wiki:ll format and files it with one script call (notes index, log, the project's state note, commit), pushes where the project's rules say, rebuilds the search index only after a large import, then gives a pasteable prompt for the next chat and the budget report. Use when the user ends the work, in any wording (en): wrap up, wrap, that's it, we're done, end of session, close the session, digest this chat, finish. (ru): итог, финиш, подведи итог, конец, закрываем, сворачиваемся, закругляемся, ну всё, на сегодня всё, переварить чат, переварить в вики. (uk): підсумок, кінець, закриваємо, згортаємось, на сьогодні все. Not for ending a single step inside ongoing work."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
 ---
 
 # Wrap (close the session)
@@ -112,7 +112,9 @@ python3 -I $K/ll_file.py <note> --apply --commit --co-author "<the session's Co-
   another file), checks the note and the bullets with the `raw_check.py` rules
   (exit 2, nothing written), and commits only these files as
   `ll: <topic> — N lessons: <theme>`. What is already there is not added again.
-  Without `--apply` it prints the plan.
+  Without `--apply` it prints the plan. Its last line, `compile:`, counts the
+  wiki's raw files that no article cites yet (the new note included) and says
+  when they reach `--compile-threshold` (default 10).
 - State bullets: what was done (with commit ids), what was verified and how,
   what is still open. Close an item only with its evidence. No `--state` when the
   session did not change the state.
@@ -129,11 +131,15 @@ python3 -I $K/ll_file.py <note> --apply --commit --co-author "<the session's Co-
 
 Short, in the user's language: lessons filed (topic, file, count), state
 updated, commits per repository (pushed or local), index (skipped or started),
+compile (the `compile:` count; at the threshold, one line suggesting
+`/wiki:compile` on that topic in a new session with the `wiki-compiler` agent),
 then:
 
 - **Next-chat prompt:** a fenced block the user can paste into a new chat as is:
   goal, state with commit ids and paths, the first concrete step, what not to
-  redo. No placeholders. If nothing is pending, say so instead.
+  redo. No placeholders. If nothing is pending, say so instead. When `compile:`
+  reached the threshold, the compile is the prompt if nothing more urgent is
+  pending, otherwise one line at its end.
 - **Budget:** the usage report's output from step 2 (if it failed, say so). Its
   `last answer ≈ $…` is the cost of this closing.
 - One line: the session can be cleared (`/clear`) or a new chat started.
