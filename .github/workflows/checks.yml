@@ -47,6 +47,10 @@ jobs:
         run: PY=python sh scripts/test_leak_retired.sh
       - name: FAIR layer (schema, redaction, stamping) on a synthetic wiki root
         run: PY=python sh scripts/test_fair.sh
+      - name: OKF v0.3 export and check (okf_export.py) on a synthetic wiki root and on the catalog
+        run: |
+          PY=python sh scripts/test_okf.sh
+          python -I scripts/okf_export.py export catalog --to "$(mktemp -d)/okf" --with-log
       - name: Shell syntax
         run: for f in bootstrap.sh hooks/*; do sh -n "$f" || exit 1; done
       - name: One llm-wiki plugin version (bootstrap.sh, bootstrap.ps1, README.md and every other pin)
