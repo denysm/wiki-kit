@@ -33,3 +33,7 @@
 ## [2026-12-12] trial | egm-lite summary 2026-12-08 to 2026-12-12: 16 more private-app use records, 27 rounds, 150 findings in the 23 rounds that state a count → raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md; egm card Tried row
 
 ## [2026-12-22] desk check | open-knowledge-format/open-knowledge-format OKF v0.3 at 527e81aff559 → raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md; card wiki/references/open-knowledge-format-open-knowledge-format.md (kind pattern, parts candidate or listed); task index and area page regenerated
+
+## [2026-12-22] trial | OKF v0.3 export of the catalog through the new scripts/okf_export.py (183 concepts, 0 check errors, source unchanged) → raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md; OKF card parts to tried, okf-generate to method taken
+
+## [2026-12-22] trial | egm-lite use record — two rounds on the OKF exporter (16 then 3 findings, privacy leaks fixed) → raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md; egm card Tried row; the 2026-12-14 row got its cost and record link (it failed catalog_index --validate)

@@ -36,6 +36,8 @@ notes:fea1061a4eb3,raw/notes/trials/2026-12-12-french-tts-voices-for-a-speaking-
 notes:5836b467b292,raw/notes/trials/2026-12-12-wav2vec2-phone-ctc-pronunciation-pairs.md,session,2026-12-12,internal
 notes:0efb86d5c07b,raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md,session,2026-12-14,internal
 notes:a4006b8afdac,raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md,session,2026-12-22,internal
+notes:ffa7c3eba580,raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md,session,2026-12-22,internal
+notes:200ed95107e6,raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md,session,2026-12-22,internal
 repos:4c464fbb4897,raw/repos/a2ui-project-a2ui-desk-check-2026-11-21.md,https://github.com/a2ui-project/a2ui/tree/cli-v0.4.0,2026-11-17,internal
 repos:3af09b4b2cc8,raw/repos/agemagician-prottrans-desk-check-2026-11-21.md,https://github.com/agemagician/ProtTrans/tree/1.0,2021-03-24,internal
 repos:defcddf20abc,raw/repos/apple-speech-synthesis-desk-check-2026-11-21.md,https://developer.apple.com/documentation/avfaudio/avspeechsynthesizer,2026-11-21,internal
@@ -117,7 +119,7 @@ wiki:91681ef1f34f,wiki/references/ggml-org-whisper-cpp.md,,2026-11-24,internal
 wiki:8c4d2bd891b8,wiki/references/github-spec-kit.md,,2026-11-21,internal
 wiki:5db2277a63b8,wiki/references/google-deepmind-alphafold.md,,2026-11-21,internal
 wiki:1ba55ba60c87,wiki/references/google-deepmind-code-verification.md,,2026-11-21,internal
-wiki:e3a1cc956675,wiki/references/google-elephant-goldfish-model.md,,2026-12-12,internal
+wiki:e3a1cc956675,wiki/references/google-elephant-goldfish-model.md,,2026-12-22,internal
 wiki:6d142fe0d897,wiki/references/google-embeddinggemma-2.md,,2026-11-21,internal
 wiki:7af8a486399a,wiki/references/hexgrad-kokoro-82m.md,,2026-12-12,internal
 wiki:238d45e8fa47,wiki/references/insidegui-audiocap.md,,2026-11-21,internal
@@ -152,7 +154,7 @@ wiki:b43878e680f8,wiki/references/ygavrilov-claude-code-kit.md,,2026-11-21,inter
 wiki:83a9c244f0cf,wiki/topics/area-building-interfaces-for-agents.md,,2026-11-21,internal
 wiki:9235e3def638,wiki/topics/area-building-skills-and-plugins.md,,2026-11-21,internal
 wiki:7783948501b5,wiki/topics/area-converting-documents-and-recordings.md,,2026-12-12,internal
-wiki:4e1d08f7b65e,wiki/topics/area-designing-something-new.md,,2026-12-12,internal
+wiki:4e1d08f7b65e,wiki/topics/area-designing-something-new.md,,2026-12-22,internal
 wiki:31d00c5c152f,wiki/topics/area-knowledge-bases.md,,2026-12-22,internal
 wiki:d1db6a07041d,wiki/topics/area-learning-languages.md,,2026-12-12,internal
 wiki:10fc83afcda7,wiki/topics/area-live-speech-and-calls.md,,2026-12-12,internal
@@ -179,6 +181,6 @@ wiki:bbcea11491ad,wiki/topics/area-science-scientific-databases.md,,2026-11-21,i
 wiki:7b8a973345bf,wiki/topics/area-science.md,,2026-11-21,internal
 wiki:021e58d11a5f,wiki/topics/area-search-and-embeddings.md,,2026-11-21,internal
 wiki:01be2fcb64e2,wiki/topics/area-verifying-code.md,,2026-11-21,internal
-wiki:76164ea57058,wiki/topics/area-writing-code-with-agents.md,,2026-12-12,internal
-wiki:1c9767181656,wiki/topics/area-writing-documents-and-articles.md,,2026-12-12,internal
+wiki:76164ea57058,wiki/topics/area-writing-code-with-agents.md,,2026-12-22,internal
+wiki:1c9767181656,wiki/topics/area-writing-documents-and-articles.md,,2026-12-22,internal
 wiki:217651ae8ee1,wiki/topics/task-index.md,,2026-12-22,internal

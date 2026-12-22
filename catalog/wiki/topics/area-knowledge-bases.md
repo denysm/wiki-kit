@@ -8,6 +8,7 @@ sources:
   - raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md
   - raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md
   - raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md
+  - raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md
   - raw/repos/duckdb-duckdb-desk-check-2026-12-22.md
   - raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md
   - raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md
@@ -27,7 +28,7 @@ summary: "Generated area page: cards and parts that serve knowledge bases tasks,
 sensitivity: internal
 id: "wiki:31d00c5c152f"
 derived_by: "model"
-cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:2980a714c783", "notes:5214b372e5dd", "notes:a4006b8afdac", "notes:d3d66676d776", "repos:12f20797e47a", "repos:3c536cb26d12", "repos:456dd15c34b9", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
+cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:200ed95107e6", "notes:2980a714c783", "notes:5214b372e5dd", "notes:a4006b8afdac", "notes:d3d66676d776", "repos:12f20797e47a", "repos:3c536cb26d12", "repos:456dd15c34b9", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
 ---
 
 # Knowledge bases
@@ -95,16 +96,16 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 | [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `okf-consume` skill | candidate |
 | [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `scan.py` | candidate |
 | [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | `validate.py` | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | actors | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | actors | tried |
 | [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | attested computations | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | bundle and concepts | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | conformance | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | extension keys | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | index files and bundle metadata | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | lifecycle | candidate |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | provenance | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | bundle and concepts | tried |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | conformance | tried |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | extension keys | tried |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | index files and bundle metadata | tried |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | lifecycle | tried |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | provenance | tried |
 | [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | reference agent | listed |
-| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | trust | candidate |
+| [open-knowledge-format/open-knowledge-format (OKF)](../references/open-knowledge-format-open-knowledge-format.md) | trust | tried |
 | [tobi/qmd](../references/tobi-qmd.md) | `collection` | candidate |
 | [tobi/qmd](../references/tobi-qmd.md) | `context` | candidate |
 | [tobi/qmd](../references/tobi-qmd.md) | `get` | candidate |
@@ -137,6 +138,7 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md](../../raw/notes/trials/2026-11-21-llm-wiki-engine-knowledge-bases.md)
 - [raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md](../../raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md)
 - [raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md](../../raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md)
+- [raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md](../../raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md)
 - [raw/repos/duckdb-duckdb-desk-check-2026-12-22.md](../../raw/repos/duckdb-duckdb-desk-check-2026-12-22.md)
 - [raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md](../../raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md)
 - [raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md](../../raw/repos/karpathy-llm-wiki-gist-desk-check-2026-11-21.md)
