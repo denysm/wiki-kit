@@ -316,7 +316,8 @@ def confluence_page(pid, out, tags, stats, files_dir=None, max_mb=25, convert=Fa
              "type: articles",
              f"ingested: {TODAY}",
              f"tags: [{', '.join(tags + ['confluence'])}]",
-             f"summary: {yaml_str(summary(body))}",
+             # llm-wiki lint requires a summary; a page that only holds attachments has no text
+             f"summary: {yaml_str(summary(body) or ('Confluence page with no text; attachments: ' + ', '.join(a['name'] for a in atts) if atts else 'Confluence page with no text: ' + p['title'])[:240])}",
              f"authors: [{p['version']['by'].get('displayName', 'unknown')}]",
              f"source_date: {p['version']['when'][:10]}",
              f"created: {p['history']['createdDate'][:10]}",
