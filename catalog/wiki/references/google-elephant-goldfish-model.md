@@ -8,6 +8,7 @@ version: "0.2.0"
 licence: Apache-2.0
 desk_checked: 2026-12-07
 sources:
+  - raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md
   - raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md
   - raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md
   - raw/notes/trials/2026-12-07-egm-lite-private-app-summary.md
@@ -20,7 +21,7 @@ sources:
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/notes/trials/2026-11-21-egm-comprehension-catalog-design-review.md
 created: 2026-11-21
-updated: 2026-12-22
+updated: 2026-12-25
 tags: [catalog, card, area-designing-something-new, area-writing-code-with-agents, area-writing-documents-and-articles, kind-plugin, claude-code, skills, agents, design-review, specifications]
 confidence: high
 volatility: hot
@@ -29,7 +30,7 @@ summary: "Agent plugin for designing with full context and reviewing with fresh,
 sensitivity: internal
 id: "wiki:e3a1cc956675"
 derived_by: "model"
-cites: ["notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "notes:ffa7c3eba580", "repos:0c1702096504", "repos:53dbd869cac5"]
+cites: ["notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:9e1ee27ca5f9", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "notes:ffa7c3eba580", "repos:0c1702096504", "repos:53dbd869cac5"]
 ---
 
 # google/elephant-goldfish-model
@@ -108,6 +109,7 @@ Parts: 8 skills, 10 personas in `agents/` (Claude adapters in `.claude-plugin/ag
 | 2026-12-08 to 2026-12-12 | 16 more diff reviews of changes in the same private native macOS app (Swift, with Python and shell) | `egm-lite` | Real use: 27 rounds, 150 findings in the 23 rounds that state a count, at least 21 P1, no P0, no round with no finding; all 7 rounds on earlier fixes found something again. | about 50,000 to 172,000 subagent tokens a round where counted | [summary record](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md) |
 | 2026-12-14 | One diff-review round on a number normaliser, a wiki root finder and four runbook rules | `egm-lite` | Real use: 2 findings, both P2, both fixed with tests | 69470 subagent tokens | [use record](../../raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md) |
 | 2026-12-22 | Two diff-review rounds on a new exporter from a knowledge-base topic to an open Markdown format, its test and a CI step | `egm-lite` | Real use: 16 findings, then 3 on the fixes; P0 privacy leaks of left-out files in both rounds, which the first tests had missed; 16 fixed with tests, 3 contested; no third round | 88214 and 74852 subagent tokens | [use record](../../raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md) |
+| 2026-12-25 | One diff-review round on a new timestamp warning of a bundle checker and its test | `egm-lite` | Real use: 3 findings, 1 P1 (an impossible date got two contradictory findings), 2 P2 test gaps; all fixed with tests | 60960 subagent tokens | [use record](../../raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md) |
 | 2026-11-25 | One diff-review round on a skill router turned from a flat list of method packages into a tree with a map script and a CI check | `egm-lite` | Real use: 9 findings (2 P1: a crash on a Windows code page, a package that vanished from routing when its division had no parent row), all fixed after the owner's triage; no second round. | 130736 tokens, about 2.1 USD | [use record](../../raw/notes/trials/2026-11-25-egm-lite-diff-review-skill-router-tree.md) |
 
 ## Verdict
@@ -127,6 +129,7 @@ No verdict for the repository as a whole: its parts are read from the clone one 
 - [Desk check: google/elephant-goldfish-model 0.2.0](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md): delta from the parts read before to `v0.2.0`; personas and standards unchanged, `egm-lite` preamble only, new `egm-in-chat`, no new network call.
 - [Desk check: google/elephant-goldfish-model 0.1.1](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md): every part read from the clone, freshness through the GitHub API, the kit's use of it.
 - [Use record: comprehension persona, reviewing a catalog design document](../../raw/notes/trials/2026-11-21-egm-comprehension-catalog-design-review.md): the real use behind `comprehension` being in use and the Tried row.
+- [Use record: egm-lite, one diff-review round on a new timestamp warning](../../raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md): 3 findings, 1 P1, all fixed.
 - [Use record: egm-lite, two diff-review rounds on an exporter to an open format](../../raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md): 16 then 3 findings, privacy leaks in both rounds, all fixed or contested.
 - [Use record: egm-lite, one diff-review round on a number normaliser and a root finder](../../raw/notes/trials/2026-12-14-egm-lite-diff-review-decimal-and-root.md): 2 P2 findings, both fixed.
 - [Use record summary: egm-lite, 16 more diff reviews on the same private app](../../raw/notes/trials/2026-12-12-egm-lite-private-app-summary.md): totals for 2026-12-08 to 2026-12-12 (27 rounds, 150 findings counted, at least 21 P1).

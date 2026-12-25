@@ -37,3 +37,7 @@
 ## [2026-12-22] trial | OKF v0.3 export of the catalog through the new scripts/okf_export.py (183 concepts, 0 check errors, source unchanged) → raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md; OKF card parts to tried, okf-generate to method taken
 
 ## [2026-12-22] trial | egm-lite use record — two rounds on the OKF exporter (16 then 3 findings, privacy leaks fixed) → raw/notes/trials/2026-12-22-egm-lite-diff-review-okf-exporter.md; egm card Tried row; the 2026-12-14 row got its cost and record link (it failed catalog_index --validate)
+
+## [2026-12-25] trial | OKF validate.py and scan.py from the repository, in a throwaway venv with PyYAML, on the exported catalog bundle: conformant, 0 findings; check learned okf-date-only → raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md; card: validate.py and scan.py to tried
+
+## [2026-12-25] trial | egm-lite use record — one round on the okf-date-only warning (3 findings, 1 P1) → raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md; egm card Tried row
