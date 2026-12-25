@@ -19,6 +19,7 @@ sources:
   - raw/repos/github-spec-kit-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md
   - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md
+  - raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md
   - raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md
   - raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md
   - raw/repos/obra-superpowers-desk-check-2026-11-21.md
@@ -27,12 +28,12 @@ updated: 2026-12-25
 tags: [catalog, area, area-designing-something-new]
 confidence: high
 volatility: hot
-verified: 2026-12-07
+verified: 2026-12-25
 summary: "Generated area page: cards and parts that serve designing something new tasks, with their status."
 sensitivity: internal
 id: "wiki:4e1d08f7b65e"
 derived_by: "model"
-cites: ["data:e63e43a5a4bf", "notes:0625ce258b81", "notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:9e1ee27ca5f9", "notes:d4d52177c54c", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "notes:ffa7c3eba580", "repos:0c1702096504", "repos:13c3cd266d02", "repos:1d77266c71b8", "repos:53dbd869cac5", "repos:66bdeb5db8f3", "repos:e6655163318b", "repos:eac5b817e0e3"]
+cites: ["data:e63e43a5a4bf", "notes:0625ce258b81", "notes:0efb86d5c07b", "notes:1137366cc774", "notes:279d04c8d225", "notes:33f6e8b01384", "notes:78e5cbff5620", "notes:9e1ee27ca5f9", "notes:d4d52177c54c", "notes:e5f93f0d0f06", "notes:f3aa99de99f6", "notes:fa0c46b4304f", "notes:ffa7c3eba580", "repos:0c1702096504", "repos:13c3cd266d02", "repos:1d77266c71b8", "repos:53dbd869cac5", "repos:66bdeb5db8f3", "repos:b381192bda26", "repos:e6655163318b", "repos:eac5b817e0e3"]
 ---
 
 # Designing something new
@@ -102,6 +103,7 @@ Neighbouring areas: [Writing code with agents](area-writing-code-with-agents.md)
 - [raw/repos/github-spec-kit-desk-check-2026-11-21.md](../../raw/repos/github-spec-kit-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md)
 - [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md)
+- [raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md](../../raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md)
 - [raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md](../../raw/repos/neolabhq-context-engineering-kit-desk-check-2026-11-21.md)
 - [raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md](../../raw/repos/nvk-llm-wiki-desk-check-2026-11-21.md)
 - [raw/repos/obra-superpowers-desk-check-2026-11-21.md](../../raw/repos/obra-superpowers-desk-check-2026-11-21.md)

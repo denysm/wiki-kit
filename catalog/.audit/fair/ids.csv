@@ -65,6 +65,7 @@ repos:62c68578ef50,raw/repos/google-deepmind-alphafold-desk-check-2026-11-21.md,
 repos:9cfb6701e4fb,raw/repos/google-deepmind-code-verification-desk-check-2026-11-21.md,https://github.com/google-deepmind/code-verification/tree/8c8d371f1962ac73435c8eb148678991f5c3470d,2026-11-19,internal
 repos:53dbd869cac5,raw/repos/google-elephant-goldfish-model-desk-check-2026-11-21.md,https://github.com/google/elephant-goldfish-model/tree/70406c4d22cc7ea8299637c2c5b44625c48b3f08,2026-11-17,internal
 repos:0c1702096504,raw/repos/google-elephant-goldfish-model-desk-check-2026-12-07.md,https://github.com/google/elephant-goldfish-model/tree/v0.2.0,2026-12-04,internal
+repos:b381192bda26,raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md,https://github.com/google/elephant-goldfish-model/tree/b60338cdfbccfd2783ada25473513f3b2a20ac5f,2026-12-22,internal
 repos:a14f50b9a3e2,raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md,https://huggingface.co/google/embeddinggemma-2/tree/f9972ac22e696a105c482202646979e33e4b5a1e,2026-10-28,internal
 repos:339aa7136ba4,raw/repos/hexgrad-kokoro-82m-desk-check-2026-12-12.md,https://huggingface.co/hexgrad/Kokoro-82M,2025-12-02,internal
 repos:84a028fdf553,raw/repos/insidegui-audiocap-desk-check-2026-11-21.md,https://github.com/insidegui/AudioCap/tree/6f609e8,2025-08-07,internal

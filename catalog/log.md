@@ -41,3 +41,5 @@
 ## [2026-12-25] trial | OKF validate.py and scan.py from the repository, in a throwaway venv with PyYAML, on the exported catalog bundle: conformant, 0 findings; check learned okf-date-only → raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md; card: validate.py and scan.py to tried
 
 ## [2026-12-25] trial | egm-lite use record — one round on the okf-date-only warning (3 findings, 1 P1) → raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md; egm card Tried row
+
+## [2026-12-25] desk check | google/elephant-goldfish-model main at b60338c, 76 commits after v0.2.0, no release → raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md; egm card: egm-lite unchanged, comprehension reworded on main, new parts egm and resources/formats/ (candidate), OpenSpec CLI note
