@@ -11,17 +11,18 @@ sources:
   - raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md
   - raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md
   - raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md
+  - raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md
 created: 2026-12-22
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [catalog, card, area-knowledge-bases, kind-pattern, okf, open-knowledge-format, knowledge-base, export-format, frontmatter, provenance]
 confidence: medium
 volatility: hot
-verified: 2026-12-25
-summary: "Open Knowledge Format v0.3 (Apache-2.0): a knowledge bundle is a folder of Markdown files with YAML frontmatter, type is the only required key, with fields for provenance, trust, lifecycle and freshness, one path rule and x- extension keys. Tried as an export format for the kit's wikis, not a storage format: scripts/okf_export.py exported the 183-file catalog in 0.36 s with 0 check errors; local and confidential files stay out. The format's own validate.py found the bundle conformant with 0 findings, and scan.py read it as intended. Not in use. The skills were read, not installed."
+verified: 2026-12-26
+summary: "Open Knowledge Format v0.3 (Apache-2.0): a knowledge bundle is a folder of Markdown files with YAML frontmatter, type is the only required key, with fields for provenance, trust, lifecycle and freshness, one path rule and x- extension keys. Tried as an export format for the kit's wikis, not a storage format: scripts/okf_export.py exported the 183-file catalog in 0.36 s with 0 check errors; local and confidential files stay out. The format's own validate.py found the bundle conformant with 0 findings, and scan.py read it as intended. A first real private wiki (190 concepts) also passed both checks, for its owner only and not handed over. Not in use. The skills were read, not installed."
 sensitivity: internal
 derived_by: "model"
 id: "wiki:f3f470c6e208"
-cites: ["notes:200ed95107e6", "notes:9006863a98e4", "repos:456dd15c34b9"]
+cites: ["notes:200ed95107e6", "notes:43c7084efbb9", "notes:9006863a98e4", "repos:456dd15c34b9"]
 ---
 
 # open-knowledge-format/open-knowledge-format (OKF)
@@ -86,10 +87,11 @@ For a pattern a part is one of its main ideas; the repository's tools follow. So
 |------|----------------|------|--------|------|--------|
 | 2026-12-22 | Export of an agent-maintained Markdown knowledge base (the kit's own catalog) as a bundle, and a check against the spec; exclusion and leak blocking on a synthetic topic | bundle and concepts, frontmatter syntax, core fields, extension keys, provenance, trust, lifecycle, links and paths, actors, index files and bundle metadata, log files, conformance | Tried: 183 concepts in 0.36 s, source unchanged; 426 wikilinks converted; 0 errors and 0 warnings in 2687 links and 477 path fields; a second YAML parser agreed on all 184 frontmatter blocks; no content of a left-out file reached the bundle; two review rounds found 16 and 3 defects, all fixed or contested | $10.82 at list prices for the session; no money for the format | [trial](../../raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md) |
 | 2026-12-25 | The format's own validator and consumer script on a bundle exported from the catalog, and on a synthetic topic of ADRs; the validator against the kit's check on deliberate defects | `validate.py`, `scan.py` | Tried: 195 files, 0 errors, 0 warnings, 0 info, also with `--strict`; 185 concepts read as unverified, stable and current, the ADR statuses as intended; of 13 defects both found 9, the validator alone 1 (now also in the kit's check), the kit's check alone 3 | About $5 at list prices for the run; no money for the tools | [trial](../../raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md) |
+| 2026-12-25 | Export of a real private project wiki for its owner, with a leak check before and a reading for names after | bundle and concepts, index files and bundle metadata, conformance, `validate.py`, `scan.py` | Tried: the first run wrote nothing, because a note named a confidential file; from a copy without that name, 190 concepts in 196 files, 0 errors and 0 warnings in both checks, 2 confidential files left out, source unchanged; not handed over | $1.89 at list prices for the session; no money for the format | [trial](../../raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md) |
 
 ## Verdict
 
-OKF asks little: a `type` per file, and everything else optional. That makes it a cheap export target for the kit's wikis, which already carry title, summary, tags, sources, `derived_by` and dates, and the trial confirmed it: the whole catalog went through with no check error and no change to the source. The work was in the mechanical gaps (wikilinks, topic-root paths, the plugin's `verified` date and non-ADR statuses, `_index.md` files that list left-out files) and above all in keeping left-out files out, where both review rounds found leaks the first tests missed. Storage stays in the wiki format. The format's own validator then found the bundle conformant with no finding, and its consumer read the trust, status and replacements as intended; it also taught the kit's check one warning. Not in use: move to `in use` with the first real export someone asks for, checked by both the kit's check and `validate.py`; revisit at the next spec version.
+OKF asks little: a `type` per file, and everything else optional. That makes it a cheap export target for the kit's wikis, which already carry title, summary, tags, sources, `derived_by` and dates, and the trial confirmed it: the whole catalog went through with no check error and no change to the source. The work was in the mechanical gaps (wikilinks, topic-root paths, the plugin's `verified` date and non-ADR statuses, `_index.md` files that list left-out files) and above all in keeping left-out files out, where both review rounds found leaks the first tests missed. Storage stays in the wiki format. The format's own validator then found the bundle conformant with no finding, and its consumer read the trust, status and replacements as intended; it also taught the kit's check one warning. A first real private wiki then passed both checks, after the final scan had stopped a run in which a note named a confidential file; the owner kept that bundle as a trial. Not in use: move to `in use` with the first bundle really handed to a tool or a person, checked by both the kit's check and `validate.py`; revisit at the next spec version.
 
 ## See Also
 
@@ -99,6 +101,7 @@ OKF asks little: a `type` per file, and everything else optional. That makes it 
 
 ## Sources
 
+- [Trial: a first real private wiki exported as an OKF v0.3 bundle for its owner](../../raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md): the blocked first run, the way round it, both checks, the reading for names, a mismatch between the exporter's help and its code.
 - [Desk check: open-knowledge-format/open-knowledge-format, OKF v0.3](../../raw/repos/open-knowledge-format-open-knowledge-format-desk-check-2026-12-22.md): spec sections, repository facts, freshness, announcements, the skills and their scripts, network.
 - [Trial: the OKF repository's validate.py and scan.py on an exported bundle](../../raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md): validator and consumer results, the defect comparison, the fix to the kit's check.
 - [Trial: exporting a knowledge-base topic as an OKF v0.3 bundle and checking it](../../raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md): the mapping, the catalog run, the synthetic topic, the review, the statuses after it.

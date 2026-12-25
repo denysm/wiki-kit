@@ -9,6 +9,7 @@ sources:
   - raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md
   - raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md
   - raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md
+  - raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md
   - raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md
   - raw/repos/duckdb-duckdb-desk-check-2026-12-22.md
   - raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md
@@ -20,16 +21,16 @@ sources:
   - raw/repos/tobi-qmd-desk-check-2026-11-21.md
   - raw/repos/ygavrilov-claude-code-kit-desk-check-2026-11-21.md
 created: 2026-11-21
-updated: 2026-12-25
+updated: 2026-12-26
 tags: [catalog, area, area-knowledge-bases]
 confidence: medium
 volatility: hot
-verified: 2026-12-25
+verified: 2026-12-26
 summary: "Generated area page: cards and parts that serve knowledge bases tasks, with their status."
 sensitivity: internal
 id: "wiki:31d00c5c152f"
 derived_by: "model"
-cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:200ed95107e6", "notes:2980a714c783", "notes:5214b372e5dd", "notes:9006863a98e4", "notes:a4006b8afdac", "notes:d3d66676d776", "repos:12f20797e47a", "repos:3c536cb26d12", "repos:456dd15c34b9", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
+cites: ["notes:0625ce258b81", "notes:096f4f43cef3", "notes:200ed95107e6", "notes:2980a714c783", "notes:43c7084efbb9", "notes:5214b372e5dd", "notes:9006863a98e4", "notes:a4006b8afdac", "notes:d3d66676d776", "repos:12f20797e47a", "repos:3c536cb26d12", "repos:456dd15c34b9", "repos:66bdeb5db8f3", "repos:748fe071202d", "repos:a14f50b9a3e2", "repos:b1ea95ff71fe", "repos:c5356c4ce5ae", "repos:fbdca951f54e"]
 ---
 
 # Knowledge bases
@@ -140,6 +141,7 @@ Neighbouring areas: [Search and embeddings](area-search-and-embeddings.md), [Con
 - [raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md](../../raw/notes/trials/2026-11-21-ollama-embedding-server-for-search.md)
 - [raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md](../../raw/notes/trials/2026-12-22-duckdb-knowledge-base-metadata-as-sql.md)
 - [raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md](../../raw/notes/trials/2026-12-22-okf-export-of-a-knowledge-base-topic.md)
+- [raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md](../../raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md)
 - [raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md](../../raw/notes/trials/2026-12-25-okf-validate-and-scan-on-an-exported-bundle.md)
 - [raw/repos/duckdb-duckdb-desk-check-2026-12-22.md](../../raw/repos/duckdb-duckdb-desk-check-2026-12-22.md)
 - [raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md](../../raw/repos/google-embeddinggemma-2-desk-check-2026-11-21.md)

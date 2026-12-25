@@ -43,3 +43,5 @@
 ## [2026-12-25] trial | egm-lite use record — one round on the okf-date-only warning (3 findings, 1 P1) → raw/notes/trials/2026-12-25-egm-lite-diff-review-okf-date-only.md; egm card Tried row
 
 ## [2026-12-25] desk check | google/elephant-goldfish-model main at b60338c, 76 commits after v0.2.0, no release → raw/repos/google-elephant-goldfish-model-desk-check-2026-12-25.md; egm card: egm-lite unchanged, comprehension reworded on main, new parts egm and resources/formats/ (candidate), OpenSpec CLI note
+
+## [2026-12-26] trial | OKF: a first real private wiki exported for its owner, 190 concepts, 0 findings in both checks, not handed over → raw/notes/trials/2026-12-25-okf-export-of-a-private-project-wiki.md; OKF card stays not in use
