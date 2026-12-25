@@ -66,7 +66,8 @@ root and log.md have no frontmatter; the root index.md has okf_version "0.3"; lo
 headings are YYYY-MM-DD; every link and path field resolves from the folder of its file (a
 leading / from the bundle root), stays inside the bundle and matches the case of the file
 on disk; no [[wikilink]] is left; generated.by and the other actors have the actor form;
-timestamps are RFC 3339. A value with a literal space in sources[].resource is a scope
+timestamps are RFC 3339 (a date alone in generated.at or verified[].at is a warning: the spec
+asks for a date-time there). A value with a literal space in sources[].resource is a scope
 descriptor, not a path (a path must percent-encode spaces). export runs check at the end.
 
 DIR safety: DIR may not be ROOT, lie inside ROOT, or contain ROOT. An existing non-empty DIR
@@ -118,8 +119,8 @@ CODESPAN = re.compile(r"(`+)(?:(?!\1).)+?\1")
 FENCE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 FOOTNOTE = re.compile(r"\[\^([^\]\s]+)\](?!:)")
 ATX = re.compile(r"^(#{1,6})\s+(.*?)\s*#*\s*$")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-DATETIME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(\.\d+)?([Zz]|[+-](\d{2}):(\d{2}))$")
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\Z")
+DATETIME_RE = re.compile(r"^(\d{4}-\d{2}-\d{2})[Tt](\d{2}):(\d{2}):(\d{2})(\.\d+)?([Zz]|[+-](\d{2}):(\d{2}))\Z")
 PLACEHOLDER = "(a file left out of this export)"
 ACTOR_RE = re.compile(r"^([^\s/:]+/\S+|[A-Za-z][A-Za-z0-9+.-]*:\S+)$")
 SPDX_RE = re.compile(r"^\(?[A-Za-z0-9.+-]+(\s+(AND|OR|WITH)\s+\(?[A-Za-z0-9.+-]+\)?)*\)?$")
@@ -1076,6 +1077,10 @@ class Checker:
             return
         self.add(path, 1, level, "okf-timestamp", f"{field} {v!r} is not an RFC 3339 date-time with an offset or a date (section 5)")
 
+    def date_only(self, path, field, v):
+        if valid_stamp(v) and DATE_RE.match(v):
+            self.add(path, 1, "warning", "okf-date-only", f"{field} {v!r} is a date; write a date-time, because consumers compare generated.at with verified[].at (section 5)")
+
     def concept(self, path: Path, fm: dict, body: str, first: int):
         typ = fm.get("type")
         if not isinstance(typ, str) or not typ.strip():
@@ -1104,6 +1109,7 @@ class Checker:
                 self.actor(path, "generated.by", g["by"])
                 if g.get("at") is not None:
                     self.stamp(path, "generated.at", g["at"])
+                    self.date_only(path, "generated.at", g["at"])
         ver = fm.get("verified")
         for e in ([ver] if isinstance(ver, dict) else ver or []):
             if not isinstance(e, dict) or "by" not in e or "at" not in e:
@@ -1111,6 +1117,7 @@ class Checker:
             else:
                 self.actor(path, "verified[].by", e["by"])
                 self.stamp(path, "verified[].at", e["at"])
+                self.date_only(path, "verified[].at", e["at"])
         st = fm.get("status")
         if st is not None and st not in OKF_STATUS:
             self.add(path, 1, "warning", "okf-status", f"status {st!r} is not draft, stable or deprecated; consumers treat it as not current (section 5.4)")

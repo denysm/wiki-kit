@@ -429,6 +429,15 @@ bad "log.md with frontmatter" "okf-log-frontmatter" sh -c "printf -- '---\nx: 1\
 bad "log.md heading not a date" "okf-log-date" edit "$t/bad/log.md" '## 2026-01-05' '## [2026-01-05] ingest'
 rm -rf "$t/bad"; cp -R "$b" "$t/bad"; edit "$cb" '"at": "2026-01-08T00:00:00Z"' '"at": "2026-01-08T00:00:00.5+02:00"'
 ok "an RFC 3339 fraction of one digit with an offset is valid (also on Python 3.9)" "$ox" check "$t/bad"
+rm -rf "$t/bad"; cp -R "$b" "$t/bad"; edit "$cb" '"at": "2026-01-08T00:00:00Z"' '"at": "2026-01-08"'
+ok "a date alone in generated.at is valid" "$ox" check "$t/bad"
+says "but a warning: the spec asks for a date-time" "warning okf-date-only"
+rm -rf "$t/bad"; cp -R "$b" "$t/bad"; edit "$cb" 'x-wikikit-id:' 'verified: {"by": "human:a", "at": "2026-01-08"}
+x-wikikit-id:'
+ok "a date alone in verified[].at is valid" "$ox" check "$t/bad"
+says "but a warning there too" "warning okf-date-only: verified\[\]"
+bad "an impossible date alone" "okf-timestamp" edit "$cb" '"at": "2026-01-08T00:00:00Z"' '"at": "2026-02-30"'
+if grep -q "okf-date-only" "$t/out"; then echo "FAIL: an impossible date also got okf-date-only"; cat "$t/out"; fail=1; fi
 bad "a date that does not exist" "okf-timestamp" edit "$cb" '"at": "2026-01-08T00:00:00Z"' '"at": "2026-02-30T00:00:00Z"'
 rm -rf "$t/bad"; cp -R "$b" "$t/bad"; edit "$cb" 'x-wikikit-id:' 'localkey:'
 ok "a key without x- prefix is only a warning" "$ox" check "$t/bad"
